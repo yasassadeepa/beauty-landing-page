@@ -6,6 +6,7 @@ import AllProducts from "../AllProducts/AllProducts";
 import SkinDiagnosis from "../SkinDiagnosis/SkinDiagnosis";
 import Testimonials from "../Testimonials/Testimonials";
 import PerksSection from "../PerksSection/PerksSection";
+import DistributorSection from "../DistributorSection/DistributorSection";
 import Footer from "../../components/Footer/Footer";
 
 const Home = ({ onOpenShop }) => {
@@ -34,6 +35,9 @@ const Home = ({ onOpenShop }) => {
 
       {/* ==================== Perks Section ==================== */}
       <PerksSection />
+
+      {/* ==================== Become a Distributor Section ==================== */}
+      <DistributorSection />
 
       {/* ==================== Footer ==================== */}
       <Footer />

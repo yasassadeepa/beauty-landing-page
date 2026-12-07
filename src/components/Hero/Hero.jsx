@@ -200,9 +200,13 @@ const Hero = ({ onOpenShop }) => {
           </nav>
 
           <nav
-            className="absolute right-0 top-[24px] flex items-center gap-[56px] max-[1600px]:gap-[52px] max-[1440px]:gap-[42px] max-[1280px]:gap-[34px] max-[1024px]:gap-[22px] max-[880px]:hidden"
+            className="absolute right-0 top-[24px] flex items-center gap-[44px] max-[1600px]:gap-[40px] max-[1440px]:gap-[34px] max-[1280px]:gap-[28px] max-[1024px]:gap-[20px] max-[880px]:hidden"
             aria-label="Account navigation"
           >
+            <a href="#distributor" className={desktopLinkClass}>
+              Distributor
+            </a>
+
             <a href="#footer" className={desktopLinkClass}>
               Contact
             </a>
@@ -390,6 +394,10 @@ const Hero = ({ onOpenShop }) => {
 
           <a href="#about" onClick={() => setMenuOpen(false)} className={mobileMenuLinkClass}>
             About
+          </a>
+
+          <a href="#distributor" onClick={() => setMenuOpen(false)} className={mobileMenuLinkClass}>
+            Become a Distributor
           </a>
 
           <a href="#footer" onClick={() => setMenuOpen(false)} className={mobileMenuLinkClass}>
