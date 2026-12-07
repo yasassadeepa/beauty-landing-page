@@ -4,17 +4,28 @@ const containerClass =
   "mx-auto w-[min(calc(100%_-_128px),1380px)] max-[1600px]:w-[min(calc(100%_-_112px),1320px)] max-[1440px]:w-[min(calc(100%_-_96px),1240px)] max-[1280px]:w-[min(calc(100%_-_96px),1180px)] max-[1024px]:w-[calc(100%_-_72px)] max-[880px]:w-[calc(100%_-_48px)] max-[767px]:w-[calc(100%_-_30px)] max-[360px]:w-[calc(100%_-_26px)]";
 
 const footerLinks = {
-  shop: ["Skincare", "Facial", "Soap", "Candles", "Auto Fragrances", "Gifts"],
-  help: [
-    "Chat",
-    "FAQ",
-    "Shipping & Returns",
-    "Contact",
-    "Policies",
-    "Accessibility",
-    "My Account",
+  shop: [
+    "Kiyoni Face Cream",
+    "Kiyoni Body Lotion",
+    "Kiyoni Hair Serum",
+    "Face Serums",
+    "Aaryan Foot Cream",
+    "Aarya Oils",
   ],
-  stores: ["Manhattan", "Brooklyn", "Tokyo", "Jakarta", "Paris", "Buenos Aires"],
+  help: [
+    "Hotline: +94 74 133 7548",
+    "info@aaryaayurveda.com",
+    "www.aaryaayurveda.com",
+    "Cash on Delivery",
+    "Ayu. Reg. 6/2/1/01/219",
+  ],
+  stores: [
+    "PureLife Wellness (Pvt) Ltd",
+    "467/1, Ebulgama Road",
+    "Panagoda, Sri Lanka",
+    "Opulux Ayurveda (Pvt) Ltd",
+    "350/1, Meemana, Pokunuwita",
+  ],
 };
 
 const footerTitleClass =
@@ -126,7 +137,7 @@ const Footer = () => {
       return;
     }
 
-    let savedEmails = [];
+    let savedEmails;
 
     try {
       savedEmails =
@@ -214,22 +225,22 @@ const Footer = () => {
                 className="inline-block text-[#243f2a] no-underline"
               >
                 <span className="block font-['Cormorant_Garamond',serif] text-[39px] font-normal uppercase leading-[0.86] tracking-[0.04em] max-[767px]:text-[34px]">
-                  Velvety
+                  KIYONI
                 </span>
 
                 <small className="mt-[7px] block pl-[23px] font-['Great_Vibes',cursive] text-[18px] font-normal lowercase leading-none tracking-[0.03em] max-[1024px]:pl-0 max-[767px]:text-[16px]">
-                  facial &amp; skincare
+                  ayurvedic beauty
                 </small>
               </a>
 
               <div className="mt-[55px] text-center">
                 <p className="mb-[6px] mt-0 font-['Inter',sans-serif] text-[18px] font-normal leading-none tracking-[-0.035em] text-[#8fa58d] max-[767px]:text-[17px]">
-                  Opening hours
+                  Order Hotline (COD)
                 </p>
 
                 <p className="m-0 font-['Inter',sans-serif] text-[20px] font-normal leading-[1.38] tracking-[-0.045em] text-[#243f2a] max-[767px]:text-[18px]">
-                  Monday to Saturday:
-                  <span className="block">10:30 a.m. to 7 p.m.</span>
+                  +94 74 133 7548
+                  <span className="block">info@aaryaayurveda.com</span>
                 </p>
               </div>
             </div>
@@ -272,11 +283,11 @@ const Footer = () => {
 
           {/* ==================== Help Desk Column ==================== */}
           <div className="min-h-[468px] border-r border-[#8fa58d]/35 px-[34px] pb-[42px] pt-[60px] text-center max-[1024px]:min-h-[390px] max-[1024px]:border-r-0 max-[1024px]:border-b max-[680px]:min-h-0 max-[680px]:px-[26px] max-[680px]:py-[42px]">
-            <h3 className={footerTitleClass}>Help Desk</h3>
+            <h3 className={footerTitleClass}>Customer Care</h3>
 
             <nav className="flex flex-col items-center gap-[18px]">
               {footerLinks.help.map((link) => (
-                <a key={link} href="#help" className={footerLinkClass}>
+                <a key={link} href="#footer" className={footerLinkClass}>
                   {link}
                 </a>
               ))}
@@ -285,11 +296,11 @@ const Footer = () => {
 
           {/* ==================== Stores Column ==================== */}
           <div className="min-h-[468px] px-[34px] pb-[42px] pt-[60px] text-center max-[1024px]:min-h-[390px] max-[680px]:min-h-0 max-[680px]:px-[26px] max-[680px]:py-[42px]">
-            <h3 className={footerTitleClass}>Stores</h3>
+            <h3 className={footerTitleClass}>Company</h3>
 
             <nav className="flex flex-col items-center gap-[18px]">
               {footerLinks.stores.map((link) => (
-                <a key={link} href="#stores" className={footerLinkClass}>
+                <a key={link} href="#about" className={footerLinkClass}>
                   {link}
                 </a>
               ))}
@@ -304,8 +315,8 @@ const Footer = () => {
       >
         <p className="m-0 font-['Inter',sans-serif] text-[16px] font-normal leading-none tracking-[-0.035em] text-[#6d8b69] max-[767px]:max-w-[310px] max-[767px]:text-center max-[767px]:text-[14px] max-[767px]:leading-[1.45]">
           © {currentYear}{" "}
-          <span className="font-semibold text-[#243f2a]">Velvety</span>. All
-          rights reserved. Beauty crafted with care.
+          <span className="font-semibold text-[#243f2a]">KIYONI &amp; Aarya Ayurveda</span>. All
+          rights reserved.
         </p>
 
         <nav className="flex max-w-full flex-wrap items-center justify-center gap-[38px] max-[767px]:w-full max-[767px]:gap-[24px] max-[360px]:gap-[18px]">

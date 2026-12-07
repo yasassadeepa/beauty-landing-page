@@ -101,23 +101,23 @@ const SkinDiagnosis = () => {
           className={`max-w-[790px] pb-[4px] transition-all delay-[120ms] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1024px]:mx-auto max-[1024px]:max-w-[720px] max-[1024px]:pb-0 max-[1024px]:text-center ${rightAnimation}`}
         >
           <p className={`${sectionLabelClass} ${labelAnimation}`}>
-            Try Our Service
+            Personalized Care
           </p>
 
           <h2 className={sectionHeadingClass}>
             <span className="block whitespace-nowrap max-[1024px]:whitespace-normal">
-              Your skin diagnosis in
+              Find your ideal
             </span>
-            <span className="block">3 minutes</span>
+            <span className="block">Kiyoni routine</span>
           </h2>
 
           <p className={bodyTextClass}>
-            Say hello to a more radiant, healthier you with personalized
-            skincare that&apos;s as unique as you are.
+            Whether you are targeting dark spots, acne, fine lines, hair fall,
+            or joint relief — order islandwide with Cash on Delivery.
           </p>
 
-          <a href="#contact" className={buttonClass}>
-            <span>Start my diagnosis</span>
+          <a href="tel:+94741337548" className={buttonClass}>
+            <span>Call 074 133 7548</span>
 
             <ArrowIcon className="h-[18px] w-[34px] transition-transform duration-300 group-hover:translate-x-[6px] max-[767px]:h-[17px] max-[767px]:w-[30px]" />
           </a>

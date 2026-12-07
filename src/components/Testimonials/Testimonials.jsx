@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import testimonialProduct from "../../assets/images/featured/featured-holocena.png";
+import { TESTIMONIAL_IMAGE } from "../../data/products";
 import starIcon from "../../assets/images/star.svg";
 
 const containerClass =
@@ -13,20 +13,20 @@ const testimonials = [
   {
     id: 1,
     quote:
-      "I’ve been feeling pretty stressed with my skin lately, so I picked up a set of HOLOCENA skincare. Oh my goodness! It was AMAZING. My skin felt so soft and moisturized",
-    author: "Customer Review",
+      "I started using the Kiyoni Advanced Skin Lightening Face Cream and Body Lotion together. Within weeks my dark spots faded and my skin felt deeply hydrated and radiant.",
+    author: "Kiyoni Face & Body Care Customer",
   },
   {
     id: 2,
     quote:
-      "This product feels so gentle and calming on my skin. After a few days, my face looked smoother, softer, and naturally refreshed. I absolutely love the glow it gives me",
-    author: "Customer Review",
+      "Kiyoni Maha Kesha Wardhani Hair Serum completely reduced my hair fall without feeling greasy. My hair feels thicker, shinier, and healthier from root to tip.",
+    author: "Kiyoni Hair Serum Customer",
   },
   {
     id: 3,
     quote:
-      "The texture is light, clean, and very comfortable. My skincare routine feels more luxurious now, and the result is beautifully hydrated skin every morning",
-    author: "Customer Review",
+      "The Salicylic 2% Acne Defense Serum calmed my breakouts fast, and Aarya Pain Relief Oil has been a lifesaver for my parents’ knee pain. Genuine Ayurvedic quality.",
+    author: "Verified Sri Lanka Customer",
   },
 ];
 
@@ -126,9 +126,9 @@ const Testimonials = () => {
           <div className="absolute left-1/2 top-1/2 h-full w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[#e6eee2]" />
 
           <img
-            src={testimonialProduct}
-            alt="Holocena skincare product"
-            className="relative z-10 block h-[82%] w-auto object-contain drop-shadow-[34px_12px_28px_rgba(22,49,24,0.15)] max-[767px]:h-[80%]"
+            src={TESTIMONIAL_IMAGE}
+            alt="Kiyoni Maha Kesha Wardhani Hair Serum"
+            className="relative z-10 block h-[82%] w-[82%] rounded-[24px] object-cover shadow-[0_24px_50px_rgba(22,49,24,0.18)] max-[767px]:h-[80%]"
           />
         </div>
 

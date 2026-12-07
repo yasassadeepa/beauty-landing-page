@@ -8,23 +8,23 @@ import Testimonials from "../Testimonials/Testimonials";
 import PerksSection from "../PerksSection/PerksSection";
 import Footer from "../../components/Footer/Footer";
 
-const Home = () => {
+const Home = ({ onOpenShop }) => {
   return (
     <main className="beauty-page">
       {/* ==================== Hero Section ==================== */}
-      <Hero />
+      <Hero onOpenShop={onOpenShop} />
 
       {/* ==================== Tradition Section ==================== */}
       <TraditionSection />
 
       {/* ==================== Featured Products Section ==================== */}
-      <FeaturedProducts />
+      <FeaturedProducts onOpenShop={onOpenShop} />
 
       {/* ==================== About Section ==================== */}
       <AboutSection />
 
       {/* ==================== All Products Section ==================== */}
-      <AllProducts />
+      <AllProducts onOpenShop={onOpenShop} />
 
       {/* ==================== Skin Diagnosis Section ==================== */}
       <SkinDiagnosis />

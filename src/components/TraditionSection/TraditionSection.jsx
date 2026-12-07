@@ -9,20 +9,20 @@ const features = [
   {
     id: 1,
     icon: organicIcon,
-    title: "100% Organic",
-    text: "We craft skincare using the most exquisite ingredients from the plant, earth and mineral realms.",
+    title: "Ayurvedic & Pure",
+    text: "Zero parabens, zero artificial colors, zero mineral oils, and zero vaseline — crafted with authentic Sri Lankan botanicals.",
   },
   {
     id: 2,
     icon: skinIcon,
-    title: "Fits your skin",
-    text: "It’s all natural and processed based on traditional knowledge with modern technology.",
+    title: "Science-Backed Actives",
+    text: "Infused with dermatologist-recommended Vitamin C, Alpha-Arbutin, Niacinamide, Retinol, and Salicylic Acid 2%.",
   },
   {
     id: 3,
     icon: easyIcon,
-    title: "Easy to use",
-    text: "Packed with a unique design as well as usefull that can help you perform routine skin care.",
+    title: "Visible Results",
+    text: "Formulated by PureLife Wellness (Ayu. Reg. 6/2/1/01/219) for daily skin brightening, hair growth, and holistic wellness.",
   },
 ];
 
@@ -87,8 +87,8 @@ const TraditionSection = () => {
           <h2
             className={`m-0 max-w-[790px] font-['Cormorant_Garamond',serif] text-[clamp(58px,4.35vw,80px)] font-light leading-[1.07] tracking-[-0.056em] text-[#243f2a] transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1440px]:text-[clamp(54px,4.45vw,70px)] max-[1280px]:text-[clamp(50px,4.7vw,62px)] max-[1024px]:max-w-none max-[1024px]:text-center max-[1024px]:text-[clamp(54px,7.7vw,78px)] max-[767px]:text-[clamp(42px,13vw,58px)] max-[767px]:leading-[1.08] max-[430px]:text-[43px] max-[360px]:text-[39px] ${headingAnimation}`}
           >
-            Inspired by traditional
-            <span className="block">knowledge and nature</span>
+            Ayurvedic beauty
+            <span className="block">with modern science</span>
           </h2>
 
           <div

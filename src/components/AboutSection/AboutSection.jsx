@@ -1,11 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 
-import vogueLogo from "../../assets/images/vogue.svg";
-import forbesLogo from "../../assets/images/forbes.svg";
-import thoughtCatalogLogo from "../../assets/images/thought-catalog.svg";
-import womensHealthLogo from "../../assets/images/womens-health.svg";
-import wwdLogo from "../../assets/images/wwd.svg";
-
 import "./AboutSection.css";
 
 const containerClass =
@@ -20,40 +14,16 @@ const sectionHeadingClass =
 const bodyTextClass =
   "font-['Inter',sans-serif] text-[clamp(20px,1.42vw,24px)] font-normal leading-[1.34] tracking-[-0.058em] text-[#4f744e] max-[1280px]:text-[21px] max-[767px]:text-[18px] max-[767px]:leading-[1.46]";
 
-const brandLogos = [
-  {
-    id: 1,
-    name: "Vogue",
-    image: vogueLogo,
-    className: "h-[clamp(48px,5.05vw,82px)] w-auto",
-  },
-  {
-    id: 2,
-    name: "Forbes",
-    image: forbesLogo,
-    className: "h-[clamp(50px,5.2vw,86px)] w-auto",
-  },
-  {
-    id: 3,
-    name: "Thought Catalog",
-    image: thoughtCatalogLogo,
-    className: "h-[clamp(58px,5.35vw,94px)] w-auto",
-  },
-  {
-    id: 4,
-    name: "Women’s Health",
-    image: womensHealthLogo,
-    className: "h-[clamp(42px,4.25vw,70px)] w-auto",
-  },
-  {
-    id: 5,
-    name: "WWD",
-    image: wwdLogo,
-    className: "h-[clamp(66px,6.7vw,112px)] w-auto",
-  },
+const brandPillars = [
+  "NO PARABENS",
+  "NO ARTIFICIAL COLORS",
+  "NO MINERAL OILS",
+  "NO VASELINE",
+  "DERMATOLOGIST RECOMMENDED",
+  "AYU. REG. 6/2/1/01/219",
 ];
 
-const marqueeLogos = [...brandLogos, ...brandLogos];
+const marqueeItems = [...brandPillars, ...brandPillars];
 
 const ArrowIcon = ({ className = "" }) => (
   <svg viewBox="0 0 116 32" aria-hidden="true" className={className}>
@@ -133,10 +103,10 @@ const AboutSection = () => {
 
           <h2 className={sectionHeadingClass}>
             <span className="block whitespace-nowrap max-[767px]:whitespace-normal">
-              Velvety facial and
+              Kiyoni &amp; Aarya
             </span>
             <span className="block whitespace-nowrap max-[767px]:whitespace-normal">
-              skincare company
+              Ayurveda heritage
             </span>
           </h2>
         </div>
@@ -145,19 +115,19 @@ const AboutSection = () => {
           className={`pt-[4px] transition-all delay-[120ms] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1024px]:pt-0 ${rightAnimation}`}
         >
           <p className={`m-0 max-w-[730px] ${bodyTextClass}`}>
-            Velvety is an indigenous company that specializes in the manufacture
-            and development of facial and skincare products using the medicinal
-            properties of the traditional First Nations pharmacopoeia, with a
-            concern for sustainable development.
+            KIYONI brings together Sri Lankan Ayurvedic botanical wisdom and
+            proven dermatological actives — Pure Vitamin C, Alpha-Arbutin,
+            Niacinamide, Retinol, and Salicylic Acid 2% — for natural care with
+            visible results.
           </p>
 
           <p
             className={`mb-0 mt-[36px] max-w-[800px] max-[767px]:mt-[24px] ${bodyTextClass}`}
           >
-            The products offered, whose benefits have been scientifically
-            confirmed, are 100% natural and allow you to take care of your body
-            and mind: calming teas, energizing infusions, anti-inflammatory
-            essential oils, anti-age soaps and creams, etc.
+            Manufactured by PureLife Wellness (Pvt) Ltd in Panagoda and
+            marketed by Opulux Ayurveda (Pvt) Ltd, our collection spans
+            brightening face creams, 24h body lotions, hair serums, foot care,
+            and traditional Aarya Ayurveda therapeutic oils.
           </p>
         </div>
       </div>
@@ -167,26 +137,24 @@ const AboutSection = () => {
         <div className="h-px w-full bg-[#8fa58d]/30" />
       </div>
 
-      {/* ==================== Brand Logos ==================== */}
+      {/* ==================== Brand Promises ==================== */}
       <div
         className={`${containerClass} pb-[clamp(76px,6.1vw,108px)] pt-[clamp(82px,6.25vw,116px)] max-[1024px]:pb-[76px] max-[1024px]:pt-[72px] max-[767px]:pb-[58px] max-[767px]:pt-[52px]`}
       >
-        <p className={`${sectionLabelClass} ${labelAnimation}`}>As seen in</p>
+        <p className={`${sectionLabelClass} ${labelAnimation}`}>Our Quality Promise</p>
 
         <div
           className={`about-brand-marquee relative mt-[clamp(24px,2.7vw,45px)] w-full overflow-hidden transition-all delay-[230ms] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${upAnimation}`}
         >
-          <div className="about-brand-track flex w-max items-center gap-[clamp(74px,6.8vw,124px)] max-[1024px]:gap-[74px] max-[767px]:gap-[54px]">
-            {marqueeLogos.map((logo, index) => (
+          <div className="about-brand-track flex w-max items-center gap-[clamp(54px,5.2vw,96px)] max-[1024px]:gap-[48px] max-[767px]:gap-[36px]">
+            {marqueeItems.map((pillar, index) => (
               <div
-                key={`${logo.id}-${index}`}
+                key={`${pillar}-${index}`}
                 className="about-brand-item flex min-w-max items-center justify-center"
               >
-                <img
-                  src={logo.image}
-                  alt={logo.name}
-                  className={`block object-contain ${logo.className}`}
-                />
+                <span className="font-['Cormorant_Garamond',serif] text-[clamp(26px,2.4vw,40px)] font-light tracking-[-0.03em] text-[#243f2a]">
+                  {pillar}
+                </span>
               </div>
             ))}
           </div>
@@ -195,7 +163,7 @@ const AboutSection = () => {
 
       {/* ==================== Bottom CTA ==================== */}
       <a
-        href="#process"
+        href="#all-products"
         className="group block w-full bg-[#8fa58d] text-[#f7faf4] no-underline"
       >
         <div
@@ -204,7 +172,7 @@ const AboutSection = () => {
           <span
             className={`font-['Cormorant_Garamond',serif] text-[clamp(32px,3.15vw,54px)] font-light leading-none tracking-[-0.058em] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:text-[clamp(29px,9.5vw,42px)] ${upAnimation}`}
           >
-            Let&apos;s see the processing of our products
+            Explore our complete Kiyoni &amp; Aarya Ayurveda collection
           </span>
 
           <ArrowIcon className="h-[32px] w-[86px] shrink-0 transition-transform duration-500 group-hover:translate-x-[10px] max-[767px]:w-[62px]" />
