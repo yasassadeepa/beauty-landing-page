@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BRAND_INFO, formatLkr } from "../../data/products";
+import { getStoredReferralId, sendToGoogleSheet } from "../../utils/referralTracker";
 
 const getStoredCartSummary = () => {
   if (typeof window === "undefined") {
@@ -73,6 +74,7 @@ const CartDrawer = () => {
   const [cartItems, setCartItems] = useState(initialCart.items);
   const [cartTotal, setCartTotal] = useState(initialCart.total);
   const [checkoutNotice, setCheckoutNotice] = useState(false);
+  const referredBy = getStoredReferralId();
   const [toast, setToast] = useState({
     isOpen: false,
     productName: "",
@@ -384,6 +386,11 @@ const CartDrawer = () => {
                 <p className="m-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.08em] text-[#243f2a]">
                   Cash on Delivery Available
                 </p>
+                {referredBy && (
+                  <p className="mb-0 mt-[4px] font-['Inter',sans-serif] text-[12px] font-medium text-[#243f2a]">
+                    Referral ID: <strong>{referredBy}</strong>
+                  </p>
+                )}
                 <p className="mb-0 mt-[6px] font-['Inter',sans-serif] text-[13px] leading-[1.45] text-[#4f744e]">
                   Call or WhatsApp{" "}
                   <a
@@ -399,7 +406,23 @@ const CartDrawer = () => {
 
             <button
               type="button"
-              onClick={() => setCheckoutNotice((prev) => !prev)}
+              onClick={() => {
+                setCheckoutNotice((prev) => {
+                  const next = !prev;
+                  if (next && referredBy) {
+                    sendToGoogleSheet({
+                      recordType: "referral_order",
+                      referredBy,
+                      items: cartItems
+                        .map((i) => `${i.name} x${i.quantity}`)
+                        .join(", "),
+                      total: cartTotal,
+                      orderedAt: new Date().toISOString(),
+                    }).catch(() => {});
+                  }
+                  return next;
+                });
+              }}
               className="h-[50px] w-full cursor-pointer rounded-[10px] border-0 bg-[#243f2a] font-['Inter',sans-serif] text-[13px] font-medium uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f]"
             >
               Order (Cash on Delivery)

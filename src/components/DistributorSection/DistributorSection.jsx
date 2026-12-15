@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { BRAND_INFO } from "../../data/products";
+import {
+  buildReferralLink,
+  generateDistributorId,
+  getStoredReferralId,
+  sendToGoogleSheet,
+} from "../../utils/referralTracker";
 
 const containerClass =
   "mx-auto w-[min(calc(100%_-_128px),1380px)] max-[1600px]:w-[min(calc(100%_-_112px),1320px)] max-[1440px]:w-[min(calc(100%_-_96px),1240px)] max-[1280px]:w-[min(calc(100%_-_96px),1180px)] max-[1024px]:w-[calc(100%_-_72px)] max-[880px]:w-[calc(100%_-_48px)] max-[767px]:w-[calc(100%_-_30px)] max-[360px]:w-[calc(100%_-_26px)]";
@@ -19,11 +25,6 @@ const initialFormState = {
   termsAccepted: false,
 };
 
-const DISTRIBUTOR_SHEET_URL =
-  import.meta.env.DISTRIBUTOR_SHEET_URL ||
-  import.meta.env.VITE_DISTRIBUTOR_SHEET_URL ||
-  "";
-
 const DistributorSection = () => {
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -31,6 +32,8 @@ const DistributorSection = () => {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedApp, setSubmittedApp] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const [referredBy] = useState(() => getStoredReferralId());
 
   useEffect(() => {
     const currentSection = sectionRef.current;
@@ -91,8 +94,16 @@ const DistributorSection = () => {
       return;
     }
 
+    const distributorId = generateDistributorId(trimmedName);
+    const referralLink = buildReferralLink(distributorId);
+    const activeReferral = getStoredReferralId();
+
     const application = {
+      recordType: "distributor_registration",
       id: Date.now(),
+      distributorId,
+      referralLink,
+      referredBy: activeReferral || "",
       name: trimmedName,
       address: trimmedAddress,
       nic: trimmedNic,
@@ -105,18 +116,7 @@ const DistributorSection = () => {
     setIsSubmitting(true);
 
     try {
-      if (DISTRIBUTOR_SHEET_URL) {
-        await fetch(DISTRIBUTOR_SHEET_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8",
-          },
-          body: JSON.stringify(application),
-        });
-      } else {
-        console.warn("VITE_DISTRIBUTOR_SHEET_URL is not configured.");
-      }
+      await sendToGoogleSheet(application);
 
       try {
         const existing =
@@ -138,6 +138,17 @@ const DistributorSection = () => {
       );
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleCopyReferralLink = async () => {
+    if (!submittedApp?.referralLink) return;
+    try {
+      await navigator.clipboard.writeText(submittedApp.referralLink);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard fallback not needed
     }
   };
 
@@ -211,29 +222,66 @@ const DistributorSection = () => {
             }`}
         >
           {submittedApp ? (
-            <div className="py-[24px] text-center">
+            <div className="py-[18px] text-center">
               <div className="mx-auto flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#e6eee2] text-[28px] text-[#243f2a]">
                 ✓
               </div>
-              <h3 className="mb-0 mt-[18px] font-['Cormorant_Garamond',serif] text-[36px] font-normal leading-tight text-[#243f2a]">
-                Application Submitted
+              <h3 className="mb-0 mt-[16px] font-['Cormorant_Garamond',serif] text-[36px] font-normal leading-tight text-[#243f2a]">
+                Distributor Registered
               </h3>
-              <p className="mx-auto mb-0 mt-[12px] max-w-[440px] font-['Inter',sans-serif] text-[15px] leading-[1.6] text-[#4f744e]">
-                Thank you, <strong className="text-[#243f2a]">{submittedApp.name}</strong>!
-                Your distributor inquiry has been recorded. Our team will contact
-                you shortly at{" "}
-                <strong className="text-[#243f2a]">{submittedApp.contactNumber}</strong>.
+              <p className="mx-auto mb-0 mt-[10px] max-w-[440px] font-['Inter',sans-serif] text-[15px] leading-[1.6] text-[#4f744e]">
+                Welcome, <strong className="text-[#243f2a]">{submittedApp.name}</strong>!
+                Your Distributor ID and personal referral link are ready:
               </p>
+
+              <div className="mt-[20px] rounded-[16px] border border-[#8fa58d]/35 bg-[#f7faf4] p-[18px] text-left">
+                <p className="m-0 font-['Inter',sans-serif] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6d8b69]">
+                  Your Distributor ID
+                </p>
+                <p className="mb-0 mt-[4px] font-['Inter',sans-serif] text-[24px] font-bold tracking-[0.04em] text-[#243f2a]">
+                  {submittedApp.distributorId}
+                </p>
+
+                <p className="mb-0 mt-[14px] font-['Inter',sans-serif] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6d8b69]">
+                  Your Referral Link
+                </p>
+                <div className="mt-[6px] flex items-center gap-[8px] max-[520px]:flex-col max-[520px]:items-stretch">
+                  <input
+                    type="text"
+                    readOnly
+                    value={submittedApp.referralLink}
+                    className="h-[42px] min-w-0 flex-1 rounded-[10px] border border-[#8fa58d]/40 bg-white px-[12px] font-['Inter',sans-serif] text-[13px] text-[#243f2a] outline-none"
+                    aria-label="Your referral link"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleCopyReferralLink}
+                    className="h-[42px] shrink-0 cursor-pointer rounded-[10px] border-0 bg-[#243f2a] px-[16px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#1a2f1f]"
+                  >
+                    {copied ? "Copied!" : "Copy Link"}
+                  </button>
+                </div>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setSubmittedApp(null)}
-                className="mt-[24px] h-[46px] cursor-pointer rounded-[12px] border border-[#243f2a] bg-transparent px-[24px] font-['Inter',sans-serif] text-[13px] font-semibold uppercase tracking-[0.1em] text-[#243f2a] transition hover:bg-[#243f2a] hover:text-white"
+                onClick={() => {
+                  setSubmittedApp(null);
+                  setCopied(false);
+                }}
+                className="mt-[20px] h-[44px] cursor-pointer rounded-[12px] border border-[#243f2a] bg-transparent px-[22px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-[#243f2a] transition hover:bg-[#243f2a] hover:text-white"
               >
-                Submit Another Application
+                Register Another Distributor
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-[18px]">
+              {referredBy && (
+                <div className="rounded-[12px] border border-[#8fa58d]/40 bg-[#e6eee2]/80 px-[14px] py-[10px] font-['Inter',sans-serif] text-[13px] text-[#243f2a]">
+                  Referred by Distributor:{" "}
+                  <strong className="font-semibold">{referredBy}</strong>
+                </div>
+              )}
               <div className="grid grid-cols-2 gap-[16px] max-[640px]:grid-cols-1">
                 <div>
                   <label htmlFor="dist-name" className={labelClass}>

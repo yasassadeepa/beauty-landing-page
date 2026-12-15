@@ -2,11 +2,16 @@ import { useEffect, useState } from "react";
 import Home from "./components/Home/Home";
 import ShopPage from "./components/ShopPage/ShopPage";
 import CartDrawer from "./components/CartDrawer/CartDrawer";
+import { captureReferralFromUrl } from "./utils/referralTracker";
 
 const App = () => {
   const [activePage, setActivePage] = useState(() =>
     window.location.hash === "#/shop" ? "shop" : "home"
   );
+
+  useEffect(() => {
+    captureReferralFromUrl();
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
