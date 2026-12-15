@@ -19,7 +19,10 @@ const initialFormState = {
   termsAccepted: false,
 };
 
-const DISTRIBUTOR_SHEET_URL = import.meta.env.DISTRIBUTOR_SHEET_URL || "";
+const DISTRIBUTOR_SHEET_URL =
+  import.meta.env.DISTRIBUTOR_SHEET_URL ||
+  import.meta.env.VITE_DISTRIBUTOR_SHEET_URL ||
+  "";
 
 const DistributorSection = () => {
   const sectionRef = useRef(null);
@@ -111,6 +114,8 @@ const DistributorSection = () => {
           },
           body: JSON.stringify(application),
         });
+      } else {
+        console.warn("VITE_DISTRIBUTOR_SHEET_URL is not configured.");
       }
 
       try {
