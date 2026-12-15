@@ -19,11 +19,14 @@ const initialFormState = {
   termsAccepted: false,
 };
 
+const DISTRIBUTOR_SHEET_URL = import.meta.env.DISTRIBUTOR_SHEET_URL || "";
+
 const DistributorSection = () => {
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [formData, setFormData] = useState(initialFormState);
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedApp, setSubmittedApp] = useState(null);
 
   useEffect(() => {
@@ -48,8 +51,9 @@ const DistributorSection = () => {
     if (error) setError("");
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
     setError("");
 
     const trimmedName = formData.name.trim();
@@ -91,22 +95,45 @@ const DistributorSection = () => {
       nic: trimmedNic,
       contactNumber: trimmedContact,
       email: trimmedEmail,
+      termsAccepted: true,
       submittedAt: new Date().toISOString(),
     };
 
-    try {
-      const existing =
-        JSON.parse(localStorage.getItem("kiyoniDistributorApplications")) || [];
-      localStorage.setItem(
-        "kiyoniDistributorApplications",
-        JSON.stringify([...existing, application])
-      );
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
+    setIsSubmitting(true);
 
-    setSubmittedApp(application);
-    setFormData(initialFormState);
+    try {
+      if (DISTRIBUTOR_SHEET_URL) {
+        await fetch(DISTRIBUTOR_SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8",
+          },
+          body: JSON.stringify(application),
+        });
+      }
+
+      try {
+        const existing =
+          JSON.parse(localStorage.getItem("kiyoniDistributorApplications")) ||
+          [];
+        localStorage.setItem(
+          "kiyoniDistributorApplications",
+          JSON.stringify([...existing, application])
+        );
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
+
+      setSubmittedApp(application);
+      setFormData(initialFormState);
+    } catch {
+      setError(
+        "Unable to submit right now. Please check your connection or call +94 74 133 7548."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -120,11 +147,10 @@ const DistributorSection = () => {
       >
         {/* ==================== Left Info Column ==================== */}
         <div
-          className={`transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            isVisible
+          className={`transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${isVisible
               ? "translate-x-0 opacity-100 blur-0"
               : "-translate-x-[32px] opacity-0 blur-[8px]"
-          }`}
+            }`}
         >
           <p className="mb-[18px] mt-0 font-['Inter',sans-serif] text-[clamp(18px,1.35vw,24px)] font-normal leading-none tracking-[-0.03em] text-[#6d8b69]">
             Partner With Us
@@ -174,11 +200,10 @@ const DistributorSection = () => {
 
         {/* ==================== Right Form Card ==================== */}
         <div
-          className={`rounded-[24px] border border-[#8fa58d]/35 bg-white p-[36px] shadow-[0_18px_50px_rgba(36,63,42,0.08)] transition-all delay-[120ms] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:p-[24px] ${
-            isVisible
+          className={`rounded-[24px] border border-[#8fa58d]/35 bg-white p-[36px] shadow-[0_18px_50px_rgba(36,63,42,0.08)] transition-all delay-[120ms] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:p-[24px] ${isVisible
               ? "translate-x-0 opacity-100 blur-0"
               : "translate-x-[32px] opacity-0 blur-[8px]"
-          }`}
+            }`}
         >
           {submittedApp ? (
             <div className="py-[24px] text-center">
@@ -317,9 +342,10 @@ const DistributorSection = () => {
 
               <button
                 type="submit"
-                className="h-[54px] w-full cursor-pointer rounded-[12px] border-0 bg-[#243f2a] font-['Inter',sans-serif] text-[14px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f]"
+                disabled={isSubmitting}
+                className="h-[54px] w-full cursor-pointer rounded-[12px] border-0 bg-[#243f2a] font-['Inter',sans-serif] text-[14px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f] disabled:cursor-not-allowed disabled:opacity-65"
               >
-                Submit Application
+                {isSubmitting ? "Submitting..." : "Submit Application"}
               </button>
             </form>
           )}
