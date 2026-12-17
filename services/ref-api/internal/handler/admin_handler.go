@@ -123,6 +123,57 @@ func (h *AdminHandler) UpdateProfitShare(w http.ResponseWriter, r *http.Request)
 	writeJSON(w, http.StatusOK, t)
 }
 
+func (h *AdminHandler) UpdateTenant(w http.ResponseWriter, r *http.Request) {
+	claims := middleware.GetClaims(r.Context())
+	tenantID, err := uuid.Parse(chi.URLParam(r, "id"))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "invalid tenant id")
+		return
+	}
+	var body struct {
+		Name       string `json:"name"`
+		Domain     string `json:"domain"`
+		WebhookURL string `json:"webhookUrl"`
+		Status     string `json:"status"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid payload")
+		return
+	}
+	var t domain.Tenant
+	if err := h.DB.First(&t, "id = ?", tenantID).Error; err != nil {
+		writeError(w, http.StatusNotFound, "tenant not found")
+		return
+	}
+	if body.Name != "" {
+		t.Name = body.Name
+	}
+	if body.Domain != "" {
+		t.Domain = body.Domain
+	}
+	if body.WebhookURL != "" {
+		t.WebhookURL = body.WebhookURL
+	}
+	if body.Status != "" {
+		t.Status = body.Status
+	}
+	if err := h.DB.Save(&t).Error; err != nil {
+		writeError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	h.DB.Create(&domain.AuditLog{
+		ID:          uuid.New(),
+		TenantID:    &t.ID,
+		ActorUserID: &claims.UserID,
+		ActorRole:   claims.Role,
+		Action:      "TENANT_UPDATED",
+		EntityType:  "TENANT",
+		EntityID:    t.ID.String(),
+		Details:     fmt.Sprintf(`{"domain":"%s","status":"%s"}`, t.Domain, t.Status),
+	})
+	writeJSON(w, http.StatusOK, t)
+}
+
 func (h *AdminHandler) RotateKeys(w http.ResponseWriter, r *http.Request) {
 	claims := middleware.GetClaims(r.Context())
 	tenantID, err := uuid.Parse(chi.URLParam(r, "id"))

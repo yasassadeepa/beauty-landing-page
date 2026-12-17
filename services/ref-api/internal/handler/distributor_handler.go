@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 
 	"github.com/kiyona/ref-api/internal/domain"
 	"github.com/kiyona/ref-api/internal/middleware"
@@ -52,6 +53,17 @@ func (h *DistributorHandler) Dashboard(w http.ResponseWriter, r *http.Request) {
 	var tenant domain.Tenant
 	h.DB.First(&tenant, "id = ?", dist.TenantID)
 
+	domainBase := strings.TrimRight(strings.TrimSpace(tenant.Domain), "/")
+	if domainBase == "" {
+		domainBase = "http://localhost:5173"
+	} else if !strings.HasPrefix(domainBase, "http://") && !strings.HasPrefix(domainBase, "https://") {
+		if strings.HasPrefix(domainBase, "localhost") || strings.HasPrefix(domainBase, "127.0.0.1") {
+			domainBase = "http://" + domainBase
+		} else {
+			domainBase = "https://" + domainBase
+		}
+	}
+
 	writeJSON(w, http.StatusOK, map[string]interface{}{
 		"distributor":     dist,
 		"tenant":          tenant,
@@ -59,7 +71,7 @@ func (h *DistributorHandler) Dashboard(w http.ResponseWriter, r *http.Request) {
 		"totalSales":      totalSales.Round(2),
 		"visitCount":      visitCount,
 		"downlineCount":   len(downline),
-		"referralLink":    "http://" + tenant.Domain + "/?ref=" + dist.DistributorCode,
+		"referralLink":    domainBase + "/?ref=" + dist.DistributorCode,
 	})
 }
 

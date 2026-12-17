@@ -124,6 +124,7 @@ func main() {
 			r.Use(middleware.RequireRole(domain.RoleSuperAdmin))
 			r.Get("/tenants", adminH.ListTenants)
 			r.Post("/tenants", adminH.CreateTenant)
+			r.Patch("/tenants/{id}", adminH.UpdateTenant)
 			r.Patch("/tenants/{id}/profit-share", adminH.UpdateProfitShare)
 			r.Post("/tenants/{id}/rotate-keys", adminH.RotateKeys)
 			r.Get("/analytics", adminH.Analytics)

@@ -40,6 +40,7 @@ export const SuperAdminDashboard: React.FC = () => {
   const qc = useQueryClient();
   const [tab, setTab] = useState<Tab>("analytics");
   const [shareEdits, setShareEdits] = useState<Record<string, string>>({});
+  const [domainEdits, setDomainEdits] = useState<Record<string, string>>({});
   const [copiedKey, setCopiedKey] = useState("");
   const [ledgerSearch, setLedgerSearch] = useState("");
   const [ledgerStatus, setLedgerStatus] = useState("ALL");
@@ -68,6 +69,14 @@ export const SuperAdminDashboard: React.FC = () => {
 
   const updateShareMut = useMutation({
     mutationFn: ({ id, pct }: { id: string; pct: string }) => adminApi.updateProfitShare(id, pct),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin-tenants"] });
+      qc.invalidateQueries({ queryKey: ["admin-audit"] });
+    },
+  });
+
+  const updateDomainMut = useMutation({
+    mutationFn: ({ id, domain }: { id: string; domain: string }) => adminApi.updateTenant(id, { domain }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["admin-tenants"] });
       qc.invalidateQueries({ queryKey: ["admin-audit"] });
@@ -277,13 +286,28 @@ export const SuperAdminDashboard: React.FC = () => {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-600">Platform Share %:</span>
+                    <span className="text-xs font-semibold text-slate-600">Domain:</span>
+                    <Input
+                      type="text"
+                      placeholder="https://kiyona.yourdomain.com"
+                      value={domainEdits[t.id] ?? t.domain}
+                      onChange={(e) => setDomainEdits((p) => ({ ...p, [t.id]: e.target.value }))}
+                      className="w-48"
+                    />
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => updateDomainMut.mutate({ id: t.id, domain: domainEdits[t.id] ?? t.domain })}
+                    >
+                      Save Domain
+                    </Button>
+                    <span className="text-xs font-semibold text-slate-600">Share %:</span>
                     <Input
                       type="number"
                       step="0.01"
                       value={shareEdits[t.id] ?? t.platformProfitSharePct}
                       onChange={(e) => setShareEdits((p) => ({ ...p, [t.id]: e.target.value }))}
-                      className="w-24"
+                      className="w-20"
                     />
                     <Button
                       variant="purple"

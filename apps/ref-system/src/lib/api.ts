@@ -108,6 +108,11 @@ export const adminApi = {
       method: "PATCH",
       body: JSON.stringify({ platformProfitSharePct }),
     }),
+  updateTenant: (id: string, payload: { domain?: string; name?: string; status?: string }) =>
+    apiFetch(`/api/v1/admin/tenants/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
   rotateKeys: (id: string) =>
     apiFetch(`/api/v1/admin/tenants/${id}/rotate-keys`, { method: "POST" }),
   analytics: () => apiFetch("/api/v1/admin/analytics"),
