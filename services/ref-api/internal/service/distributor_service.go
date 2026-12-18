@@ -86,6 +86,28 @@ func GenerateDistributorCode(name string) string {
 func RegisterDistributor(db *gorm.DB, in RegisterDistributorInput) (*RegisterDistributorOutput, error) {
 	var out RegisterDistributorOutput
 	err := db.Transaction(func(tx *gorm.DB) error {
+		email := strings.TrimSpace(strings.ToLower(in.Email))
+		nic := strings.TrimSpace(strings.ToUpper(in.NIC))
+		contact := strings.TrimSpace(in.ContactNumber)
+
+		// Prevent duplicate accounts by Email, NIC, or Contact Number within the tenant
+		var existingDup domain.Distributor
+		if email != "" {
+			if err := tx.Where("tenant_id = ? AND LOWER(TRIM(email)) = ?", in.TenantID, email).First(&existingDup).Error; err == nil {
+				return fmt.Errorf("a distributor with email %q already exists (%s)", email, existingDup.DistributorCode)
+			}
+		}
+		if nic != "" {
+			if err := tx.Where("tenant_id = ? AND UPPER(TRIM(nic)) = ?", in.TenantID, nic).First(&existingDup).Error; err == nil {
+				return fmt.Errorf("a distributor with NIC %q already exists (%s)", nic, existingDup.DistributorCode)
+			}
+		}
+		if contact != "" {
+			if err := tx.Where("tenant_id = ? AND TRIM(contact_number) = ?", in.TenantID, contact).First(&existingDup).Error; err == nil {
+				return fmt.Errorf("a distributor with contact number %q already exists (%s)", contact, existingDup.DistributorCode)
+			}
+		}
+
 		var parentID *uuid.UUID
 		refCode := strings.TrimSpace(in.ReferredByCode)
 		if refCode != "" {
@@ -114,7 +136,6 @@ func RegisterDistributor(db *gorm.DB, in RegisterDistributorInput) (*RegisterDis
 		var userID *uuid.UUID
 		var genPass string
 		var userCreated bool
-		email := strings.TrimSpace(strings.ToLower(in.Email))
 		if email != "" {
 			var existingUser domain.User
 			if err := tx.Where("email = ?", email).First(&existingUser).Error; err == nil {
