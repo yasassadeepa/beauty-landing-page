@@ -48,6 +48,7 @@ export const distributorApi = {
   commissions: () => apiFetch("/api/v1/distributor/commissions"),
   orders: () => apiFetch("/api/v1/distributor/orders"),
   payouts: () => apiFetch("/api/v1/distributor/payouts"),
+  leaderboard: (period = "all") => apiFetch(`/api/v1/distributor/leaderboard?period=${period}`),
   requestPayout: (payload: {
     amount: string;
     bankName: string;
@@ -83,6 +84,10 @@ export const siteApi = {
       body: JSON.stringify({ status }),
     }),
   payouts: () => apiFetch("/api/v1/site/payouts"),
+  referralTree: (tenantId?: string) =>
+    apiFetch(`/api/v1/site/referral-tree${tenantId ? `?tenantId=${tenantId}` : ""}`),
+  leaderboard: (period = "all", tenantId?: string) =>
+    apiFetch(`/api/v1/site/leaderboard?period=${period}${tenantId ? `&tenantId=${tenantId}` : ""}`),
   processPayout: (id: string, payload: { status: string; bankReference?: string; notes?: string }) =>
     apiFetch(`/api/v1/site/payouts/${id}`, {
       method: "PATCH",
@@ -118,5 +123,9 @@ export const adminApi = {
   analytics: () => apiFetch("/api/v1/admin/analytics"),
   revenueLedger: () => apiFetch("/api/v1/admin/revenue-ledger"),
   auditLogs: () => apiFetch("/api/v1/admin/audit-logs"),
+  referralTree: (tenantId?: string) =>
+    apiFetch(`/api/v1/admin/referral-tree${tenantId ? `?tenantId=${tenantId}` : ""}`),
+  leaderboard: (period = "all", tenantId?: string) =>
+    apiFetch(`/api/v1/admin/leaderboard?period=${period}${tenantId ? `&tenantId=${tenantId}` : ""}`),
 };
 

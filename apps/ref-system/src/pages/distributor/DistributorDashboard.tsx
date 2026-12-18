@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { formatLKR } from "@kiyona/shared-types";
 import { distributorApi } from "../../lib/api";
 import { Layout, NavItem } from "../../components/Layout";
+import { ReferralTreeExplorer } from "../../components/ReferralTreeExplorer";
+import { LeaderboardView } from "../../components/LeaderboardView";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
 import { Badge } from "../../components/ui/badge";
 import { Button } from "../../components/ui/button";
@@ -32,11 +34,12 @@ import {
   Search,
   ShoppingBag,
   TrendingUp,
+  Trophy,
   Users,
   Wallet,
 } from "lucide-react";
 
-type Tab = "overview" | "tree" | "ledger" | "orders" | "payouts";
+type Tab = "overview" | "tree" | "leaderboard" | "ledger" | "orders" | "payouts";
 
 const PRODUCT_OPTIONS = [
   { sku: "", label: "Storefront Home (All Products)" },
@@ -56,6 +59,7 @@ export const DistributorDashboard: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [layerFilter, setLayerFilter] = useState("ALL");
   const [statusFilter, setStatusFilter] = useState("ALL");
+  const [lbPeriod, setLbPeriod] = useState("all");
 
   const [payoutForm, setPayoutForm] = useState({
     amount: "",
@@ -84,6 +88,10 @@ export const DistributorDashboard: React.FC = () => {
   const { data: payoutsData } = useQuery({
     queryKey: ["dist-payouts"],
     queryFn: distributorApi.payouts,
+  });
+  const { data: lbData, isLoading: lbLoading } = useQuery({
+    queryKey: ["dist-leaderboard", lbPeriod],
+    queryFn: () => distributorApi.leaderboard(lbPeriod),
   });
 
   const payoutMutation = useMutation({
@@ -178,7 +186,8 @@ export const DistributorDashboard: React.FC = () => {
 
   const navItems: NavItem[] = [
     { id: "overview", label: "Analytics Overview", icon: LayoutDashboard },
-    { id: "tree", label: "Downline Network", icon: GitBranch, badge: downline.length },
+    { id: "tree", label: "Referral Tree", icon: GitBranch, badge: downline.length },
+    { id: "leaderboard", label: "Leaderboard", icon: Trophy },
     { id: "ledger", label: "Commission Ledger", icon: Network, badge: entries.length },
     { id: "orders", label: "Attributed Orders", icon: ShoppingBag, badge: orders.length },
     { id: "payouts", label: "Wallet & Payouts", icon: Wallet },
@@ -433,69 +442,24 @@ export const DistributorDashboard: React.FC = () => {
       )}
 
       {tab === "tree" && (
-        <Card>
-          <CardHeader>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <CardTitle>Multi-Level Downline Genealogy (Layers 1–6)</CardTitle>
-                <CardDescription>Filter by layer or search by name, email, or distributor code</CardDescription>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
-                  <Input
-                    placeholder="Search downline..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-8 w-48"
-                  />
-                </div>
-                <Select value={layerFilter} onChange={(e) => setLayerFilter(e.target.value)}>
-                  <option value="ALL">All Layers (1–6)</option>
-                  {[1, 2, 3, 4, 5, 6].map((l) => (
-                    <option key={l} value={String(l)}>Layer {l}</option>
-                  ))}
-                </Select>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Layer</TableHead>
-                  <TableHead>Code</TableHead>
-                  <TableHead>Distributor</TableHead>
-                  <TableHead>KYC / Status</TableHead>
-                  <TableHead>Personal Sales</TableHead>
-                  <TableHead>Override Earned</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredDownline.map((n) => (
-                  <TableRow key={n.id}>
-                    <TableCell><Badge variant="success">L{n.layer}</Badge></TableCell>
-                    <TableCell className="font-mono font-semibold">{n.distributorCode}</TableCell>
-                    <TableCell>
-                      <div className="font-semibold text-slate-900">{n.fullName}</div>
-                      <div className="text-[11px] text-slate-500">{n.email}</div>
-                    </TableCell>
-                    <TableCell><Badge variant="outline">{n.kycStatus} • {n.status}</Badge></TableCell>
-                    <TableCell>{formatLKR(n.personalSales)}</TableCell>
-                    <TableCell className="font-bold text-emerald-700">{formatLKR(n.overrideEarned)}</TableCell>
-                  </TableRow>
-                ))}
-                {filteredDownline.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={6} className="text-center py-8 text-slate-400">
-                      No matching downline recruits found.
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+        <ReferralTreeExplorer
+          nodes={downline.map((n) => ({
+            ...n,
+            parentDistributorId: n.parentDistributorId === dist.id ? null : n.parentDistributorId,
+          }))}
+          title={`Downline Referral Tree — ${dist.distributorCode || ""}`}
+          description="Expand branches to inspect downline count, personal & team business value, and commissions"
+        />
+      )}
+
+      {tab === "leaderboard" && (
+        <LeaderboardView
+          entries={lbData?.entries || []}
+          period={lbPeriod}
+          onPeriodChange={setLbPeriod}
+          isLoading={lbLoading}
+          highlightCode={dist.distributorCode}
+        />
       )}
 
       {tab === "ledger" && (

@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { formatLKR } from "@kiyona/shared-types";
 import { siteApi } from "../../lib/api";
 import { Layout, NavItem } from "../../components/Layout";
+import { ReferralTreeExplorer } from "../../components/ReferralTreeExplorer";
+import { LeaderboardView } from "../../components/LeaderboardView";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
 import { Badge } from "../../components/ui/badge";
 import { Button } from "../../components/ui/button";
@@ -25,16 +27,18 @@ import {
 import {
   BarChart3,
   CheckCircle2,
+  GitBranch,
   Package,
   Search,
   Sliders,
   TrendingUp,
+  Trophy,
   Truck,
   Users,
   Wallet,
 } from "lucide-react";
 
-type Tab = "overview" | "orders" | "products" | "plans" | "distributors" | "payouts";
+type Tab = "overview" | "orders" | "products" | "plans" | "distributors" | "tree" | "leaderboard" | "payouts";
 
 const PIE_COLORS = ["#243f2a", "#10b981", "#f59e0b", "#7c3aed", "#64748b"];
 
@@ -51,6 +55,7 @@ export const BrandAdminDashboard: React.FC = () => {
   const [productCatFilter, setProductCatFilter] = useState("ALL");
   const [distSearch, setDistSearch] = useState("");
   const [distKycFilter, setDistKycFilter] = useState("ALL");
+  const [lbPeriod, setLbPeriod] = useState("all");
 
   // Commission Plan Builder state
   const [planName, setPlanName] = useState("Custom 6-Layer Plan");
@@ -74,6 +79,14 @@ export const BrandAdminDashboard: React.FC = () => {
   const { data: plansData } = useQuery({ queryKey: ["site-plans"], queryFn: siteApi.commissionPlans });
   const { data: distData } = useQuery({ queryKey: ["site-distributors"], queryFn: siteApi.distributors });
   const { data: payoutsData } = useQuery({ queryKey: ["site-payouts"], queryFn: siteApi.payouts });
+  const { data: treeData, isLoading: treeLoading } = useQuery({
+    queryKey: ["site-referral-tree"],
+    queryFn: () => siteApi.referralTree(),
+  });
+  const { data: lbData, isLoading: lbLoading } = useQuery({
+    queryKey: ["site-leaderboard", lbPeriod],
+    queryFn: () => siteApi.leaderboard(lbPeriod),
+  });
 
   const orderStatusMut = useMutation({
     mutationFn: ({ id, status }: { id: string; status: string }) => siteApi.updateOrderStatus(id, status),
@@ -175,6 +188,8 @@ export const BrandAdminDashboard: React.FC = () => {
     { id: "products", label: "SKUs & Margin Lab", icon: Package, badge: products.length },
     { id: "plans", label: "Commission Plans", icon: Sliders },
     { id: "distributors", label: "Distributor Network", icon: Users, badge: distributors.length },
+    { id: "tree", label: "Referral Tree", icon: GitBranch },
+    { id: "leaderboard", label: "Leaderboard", icon: Trophy },
     { id: "payouts", label: "Payout Queue", icon: Wallet, badge: payouts.filter((p) => p.status === "REQUESTED").length },
   ];
 
@@ -660,6 +675,24 @@ export const BrandAdminDashboard: React.FC = () => {
             </Table>
           </CardContent>
         </Card>
+      )}
+
+      {tab === "tree" && (
+        <ReferralTreeExplorer
+          nodes={treeData?.nodes || []}
+          isLoading={treeLoading}
+          title={`${tenant.name || "Store"} — Full Referral Tree`}
+          description="Complete distributor hierarchy with downline counts, business value, and commissions earned"
+        />
+      )}
+
+      {tab === "leaderboard" && (
+        <LeaderboardView
+          entries={lbData?.entries || []}
+          period={lbPeriod}
+          onPeriodChange={setLbPeriod}
+          isLoading={lbLoading}
+        />
       )}
 
       {tab === "payouts" && (

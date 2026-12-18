@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { formatLKR } from "@kiyona/shared-types";
 import { adminApi } from "../../lib/api";
 import { Layout, NavItem } from "../../components/Layout";
+import { ReferralTreeExplorer } from "../../components/ReferralTreeExplorer";
+import { LeaderboardView } from "../../components/LeaderboardView";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
 import { Badge } from "../../components/ui/badge";
 import { Button } from "../../components/ui/button";
@@ -26,15 +28,17 @@ import {
   Building2,
   Check,
   Copy,
+  GitBranch,
   Globe,
   KeyRound,
   Receipt,
   ScrollText,
   ShieldCheck,
   TrendingUp,
+  Trophy,
 } from "lucide-react";
 
-type Tab = "analytics" | "tenants" | "ledger" | "audit";
+type Tab = "analytics" | "tenants" | "tree" | "leaderboard" | "ledger" | "audit";
 
 export const SuperAdminDashboard: React.FC = () => {
   const qc = useQueryClient();
@@ -45,6 +49,8 @@ export const SuperAdminDashboard: React.FC = () => {
   const [ledgerSearch, setLedgerSearch] = useState("");
   const [ledgerStatus, setLedgerStatus] = useState("ALL");
   const [auditSearch, setAuditSearch] = useState("");
+  const [selectedTenantId, setSelectedTenantId] = useState("");
+  const [lbPeriod, setLbPeriod] = useState("all");
 
   const [newTenant, setNewTenant] = useState({
     siteId: "",
@@ -57,6 +63,14 @@ export const SuperAdminDashboard: React.FC = () => {
   const { data: tenantsData } = useQuery({ queryKey: ["admin-tenants"], queryFn: adminApi.tenants });
   const { data: ledgerData } = useQuery({ queryKey: ["admin-ledger"], queryFn: adminApi.revenueLedger });
   const { data: auditData } = useQuery({ queryKey: ["admin-audit"], queryFn: adminApi.auditLogs });
+  const { data: treeData, isLoading: treeLoading } = useQuery({
+    queryKey: ["admin-referral-tree", selectedTenantId],
+    queryFn: () => adminApi.referralTree(selectedTenantId || undefined),
+  });
+  const { data: lbData, isLoading: lbLoading } = useQuery({
+    queryKey: ["admin-leaderboard", lbPeriod, selectedTenantId],
+    queryFn: () => adminApi.leaderboard(lbPeriod, selectedTenantId || undefined),
+  });
 
   const createTenantMut = useMutation({
     mutationFn: adminApi.createTenant,
@@ -136,6 +150,8 @@ export const SuperAdminDashboard: React.FC = () => {
   const navItems: NavItem[] = [
     { id: "analytics", label: "Platform Analytics", icon: Activity },
     { id: "tenants", label: "Connected Sites", icon: Building2, badge: tenants.length },
+    { id: "tree", label: "Referral Tree", icon: GitBranch },
+    { id: "leaderboard", label: "Leaderboard", icon: Trophy },
     { id: "ledger", label: "Earnings Ledger", icon: Receipt, badge: orders.length },
     { id: "audit", label: "Audit Trail", icon: ScrollText, badge: logs.length },
   ];
@@ -371,6 +387,40 @@ export const SuperAdminDashboard: React.FC = () => {
             </CardContent>
           </Card>
         </div>
+      )}
+
+      {tab === "tree" && (
+        <ReferralTreeExplorer
+          nodes={treeData?.nodes || []}
+          isLoading={treeLoading}
+          title="Ecosystem Referral Tree"
+          description="Inspect any connected site's distributor hierarchy, business value, and commissions"
+          headerExtra={
+            <Select value={selectedTenantId} onChange={(e) => setSelectedTenantId(e.target.value)}>
+              <option value="">Default Site (First Tenant)</option>
+              {tenants.map((t) => (
+                <option key={t.id} value={t.id}>{t.name} ({t.siteId})</option>
+              ))}
+            </Select>
+          }
+        />
+      )}
+
+      {tab === "leaderboard" && (
+        <LeaderboardView
+          entries={lbData?.entries || []}
+          period={lbPeriod}
+          onPeriodChange={setLbPeriod}
+          isLoading={lbLoading}
+          headerExtra={
+            <Select value={selectedTenantId} onChange={(e) => setSelectedTenantId(e.target.value)}>
+              <option value="">All Connected Sites</option>
+              {tenants.map((t) => (
+                <option key={t.id} value={t.id}>{t.name} ({t.siteId})</option>
+              ))}
+            </Select>
+          }
+        />
       )}
 
       {tab === "ledger" && (

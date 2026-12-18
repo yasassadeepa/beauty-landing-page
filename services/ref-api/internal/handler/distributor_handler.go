@@ -154,3 +154,18 @@ func (h *DistributorHandler) ListPayouts(w http.ResponseWriter, r *http.Request)
 	writeJSON(w, http.StatusOK, map[string]interface{}{"payouts": payouts})
 }
 
+func (h *DistributorHandler) Leaderboard(w http.ResponseWriter, r *http.Request) {
+	dist, err := h.getMyDistributor(r)
+	if err != nil {
+		writeError(w, http.StatusNotFound, "distributor profile not found")
+		return
+	}
+	period := r.URL.Query().Get("period")
+	entries, err := service.GetLeaderboard(h.DB, &dist.TenantID, period)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to load leaderboard")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]interface{}{"entries": entries})
+}
+

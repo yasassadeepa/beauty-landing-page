@@ -11,6 +11,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/kiyona/ref-api/internal/domain"
 	"github.com/kiyona/ref-api/internal/middleware"
+	"github.com/kiyona/ref-api/internal/service"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
 )
@@ -248,5 +249,46 @@ func (h *AdminHandler) AuditLogs(w http.ResponseWriter, r *http.Request) {
 	var logs []domain.AuditLog
 	h.DB.Order("created_at DESC").Limit(100).Find(&logs)
 	writeJSON(w, http.StatusOK, map[string]interface{}{"logs": logs})
+}
+
+func (h *AdminHandler) ReferralTree(w http.ResponseWriter, r *http.Request) {
+	var tenantID uuid.UUID
+	if q := r.URL.Query().Get("tenantId"); q != "" {
+		id, err := uuid.Parse(q)
+		if err != nil {
+			writeError(w, http.StatusBadRequest, "invalid tenantId")
+			return
+		}
+		tenantID = id
+	} else {
+		var t domain.Tenant
+		if err := h.DB.Order("created_at ASC").First(&t).Error; err != nil {
+			writeJSON(w, http.StatusOK, map[string]interface{}{"nodes": []interface{}{}})
+			return
+		}
+		tenantID = t.ID
+	}
+	nodes, err := service.GetTenantReferralTree(h.DB, tenantID)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to load referral tree")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]interface{}{"nodes": nodes, "tenantId": tenantID})
+}
+
+func (h *AdminHandler) Leaderboard(w http.ResponseWriter, r *http.Request) {
+	var tenantID *uuid.UUID
+	if q := r.URL.Query().Get("tenantId"); q != "" {
+		if id, err := uuid.Parse(q); err == nil {
+			tenantID = &id
+		}
+	}
+	period := r.URL.Query().Get("period")
+	entries, err := service.GetLeaderboard(h.DB, tenantID, period)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to load leaderboard")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]interface{}{"entries": entries})
 }
 

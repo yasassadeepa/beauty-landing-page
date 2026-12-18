@@ -47,7 +47,7 @@ export const Layout: React.FC<LayoutProps> = ({
     <div className="min-h-screen bg-slate-50/80 flex">
       {/* Desktop Sidebar */}
       {navItems.length > 0 && (
-        <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white">
+        <aside className="hidden lg:flex sticky top-0 h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white overflow-y-auto">
           <div className="h-16 px-5 border-b border-slate-200 flex items-center gap-3">
             <div className={cn("h-9 w-9 rounded-xl flex items-center justify-center font-bold text-xs shadow-xs", roleMeta.accent)}>
               RS

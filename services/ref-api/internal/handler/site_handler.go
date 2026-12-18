@@ -245,3 +245,32 @@ func (h *SiteHandler) ProcessPayout(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, updated)
 }
 
+func (h *SiteHandler) ReferralTree(w http.ResponseWriter, r *http.Request) {
+	tenantID, ok := h.resolveTenantID(r)
+	if !ok {
+		writeError(w, http.StatusBadRequest, "tenant context required")
+		return
+	}
+	nodes, err := service.GetTenantReferralTree(h.DB, tenantID)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to load referral tree")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]interface{}{"nodes": nodes})
+}
+
+func (h *SiteHandler) Leaderboard(w http.ResponseWriter, r *http.Request) {
+	tenantID, ok := h.resolveTenantID(r)
+	if !ok {
+		writeError(w, http.StatusBadRequest, "tenant context required")
+		return
+	}
+	period := r.URL.Query().Get("period")
+	entries, err := service.GetLeaderboard(h.DB, &tenantID, period)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to load leaderboard")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]interface{}{"entries": entries})
+}
+

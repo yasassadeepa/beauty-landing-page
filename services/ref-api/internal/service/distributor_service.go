@@ -39,6 +39,7 @@ type DownlineNode struct {
 	ID                  uuid.UUID       `json:"id"`
 	DistributorCode     string          `json:"distributorCode"`
 	ParentDistributorID *uuid.UUID      `json:"parentDistributorId,omitempty"`
+	ReferredByCode      string          `json:"referredByCode"`
 	FullName            string          `json:"fullName"`
 	Email               string          `json:"email"`
 	ContactNumber       string          `json:"contactNumber"`
@@ -47,7 +48,22 @@ type DownlineNode struct {
 	Layer               int             `json:"layer"`
 	JoinedAt            time.Time       `json:"joinedAt"`
 	PersonalSales       decimal.Decimal `json:"personalSales"`
+	CommissionsEarned   decimal.Decimal `json:"commissionsEarned"`
 	OverrideEarned      decimal.Decimal `json:"overrideEarned"`
+	OrderCount          int64           `json:"orderCount"`
+}
+
+type LeaderboardEntry struct {
+	Rank              int             `json:"rank"`
+	DistributorID     uuid.UUID       `json:"distributorId"`
+	DistributorCode   string          `json:"distributorCode"`
+	FullName          string          `json:"fullName"`
+	TenantSiteID      string          `json:"tenantSiteId"`
+	KYCStatus         string          `json:"kycStatus"`
+	OrderCount        int64           `json:"orderCount"`
+	BusinessValue     decimal.Decimal `json:"businessValue"`
+	CommissionsEarned decimal.Decimal `json:"commissionsEarned"`
+	DownlineCount     int64           `json:"downlineCount"`
 }
 
 func GenerateDistributorCode(name string) string {
@@ -195,25 +211,27 @@ func GetUplineChain(db *gorm.DB, tenantID, directDistributorID uuid.UUID, maxLay
 	return out, nil
 }
 
-// GetDownlineTree uses a PostgreSQL Recursive CTE to fetch downline recruits (L2..L6 relative to root, or L1..L6).
+// GetDownlineTree uses a PostgreSQL Recursive CTE to fetch downline recruits (L1..L6 relative to root).
 func GetDownlineTree(db *gorm.DB, tenantID, rootDistributorID uuid.UUID, maxDepth int) ([]DownlineNode, error) {
 	var nodes []DownlineNode
 	query := `
 		WITH RECURSIVE downline AS (
-			SELECT d.id, d.distributor_code, d.parent_distributor_id, d.full_name, d.email,
+			SELECT d.id, d.distributor_code, d.parent_distributor_id, d.referred_by_code, d.full_name, d.email,
 			       d.contact_number, d.kyc_status, d.status, 1 AS layer, d.joined_at, ARRAY[d.id] AS path
 			FROM distributors d
 			WHERE d.parent_distributor_id = ? AND d.tenant_id = ?
 			UNION ALL
-			SELECT c.id, c.distributor_code, c.parent_distributor_id, c.full_name, c.email,
+			SELECT c.id, c.distributor_code, c.parent_distributor_id, c.referred_by_code, c.full_name, c.email,
 			       c.contact_number, c.kyc_status, c.status, dl.layer + 1 AS layer, c.joined_at, dl.path || c.id
 			FROM distributors c
 			INNER JOIN downline dl ON c.parent_distributor_id = dl.id
 			WHERE dl.layer < ? AND NOT (c.id = ANY(dl.path))
 		)
-		SELECT dl.id, dl.distributor_code, dl.parent_distributor_id, dl.full_name, dl.email,
+		SELECT dl.id, dl.distributor_code, dl.parent_distributor_id, dl.referred_by_code, dl.full_name, dl.email,
 		       dl.contact_number, dl.kyc_status, dl.status, dl.layer, dl.joined_at,
-		       COALESCE((SELECT SUM(o.total_market_revenue) FROM orders o WHERE o.direct_distributor_id = dl.id AND o.status != 'ORDER_CANCELLED' AND o.status != 'RETURNED'), 0) AS personal_sales,
+		       COALESCE((SELECT SUM(o.total_market_revenue) FROM orders o WHERE o.direct_distributor_id = dl.id AND o.status NOT IN ('ORDER_CANCELLED','RETURNED')), 0) AS personal_sales,
+		       COALESCE((SELECT COUNT(*) FROM orders o WHERE o.direct_distributor_id = dl.id AND o.status NOT IN ('ORDER_CANCELLED','RETURNED')), 0) AS order_count,
+		       COALESCE((SELECT SUM(le.amount) FROM ledger_entries le WHERE le.distributor_id = dl.id AND le.status != 'VOIDED' AND le.entry_type = 'COMMISSION_CREDIT'), 0) AS commissions_earned,
 		       COALESCE((SELECT SUM(le.amount) FROM ledger_entries le WHERE le.distributor_id = ? AND le.status != 'VOIDED' AND le.entry_type = 'COMMISSION_CREDIT' AND le.order_id IN (SELECT id FROM orders WHERE direct_distributor_id = dl.id)), 0) AS override_earned
 		FROM downline dl
 		ORDER BY dl.layer ASC, dl.joined_at DESC;
@@ -222,5 +240,84 @@ func GetDownlineTree(db *gorm.DB, tenantID, rootDistributorID uuid.UUID, maxDept
 		return nil, err
 	}
 	return nodes, nil
+}
+
+// GetTenantReferralTree returns all distributors in a tenant with their personal sales, order count, and commissions earned.
+func GetTenantReferralTree(db *gorm.DB, tenantID uuid.UUID) ([]DownlineNode, error) {
+	var nodes []DownlineNode
+	query := `
+		WITH RECURSIVE tree AS (
+			SELECT d.id, d.distributor_code, d.parent_distributor_id, d.referred_by_code, d.full_name, d.email,
+			       d.contact_number, d.kyc_status, d.status, 0 AS layer, d.joined_at, ARRAY[d.id] AS path
+			FROM distributors d
+			WHERE d.tenant_id = ? AND d.parent_distributor_id IS NULL
+			UNION ALL
+			SELECT c.id, c.distributor_code, c.parent_distributor_id, c.referred_by_code, c.full_name, c.email,
+			       c.contact_number, c.kyc_status, c.status, t.layer + 1 AS layer, c.joined_at, t.path || c.id
+			FROM distributors c
+			INNER JOIN tree t ON c.parent_distributor_id = t.id
+			WHERE t.layer < 20 AND NOT (c.id = ANY(t.path))
+		)
+		SELECT t.id, t.distributor_code, t.parent_distributor_id, t.referred_by_code, t.full_name, t.email,
+		       t.contact_number, t.kyc_status, t.status, t.layer, t.joined_at,
+		       COALESCE((SELECT SUM(o.total_market_revenue) FROM orders o WHERE o.direct_distributor_id = t.id AND o.status NOT IN ('ORDER_CANCELLED','RETURNED')), 0) AS personal_sales,
+		       COALESCE((SELECT COUNT(*) FROM orders o WHERE o.direct_distributor_id = t.id AND o.status NOT IN ('ORDER_CANCELLED','RETURNED')), 0) AS order_count,
+		       COALESCE((SELECT SUM(le.amount) FROM ledger_entries le WHERE le.distributor_id = t.id AND le.status != 'VOIDED' AND le.entry_type = 'COMMISSION_CREDIT'), 0) AS commissions_earned,
+		       0 AS override_earned
+		FROM tree t
+		ORDER BY t.layer ASC, t.joined_at ASC;
+	`
+	if err := db.Raw(query, tenantID).Scan(&nodes).Error; err != nil {
+		return nil, err
+	}
+	return nodes, nil
+}
+
+// GetLeaderboard returns ranked distributors by business value & commissions earned.
+func GetLeaderboard(db *gorm.DB, tenantID *uuid.UUID, period string) ([]LeaderboardEntry, error) {
+	var sinceClauseOrder string
+	var sinceClauseLedger string
+	switch period {
+	case "7d":
+		sinceClauseOrder = " AND o.placed_at >= NOW() - INTERVAL '7 days'"
+		sinceClauseLedger = " AND le.created_at >= NOW() - INTERVAL '7 days'"
+	case "30d":
+		sinceClauseOrder = " AND o.placed_at >= NOW() - INTERVAL '30 days'"
+		sinceClauseLedger = " AND le.created_at >= NOW() - INTERVAL '30 days'"
+	}
+
+	tenantFilter := ""
+	var args []interface{}
+	if tenantID != nil {
+		tenantFilter = "WHERE d.tenant_id = ?"
+		args = append(args, *tenantID)
+	}
+
+	query := fmt.Sprintf(`
+		SELECT
+			d.id AS distributor_id,
+			d.distributor_code,
+			d.full_name,
+			t.site_id AS tenant_site_id,
+			d.kyc_status,
+			COALESCE((SELECT COUNT(*) FROM orders o WHERE o.direct_distributor_id = d.id AND o.status NOT IN ('ORDER_CANCELLED','RETURNED') %s), 0) AS order_count,
+			COALESCE((SELECT SUM(o.total_market_revenue) FROM orders o WHERE o.direct_distributor_id = d.id AND o.status NOT IN ('ORDER_CANCELLED','RETURNED') %s), 0) AS business_value,
+			COALESCE((SELECT SUM(le.amount) FROM ledger_entries le WHERE le.distributor_id = d.id AND le.status != 'VOIDED' AND le.entry_type = 'COMMISSION_CREDIT' %s), 0) AS commissions_earned,
+			COALESCE((SELECT COUNT(*) FROM distributors c WHERE c.parent_distributor_id = d.id), 0) AS downline_count
+		FROM distributors d
+		INNER JOIN tenants t ON t.id = d.tenant_id
+		%s
+		ORDER BY business_value DESC, commissions_earned DESC, downline_count DESC, d.joined_at ASC
+		LIMIT 100;
+	`, sinceClauseOrder, sinceClauseOrder, sinceClauseLedger, tenantFilter)
+
+	var rows []LeaderboardEntry
+	if err := db.Raw(query, args...).Scan(&rows).Error; err != nil {
+		return nil, err
+	}
+	for i := range rows {
+		rows[i].Rank = i + 1
+	}
+	return rows, nil
 }
 

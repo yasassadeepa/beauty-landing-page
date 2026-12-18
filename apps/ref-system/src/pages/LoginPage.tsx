@@ -1,31 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { ShieldCheck, Store, Users, ArrowRight } from "lucide-react";
-
-const DEMO_ACCOUNTS = [
-  {
-    label: "Super Admin",
-    email: "superadmin@refsystem.io",
-    pass: "Admin@123",
-    icon: ShieldCheck,
-    desc: "Multi-tenant governance & platform profit-share",
-  },
-  {
-    label: "Kiyona Brand Admin",
-    email: "brand@kiyona.lk",
-    pass: "Brand@123",
-    icon: Store,
-    desc: "Products, 6-layer plans, COD approvals & payouts",
-  },
-  {
-    label: "Demo Distributor",
-    email: "distributor@kiyona.lk",
-    pass: "Dist@123",
-    icon: Users,
-    desc: "Referral link, L1-L6 tree, wallet & withdrawals",
-  },
-];
+import { Lock, ShieldCheck, Store, Users } from "lucide-react";
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
@@ -35,12 +11,12 @@ export const LoginPage: React.FC = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (e?: React.FormEvent, overrideEmail?: string, overridePass?: string) => {
-    if (e) e.preventDefault();
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
     setError("");
     setLoading(true);
     try {
-      const u = await login(overrideEmail ?? email, overridePass ?? password);
+      const u = await login(email, password);
       if (u.role === "SUPER_ADMIN") navigate("/admin");
       else if (u.role === "SITE_OWNER") navigate("/site");
       else navigate("/distributor");
@@ -63,44 +39,52 @@ export const LoginPage: React.FC = () => {
               Multi-Tenant Referral &amp; Profit-Split Portal
             </h1>
             <p className="mt-2 text-sm text-slate-600">
-              Sign in to access your Distributor Network, Brand Admin Console, or Super Admin Governance Dashboard.
+              Sign in with your assigned credentials to access your role-authorized workspace.
             </p>
           </div>
 
           <div className="mt-8 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Quick Demo Access
-            </p>
-            {DEMO_ACCOUNTS.map((acc) => {
-              const Icon = acc.icon;
-              return (
-                <button
-                  key={acc.email}
-                  type="button"
-                  onClick={() => handleLogin(undefined, acc.email, acc.pass)}
-                  className="w-full flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-[#243f2a] hover:bg-[#e6eee2]/40 transition text-left cursor-pointer"
-                >
-                  <div className="p-2 rounded-lg bg-[#243f2a]/10 text-[#243f2a]">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-semibold text-slate-900">{acc.label}</div>
-                    <div className="text-xs text-slate-500 truncate">{acc.desc}</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400" />
-                </button>
-              );
-            })}
+            <div className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+              <div className="p-2 rounded-lg bg-[#243f2a]/10 text-[#243f2a]">
+                <Users className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="text-xs font-semibold text-slate-900">Distributor Portal</div>
+                <div className="text-[11px] text-slate-500">Referral links, L1–L6 tree, leaderboard &amp; payouts</div>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+              <div className="p-2 rounded-lg bg-[#243f2a]/10 text-[#243f2a]">
+                <Store className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="text-xs font-semibold text-slate-900">Brand Admin Console</div>
+                <div className="text-[11px] text-slate-500">COD approvals, commission plans &amp; profit analytics</div>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+              <div className="p-2 rounded-lg bg-[#243f2a]/10 text-[#243f2a]">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="text-xs font-semibold text-slate-900">Role-Based Access Control</div>
+                <div className="text-[11px] text-slate-500">Strict JWT &amp; RBAC isolation per account role</div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div className="p-8 md:p-10 flex flex-col justify-center">
-          <h2 className="text-2xl font-bold text-slate-900">Sign In</h2>
+          <div className="flex items-center gap-2 text-[#243f2a] mb-2">
+            <Lock className="w-4 h-4" />
+            <span className="text-xs font-semibold uppercase tracking-wider">Secure Sign In</span>
+          </div>
+          <h2 className="text-2xl font-bold text-slate-900">Welcome back</h2>
           <p className="text-sm text-slate-500 mt-1">
-            Enter your account credentials below
+            Enter your email and password to continue
           </p>
 
-          <form onSubmit={(e) => handleLogin(e)} className="mt-6 space-y-4">
+          <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                 Email Address
@@ -148,4 +132,3 @@ export const LoginPage: React.FC = () => {
     </div>
   );
 };
-

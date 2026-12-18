@@ -99,6 +99,7 @@ func main() {
 			r.Get("/orders", distH.Orders)
 			r.Post("/payouts", distH.RequestPayout)
 			r.Get("/payouts", distH.ListPayouts)
+			r.Get("/leaderboard", distH.Leaderboard)
 		})
 
 		// Brand Admin / Site Owner Portal Endpoints
@@ -116,6 +117,8 @@ func main() {
 			r.Patch("/orders/{id}/status", siteH.UpdateOrderStatus)
 			r.Get("/payouts", siteH.ListPayouts)
 			r.Patch("/payouts/{id}", siteH.ProcessPayout)
+			r.Get("/referral-tree", siteH.ReferralTree)
+			r.Get("/leaderboard", siteH.Leaderboard)
 		})
 
 		// Super Admin Portal Endpoints
@@ -130,6 +133,8 @@ func main() {
 			r.Get("/analytics", adminH.Analytics)
 			r.Get("/revenue-ledger", adminH.RevenueLedger)
 			r.Get("/audit-logs", adminH.AuditLogs)
+			r.Get("/referral-tree", adminH.ReferralTree)
+			r.Get("/leaderboard", adminH.Leaderboard)
 		})
 	})
 

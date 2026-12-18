@@ -37,6 +37,7 @@ func main() {
 	filePath := flag.String("file", "", "Path to exported Google Sheets JSON or CSV file")
 	siteID := flag.String("site", "kiyona", "Target tenant site_id")
 	outCreds := flag.String("out", "migrated_credentials.csv", "Output CSV path for generated distributor login credentials")
+	clean := flag.Bool("clean", false, "Clean existing distributors (and DISTRIBUTOR users) for this tenant before importing")
 	flag.Parse()
 
 	if *filePath == "" {
@@ -55,6 +56,12 @@ func main() {
 	var tenant domain.Tenant
 	if err := db.Where("site_id = ?", *siteID).First(&tenant).Error; err != nil {
 		log.Fatalf("tenant %q not found: %v", *siteID, err)
+	}
+
+	if *clean {
+		log.Printf("Cleaning existing distributors and DISTRIBUTOR user accounts for tenant %q...", tenant.SiteID)
+		db.Where("tenant_id = ?", tenant.ID).Delete(&domain.Distributor{})
+		db.Where("tenant_id = ? AND role = ?", tenant.ID, domain.RoleDistributor).Delete(&domain.User{})
 	}
 
 	records, err := loadRecords(*filePath)
