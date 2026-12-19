@@ -83,7 +83,7 @@ const ShopPage = ({ onNavigateHome }) => {
     const query = searchQuery.trim().toLowerCase();
 
     const list = ALL_PRODUCTS.filter((product) => {
-      const matchesCategory = product.tags.includes(activeCategory);
+      const matchesCategory = (product.tags || ["all-needs"]).includes(activeCategory);
       if (!matchesCategory) return false;
       if (!query) return true;
 
@@ -122,13 +122,13 @@ const ShopPage = ({ onNavigateHome }) => {
             type="button"
             onClick={onNavigateHome}
             className="cursor-pointer border-0 bg-transparent p-0 text-left text-[#243f2a]"
-            aria-label="Back to KIYONI home"
+            aria-label="Back to AARYAN Ayurveda home"
           >
             <span className="block font-['Cormorant_Garamond',serif] text-[30px] font-normal uppercase leading-[0.84] tracking-[0.04em] max-[767px]:text-[24px]">
-              KIYONI
+              AARYAN
             </span>
             <small className="mt-[4px] block font-['Great_Vibes',cursive] text-[15px] font-normal lowercase leading-none text-[#5c7a5d]">
-              ayurvedic beauty
+              ayurveda
             </small>
           </button>
 
@@ -174,7 +174,7 @@ const ShopPage = ({ onNavigateHome }) => {
           <div className="flex flex-wrap items-end justify-between gap-[24px]">
             <div>
               <p className="mb-[12px] mt-0 font-['Inter',sans-serif] text-[14px] font-medium uppercase tracking-[0.2em] text-[#6d8b69]">
-                KIYONI &amp; Aarya Ayurveda Shop
+                AARYAN Ayurveda Shop
               </p>
               <h1 className="m-0 font-['Cormorant_Garamond',serif] text-[clamp(42px,4.2vw,68px)] font-light leading-[1.04] tracking-[-0.04em] text-[#243f2a]">
                 All Skin, Hair &amp; Wellness Products

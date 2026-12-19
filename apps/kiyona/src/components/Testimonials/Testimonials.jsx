@@ -13,19 +13,19 @@ const testimonials = [
   {
     id: 1,
     quote:
-      "I started using the Kiyoni Advanced Skin Lightening Face Cream and Body Lotion together. Within weeks my dark spots faded and my skin felt deeply hydrated and radiant.",
-    author: "Kiyoni Face & Body Care Customer",
+      "I started using Aaryan Kunkumadhi Face Cream daily. Within weeks my dark spots faded and my skin felt deeply nourished with a natural golden glow.",
+    author: "Aaryan Kunkumadhi Face Cream Customer",
   },
   {
     id: 2,
     quote:
-      "Kiyoni Maha Kesha Wardhani Hair Serum completely reduced my hair fall without feeling greasy. My hair feels thicker, shinier, and healthier from root to tip.",
-    author: "Kiyoni Hair Serum Customer",
+      "Aaryan Hair Serum completely reduced my hair fall without feeling greasy. My hair roots feel stronger, thicker, and healthier from root to tip.",
+    author: "Aaryan Hair Serum Customer",
   },
   {
     id: 3,
     quote:
-      "The Salicylic 2% Acne Defense Serum calmed my breakouts fast, and Aarya Pain Relief Oil has been a lifesaver for my parents’ knee pain. Genuine Ayurvedic quality.",
+      "The Salicylic 2% Anti-Acne Face Serum calmed my breakouts fast, and Aaryan Head Massage Oil relieves stress after long workdays. Genuine Ayurvedic quality.",
     author: "Verified Sri Lanka Customer",
   },
 ];

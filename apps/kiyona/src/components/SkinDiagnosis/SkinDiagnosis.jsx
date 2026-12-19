@@ -108,7 +108,7 @@ const SkinDiagnosis = () => {
             <span className="block whitespace-nowrap max-[1024px]:whitespace-normal">
               Find your ideal
             </span>
-            <span className="block">Kiyoni routine</span>
+            <span className="block">Aaryan routine</span>
           </h2>
 
           <p className={bodyTextClass}>

@@ -324,7 +324,7 @@ const CartDrawer = () => {
                 Your cart is empty
               </p>
               <p className="mx-auto mb-0 mt-[10px] max-w-[260px] font-['Inter',sans-serif] text-[14px] leading-[1.55] text-[#5c7a5d]">
-                Add your favorite Kiyoni &amp; Aarya Ayurveda products and they
+                Add your favorite Aaryan Ayurveda products and they
                 will appear here.
               </p>
               <button

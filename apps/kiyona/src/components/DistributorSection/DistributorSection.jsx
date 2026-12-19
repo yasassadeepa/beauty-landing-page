@@ -166,17 +166,15 @@ const DistributorSection = () => {
           </p>
 
           <h2 className="m-0 font-['Cormorant_Garamond',serif] text-[clamp(46px,4vw,74px)] font-light leading-[1.06] tracking-[-0.045em] text-[#243f2a]">
-            Become a KIYONI
+            Become an AARYAN
             <span className="block">Distributor</span>
           </h2>
 
           <p className="mb-0 mt-[22px] max-w-[520px] font-['Inter',sans-serif] text-[16px] leading-[1.6] text-[#4f744e]">
             Join our growing islandwide network distributing{" "}
-            <strong className="text-[#243f2a]">KIYONI</strong> skin &amp; hair
-            essentials and{" "}
-            <strong className="text-[#243f2a]">Aarya Ayurveda</strong>{" "}
-            products. Register your interest and our team will reach out with
-            wholesale pricing and territory details.
+            <strong className="text-[#243f2a]">AARYAN Ayurveda</strong> skin,
+            hair &amp; wellness essentials. Register your interest and our team
+            will reach out with wholesale pricing and territory details.
           </p>
 
           <div className="mt-[28px] space-y-[12px] rounded-[18px] border border-[#8fa58d]/35 bg-white/80 p-[22px]">
@@ -407,7 +405,7 @@ const DistributorSection = () => {
                     Terms and Conditions
                   </strong>{" "}
                   and confirm that the information provided above is accurate
-                  for distributor registration with KIYONI &amp; Opulux Ayurveda
+                  for distributor registration with AARYAN Ayurveda &amp; Opulux Ayurveda
                   (Pvt) Ltd.
                 </span>
               </label>

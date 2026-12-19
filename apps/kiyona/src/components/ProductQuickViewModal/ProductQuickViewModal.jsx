@@ -122,7 +122,7 @@ const ProductQuickViewModal = ({
 
               <div>
                 <p className="mb-[8px] mt-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.18em] text-[#6d8b69]">
-                  {product.brand || "KIYONI"} • {product.volume}
+                  {product.brand || "AARYAN AYURVEDA"} • {product.volume}
                 </p>
 
                 <h3 className="m-0 pr-[40px] font-['Cormorant_Garamond',serif] text-[34px] font-normal leading-[1.08] tracking-[-0.03em] text-[#243f2a] max-[767px]:text-[28px]">

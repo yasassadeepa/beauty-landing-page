@@ -88,7 +88,34 @@ const CustomerAccountDrawer = () => {
   };
 
   useEffect(() => {
-    loadCustomerData();
+    let active = true;
+    const init = async () => {
+      if (!getCustomerToken()) return;
+      try {
+        const [profRes, ordRes] = await Promise.all([
+          getCustomerProfile(),
+          getCustomerOrders(),
+        ]);
+        if (!active) return;
+        const u = profRes.user;
+        setUser(u);
+        setProfileForm({
+          fullName: u.fullName || "",
+          phone: u.phone || "",
+          address: u.address || "",
+        });
+        setOrders(ordRes.orders || []);
+        window.dispatchEvent(
+          new CustomEvent("kiyoni-customer-updated", { detail: { user: u } })
+        );
+      } catch {
+        if (!active) return;
+        logoutCustomer();
+        setUser(null);
+        setOrders([]);
+      }
+    };
+    init();
 
     const handleOpen = (e) => {
       if (e.detail?.tab) setActiveTab(e.detail.tab);
@@ -96,7 +123,10 @@ const CustomerAccountDrawer = () => {
       loadCustomerData();
     };
     window.addEventListener("kiyoni-open-account", handleOpen);
-    return () => window.removeEventListener("kiyoni-open-account", handleOpen);
+    return () => {
+      active = false;
+      window.removeEventListener("kiyoni-open-account", handleOpen);
+    };
   }, []);
 
   const handleLogin = async (e) => {
@@ -177,7 +207,7 @@ const CustomerAccountDrawer = () => {
         <div className="flex items-start justify-between gap-[16px] border-b border-[#8fa58d]/25 px-[22px] py-[20px]">
           <div>
             <p className="mb-[5px] mt-0 font-['Inter',sans-serif] text-[11px] font-medium uppercase tracking-[0.22em] text-[#8fa58d]">
-              {user ? "Customer Account" : "KIYONI Shopper"}
+              {user ? "Customer Account" : "AARYAN Ayurveda Shopper"}
             </p>
             <h2 className="m-0 font-['Cormorant_Garamond',serif] text-[32px] font-light leading-none tracking-[-0.04em] text-[#243f2a]">
               {user ? user.fullName : authMode === "login" ? "Sign In" : "Create Account"}

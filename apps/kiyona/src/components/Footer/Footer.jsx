@@ -5,12 +5,12 @@ const containerClass =
 
 const footerLinks = {
   shop: [
-    "Kiyoni Face Cream",
-    "Kiyoni Body Lotion",
-    "Kiyoni Hair Serum",
-    "Face Serums",
-    "Aaryan Foot Cream",
-    "Aarya Oils",
+    "Kunkumadhi Face Cream",
+    "Aaryan Hair Serum",
+    "Anti-Acne Face Serum",
+    "Foot Crack Cream",
+    "Head Massage Oil",
+    "Peenas Oil",
   ],
   help: [
     "Hotline: +94 74 133 7548",
@@ -225,11 +225,11 @@ const Footer = () => {
                 className="inline-block text-[#243f2a] no-underline"
               >
                 <span className="block font-['Cormorant_Garamond',serif] text-[39px] font-normal uppercase leading-[0.86] tracking-[0.04em] max-[767px]:text-[34px]">
-                  KIYONI
+                  AARYAN
                 </span>
 
                 <small className="mt-[7px] block pl-[23px] font-['Great_Vibes',cursive] text-[18px] font-normal lowercase leading-none tracking-[0.03em] max-[1024px]:pl-0 max-[767px]:text-[16px]">
-                  ayurvedic beauty
+                  ayurveda
                 </small>
               </a>
 
@@ -315,7 +315,7 @@ const Footer = () => {
       >
         <p className="m-0 font-['Inter',sans-serif] text-[16px] font-normal leading-none tracking-[-0.035em] text-[#6d8b69] max-[767px]:max-w-[310px] max-[767px]:text-center max-[767px]:text-[14px] max-[767px]:leading-[1.45]">
           © {currentYear}{" "}
-          <span className="font-semibold text-[#243f2a]">KIYONI &amp; Aarya Ayurveda</span>. All
+          <span className="font-semibold text-[#243f2a]">AARYAN Ayurveda</span>. All
           rights reserved.
         </p>
 

@@ -103,10 +103,10 @@ const AboutSection = () => {
 
           <h2 className={sectionHeadingClass}>
             <span className="block whitespace-nowrap max-[767px]:whitespace-normal">
-              Kiyoni &amp; Aarya
+              Aaryan Ayurveda
             </span>
             <span className="block whitespace-nowrap max-[767px]:whitespace-normal">
-              Ayurveda heritage
+              heritage &amp; care
             </span>
           </h2>
         </div>
@@ -115,19 +115,19 @@ const AboutSection = () => {
           className={`pt-[4px] transition-all delay-[120ms] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1024px]:pt-0 ${rightAnimation}`}
         >
           <p className={`m-0 max-w-[730px] ${bodyTextClass}`}>
-            KIYONI brings together Sri Lankan Ayurvedic botanical wisdom and
-            proven dermatological actives — Pure Vitamin C, Alpha-Arbutin,
-            Niacinamide, Retinol, and Salicylic Acid 2% — for natural care with
-            visible results.
+            AARYAN Ayurveda brings together authentic Sri Lankan Ayurvedic
+            botanical wisdom — Kunkumadhi saffron actives, root-strengthening
+            herbal serums, and Salicylic Acid 2% — for natural care with visible
+            results.
           </p>
 
           <p
             className={`mb-0 mt-[36px] max-w-[800px] max-[767px]:mt-[24px] ${bodyTextClass}`}
           >
             Manufactured by PureLife Wellness (Pvt) Ltd in Panagoda and
-            marketed by Opulux Ayurveda (Pvt) Ltd, our collection spans
-            brightening face creams, 24h body lotions, hair serums, foot care,
-            and traditional Aarya Ayurveda therapeutic oils.
+            marketed by Opulux Ayurveda (Pvt) Ltd, our signature collection
+            spans Kunkumadhi Face Cream, Hair Serum, Anti-Acne Face Serum, Foot
+            Crack Healing Cream, Head Massage Oil, and Peenas Oil.
           </p>
         </div>
       </div>
@@ -172,7 +172,7 @@ const AboutSection = () => {
           <span
             className={`font-['Cormorant_Garamond',serif] text-[clamp(32px,3.15vw,54px)] font-light leading-none tracking-[-0.058em] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:text-[clamp(29px,9.5vw,42px)] ${upAnimation}`}
           >
-            Explore our complete Kiyoni &amp; Aarya Ayurveda collection
+            Explore our complete Aaryan Ayurveda collection
           </span>
 
           <ArrowIcon className="h-[32px] w-[86px] shrink-0 transition-transform duration-500 group-hover:translate-x-[10px] max-[767px]:w-[62px]" />

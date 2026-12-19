@@ -1,9 +1,32 @@
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState } from "react";
 import Home from "./components/Home/Home";
 import ShopPage from "./components/ShopPage/ShopPage";
 import CartDrawer from "./components/CartDrawer/CartDrawer";
 import CustomerAccountDrawer from "./components/CustomerAccountDrawer/CustomerAccountDrawer";
 import { captureReferralFromUrl } from "./utils/referralTracker";
+
+class StorefrontErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="min-h-screen bg-[#f7faf4] p-8 font-sans text-[#243f2a]">
+          <h1 className="text-2xl font-bold">Storefront Error</h1>
+          <pre className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-xs text-red-800 whitespace-pre-wrap">
+            {String(this.state.error?.stack || this.state.error)}
+          </pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const App = () => {
   const [activePage, setActivePage] = useState(() =>
@@ -37,7 +60,7 @@ const App = () => {
   };
 
   return (
-    <>
+    <StorefrontErrorBoundary>
       {activePage === "shop" ? (
         <ShopPage onNavigateHome={openHome} />
       ) : (
@@ -45,7 +68,7 @@ const App = () => {
       )}
       <CartDrawer />
       <CustomerAccountDrawer />
-    </>
+    </StorefrontErrorBoundary>
   );
 };
 

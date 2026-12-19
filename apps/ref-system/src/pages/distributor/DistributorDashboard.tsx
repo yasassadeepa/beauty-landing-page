@@ -43,12 +43,12 @@ type Tab = "overview" | "tree" | "leaderboard" | "ledger" | "orders" | "payouts"
 
 const PRODUCT_OPTIONS = [
   { sku: "", label: "Storefront Home (All Products)" },
-  { sku: "kiyoni-face-cream", label: "Kiyoni Face Cream" },
-  { sku: "kiyoni-body-lotion", label: "Kiyoni Body Lotion" },
-  { sku: "kiyoni-hair-serum", label: "Kiyoni Hair Serum" },
-  { sku: "aarya-joint-pain-oil", label: "Aarya Joint Pain Oil" },
-  { sku: "aarya-headache-oil", label: "Aarya Headache Oil" },
-  { sku: "aarya-catarrh-oil", label: "Aarya Catarrh Oil" },
+  { sku: "aaryan-kunkumadhi-face-cream", label: "Aaryan Kunkumadhi Face Cream (30g)" },
+  { sku: "aaryan-hair-serum", label: "Aaryan Hair Serum (50ml)" },
+  { sku: "aaryan-anti-acne-serum", label: "Aaryan Anti-Acne Face Serum (50ml)" },
+  { sku: "aaryan-foot-crack-cream", label: "Aaryan Foot Crack Healing Cream (30g)" },
+  { sku: "aaryan-head-massage-oil", label: "Aaryan Head Massage Oil (100ml)" },
+  { sku: "aaryan-peenas-oil", label: "Aaryan Peenas Oil (100ml)" },
 ];
 
 export const DistributorDashboard: React.FC = () => {
