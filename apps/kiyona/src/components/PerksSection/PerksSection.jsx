@@ -121,6 +121,8 @@ const PerksSection = () => {
             <img
               src={perk.icon}
               alt={perk.alt}
+              loading="lazy"
+              decoding="async"
               className="mb-[58px] block h-[86px] w-[86px] object-contain max-[1280px]:mb-[50px] max-[1280px]:h-[76px] max-[1280px]:w-[76px] max-[767px]:mb-[34px] max-[767px]:h-[64px] max-[767px]:w-[64px]"
             />
 

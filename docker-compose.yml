@@ -41,6 +41,7 @@ services:
       SEED_DEMO_DATA: "true"
     ports:
       - "8080:8080"
+    restart: unless-stopped
 
 volumes:
   pgdata:

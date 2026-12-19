@@ -113,7 +113,7 @@ const RitualsSection = () => {
                     onClick={() => setQuickViewProduct(product)}
                     aria-label={`View ${product.name}`}
                   >
-                    <img src={product.image} alt={product.fullName || product.name} loading="lazy" />
+                    <img src={product.image} alt={product.fullName || product.name} loading="lazy" decoding="async" />
                   </button>
                   <div className="ritual-card__copy">
                     <span>{product.volume} · {product.category}</span>
@@ -155,7 +155,7 @@ const RitualsSection = () => {
                         onClick={() => setQuickViewProduct(product)}
                         aria-label={`View ${product.name}`}
                       >
-                        <img src={product.image} alt={product.fullName || product.name} loading="lazy" />
+                        <img src={product.image} alt={product.fullName || product.name} loading="lazy" decoding="async" />
                       </button>
                     ))}
                   </div>

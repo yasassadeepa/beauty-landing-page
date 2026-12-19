@@ -1,4 +1,4 @@
-A-- 007_nine_aaryan_png_products.sql
+-- 007_nine_aaryan_png_products.sql
 -- Replace tenant products with the exact 9 Aaryan Ayurveda products matching the transparent PNG catalog
 
 DELETE FROM products

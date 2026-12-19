@@ -40,6 +40,8 @@ const TraditionSection = () => {
             <img
               src={leadProduct.image}
               alt={leadProduct.name}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-contain drop-shadow-md"
             />
             <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#8a5d19]">

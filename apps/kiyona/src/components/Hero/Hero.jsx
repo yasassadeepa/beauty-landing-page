@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { ALL_PRODUCTS, HERO_SOCIAL_PROOF } from "../../data/products";
+import flagshipImage from "../../assets/images/hero/aaryan-face-cream.webp";
 import ProductQuickViewModal from "../ProductQuickViewModal/ProductQuickViewModal";
 import "./Hero.css";
 
@@ -49,7 +50,7 @@ const Hero = ({ onOpenShop }) => {
     brand: "AARYAN AYURVEDA",
     volume: "30 g",
     price: 0,
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image%20%281%29.png-tKrneJ6tNRHp3Y8Gjk2wcKIOLJxA3B.webp",
+    image: flagshipImage,
     description: "A nourishing Ayurvedic face cream for soft, moisturized-looking skin and a naturally radiant feel.",
     benefits: ["Comforting daily moisture", "Leaves skin feeling soft and nourished", "A simple addition to your face-care ritual"],
     howToUse: "Apply a small amount to clean face and neck as part of your skincare routine.",
