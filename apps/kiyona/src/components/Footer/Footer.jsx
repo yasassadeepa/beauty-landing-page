@@ -163,14 +163,14 @@ const Footer = () => {
   return (
     <footer
       id="footer"
-      className="w-full max-w-full overflow-x-hidden bg-[#f2f6ef]"
+      className="w-full max-w-full overflow-x-hidden bg-[#FAF6EE]"
     >
       {/* ==================== Newsletter Area ==================== */}
-      <div className="w-full max-w-full overflow-x-hidden bg-[#B88616] text-[#f7faf4]">
+      <div className="w-full max-w-full overflow-x-hidden bg-[#B88616] text-[#FAF6EE]">
         <div
           className={`${containerClass} flex min-h-[214px] items-center justify-between gap-[70px] max-[1024px]:min-h-[260px] max-[1024px]:flex-col max-[1024px]:items-start max-[1024px]:justify-center max-[1024px]:gap-[34px] max-[767px]:min-h-[235px] max-[767px]:gap-[28px]`}
         >
-          <h2 className="m-0 max-w-[610px] font-['Cormorant_Garamond',serif] text-[clamp(54px,4.2vw,70px)] font-light leading-[1.08] tracking-[-0.055em] text-[#f7faf4] max-[1280px]:text-[clamp(48px,4.6vw,62px)] max-[767px]:max-w-[330px] max-[767px]:text-[clamp(32px,10vw,40px)]">
+          <h2 className="m-0 max-w-[610px] font-['Cormorant_Garamond',serif] text-[clamp(54px,4.2vw,70px)] font-light leading-[1.08] tracking-[-0.055em] text-[#FAF6EE] max-[1280px]:text-[clamp(48px,4.6vw,62px)] max-[767px]:max-w-[330px] max-[767px]:text-[clamp(32px,10vw,40px)]">
             Subscribe to get 10% off
             <span className="block">your first order</span>
           </h2>
@@ -179,7 +179,7 @@ const Footer = () => {
             onSubmit={handleNewsletterSubmit}
             className="w-[min(100%,538px)] max-w-full"
           >
-            <div className="flex h-[72px] w-full max-w-full overflow-hidden border border-[#f7faf4]/80 bg-[#f7faf4] max-[767px]:h-[58px]">
+            <div className="flex h-[72px] w-full max-w-full overflow-hidden border border-[#FAF6EE]/80 bg-[#FAF6EE] max-[767px]:h-[58px]">
               <input
                 type="email"
                 value={email}
@@ -195,7 +195,7 @@ const Footer = () => {
 
               <button
                 type="submit"
-                className="flex h-full w-[88px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-[#B88616]/45 bg-transparent p-0 text-[#161210] transition duration-300 hover:bg-[#e6eee2] max-[767px]:w-[66px]"
+                className="flex h-full w-[88px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-[#B88616]/45 bg-transparent p-0 text-[#161210] transition duration-300 hover:bg-[#F5EFE4] max-[767px]:w-[66px]"
                 aria-label="Subscribe"
               >
                 <ArrowIcon className="h-[22px] w-[48px] transition-transform duration-300 hover:translate-x-[5px] max-[767px]:w-[36px]" />
@@ -205,7 +205,7 @@ const Footer = () => {
             {(formMessage || formError) && (
               <p
                 className={`mb-0 mt-[12px] font-['Inter',sans-serif] text-[14px] font-normal leading-none tracking-[-0.02em] ${
-                  formError ? "text-[#fff2f2]" : "text-[#f7faf4]"
+                  formError ? "text-[#fff2f2]" : "text-[#FAF6EE]"
                 }`}
               >
                 {formError || formMessage}
@@ -314,7 +314,7 @@ const Footer = () => {
       <div
         className={`${containerClass} flex min-h-[62px] max-w-full items-center justify-between gap-[28px] overflow-hidden max-[767px]:flex-col max-[767px]:items-center max-[767px]:justify-center max-[767px]:gap-[14px] max-[767px]:py-[18px] max-[767px]:text-center`}
       >
-        <p className="m-0 font-['Inter',sans-serif] text-[16px] font-normal leading-none tracking-[-0.035em] text-[#6d8b69] max-[767px]:max-w-[310px] max-[767px]:text-center max-[767px]:text-[14px] max-[767px]:leading-[1.45]">
+        <p className="m-0 font-['Inter',sans-serif] text-[16px] font-normal leading-none tracking-[-0.035em] text-[#6C6257] max-[767px]:max-w-[310px] max-[767px]:text-center max-[767px]:text-[14px] max-[767px]:leading-[1.45]">
           © {currentYear}{" "}
           <span className="font-semibold text-[#161210]">AARYAN Ayurveda</span>. All
           rights reserved.

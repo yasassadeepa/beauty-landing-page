@@ -12,7 +12,7 @@ const sectionHeadingClass =
   "m-0 font-['Cormorant_Garamond',serif] text-[clamp(56px,4.2vw,82px)] font-light leading-[1.08] tracking-[-0.056em] text-[#161210] max-[1440px]:text-[clamp(50px,4.35vw,62px)] max-[1280px]:text-[clamp(48px,4.25vw,58px)] max-[1024px]:text-[clamp(52px,6.2vw,68px)] max-[767px]:text-[clamp(38px,11vw,54px)] max-[430px]:text-[40px]";
 
 const bodyTextClass =
-  "font-['Inter',sans-serif] text-[clamp(20px,1.42vw,24px)] font-normal leading-[1.34] tracking-[-0.058em] text-[#4f744e] max-[1280px]:text-[21px] max-[767px]:text-[18px] max-[767px]:leading-[1.46]";
+  "font-['Inter',sans-serif] text-[clamp(20px,1.42vw,24px)] font-normal leading-[1.34] tracking-[-0.058em] text-[#6C6257] max-[1280px]:text-[21px] max-[767px]:text-[18px] max-[767px]:leading-[1.46]";
 
 const brandPillars = [
   "ROOTED IN AYURVEDA",
@@ -88,7 +88,7 @@ const AboutSection = () => {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#f2f6ef]"
+      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#FAF6EE]"
     >
       {/* ==================== About Content ==================== */}
       <div

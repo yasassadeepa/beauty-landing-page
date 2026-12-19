@@ -56,13 +56,6 @@ button {
   outline-offset: 3px;
 }
 
-[class*="text-[#8fa58d]"], [class*="placeholder:text-[#8fa58d]"] { color: var(--aaryan-gold) !important; }
-[class*="text-[#4f744e]"], [class*="text-[#5c7a5d]"], [class*="text-[#6d8b69]"] { color: #6c6257 !important; }
-[class*="bg-[#243f2a]"], [class*="bg-[#2f6334]"], [class*="hover:bg-[#1a2f1f]"] { background-color: var(--aaryan-ink) !important; }
-[class*="text-[#2f6334]"] { color: var(--aaryan-gold) !important; }
-[class*="bg-[#f2f6ef]"], [class*="bg-[#f7faf4]"] { background-color: var(--aaryan-ivory) !important; }
-[class*="bg-[#e6eee2]"] { background-color: #F5EFE4 !important; }
-[class*="border-[#8fa58d]"] { border-color: rgb(184 134 22 / 28%) !important; }
 
 
 .gold-hotspot-ring {

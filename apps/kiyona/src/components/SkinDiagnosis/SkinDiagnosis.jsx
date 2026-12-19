@@ -12,10 +12,10 @@ const sectionHeadingClass =
   "m-0 font-['Cormorant_Garamond',serif] text-[clamp(56px,4.2vw,82px)] font-light leading-[1.08] tracking-[-0.056em] text-[#161210] max-[1440px]:text-[clamp(52px,4.25vw,72px)] max-[1280px]:text-[clamp(48px,4.9vw,64px)] max-[1024px]:text-[clamp(52px,6.2vw,68px)] max-[767px]:text-[clamp(38px,11vw,54px)] max-[430px]:text-[40px]";
 
 const bodyTextClass =
-  "mb-0 mt-[32px] max-w-[700px] font-['Inter',sans-serif] text-[clamp(20px,1.42vw,24px)] font-normal leading-[1.34] tracking-[-0.058em] text-[#4f744e] max-[1280px]:mt-[26px] max-[1280px]:text-[21px] max-[1024px]:mx-auto max-[767px]:mt-[20px] max-[767px]:text-[18px] max-[767px]:leading-[1.46]";
+  "mb-0 mt-[32px] max-w-[700px] font-['Inter',sans-serif] text-[clamp(20px,1.42vw,24px)] font-normal leading-[1.34] tracking-[-0.058em] text-[#6C6257] max-[1280px]:mt-[26px] max-[1280px]:text-[21px] max-[1024px]:mx-auto max-[767px]:mt-[20px] max-[767px]:text-[18px] max-[767px]:leading-[1.46]";
 
 const buttonClass =
-  "group mt-[46px] inline-flex h-[64px] w-[306px] items-center justify-center gap-[20px] border border-[#161210] bg-transparent font-['Inter',sans-serif] text-[20px] font-normal leading-none tracking-[-0.045em] text-[#161210] no-underline transition duration-300 hover:bg-[#161210] hover:text-[#f7faf4] max-[1280px]:mt-[38px] max-[1280px]:h-[60px] max-[1280px]:w-[286px] max-[1280px]:text-[19px] max-[767px]:mt-[32px] max-[767px]:h-[54px] max-[767px]:w-[244px] max-[767px]:gap-[15px] max-[767px]:text-[16px]";
+  "group mt-[46px] inline-flex h-[64px] w-[306px] items-center justify-center gap-[20px] border border-[#161210] bg-transparent font-['Inter',sans-serif] text-[20px] font-normal leading-none tracking-[-0.045em] text-[#161210] no-underline transition duration-300 hover:bg-[#161210] hover:text-[#FAF6EE] max-[1280px]:mt-[38px] max-[1280px]:h-[60px] max-[1280px]:w-[286px] max-[1280px]:text-[19px] max-[767px]:mt-[32px] max-[767px]:h-[54px] max-[767px]:w-[244px] max-[767px]:gap-[15px] max-[767px]:text-[16px]";
 
 const ArrowIcon = ({ className = "" }) => (
   <svg viewBox="0 0 64 24" aria-hidden="true" className={className}>
@@ -79,7 +79,7 @@ const SkinDiagnosis = () => {
     <section
       ref={sectionRef}
       id="diagnosis"
-      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#f2f6ef]"
+      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#FAF6EE]"
     >
       {/* ==================== Skin Diagnosis Content ==================== */}
       <div

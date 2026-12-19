@@ -113,7 +113,7 @@ const Testimonials = () => {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#f2f6ef]"
+      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#FAF6EE]"
     >
       {/* ==================== Testimonials Content ==================== */}
       <div
@@ -123,7 +123,7 @@ const Testimonials = () => {
         <div
           className={`relative mx-auto flex h-[clamp(560px,42vw,700px)] w-[min(100%,470px)] items-center justify-center transition-all duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1440px]:h-[610px] max-[1280px]:h-[540px] max-[1024px]:h-[510px] max-[767px]:h-[420px] max-[430px]:h-[360px] ${imageAnimation}`}
         >
-          <div className="absolute left-1/2 top-1/2 h-full w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[#e6eee2]" />
+          <div className="absolute left-1/2 top-1/2 h-full w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[#F5EFE4]" />
 
           <img
             src={TESTIMONIAL_IMAGE}

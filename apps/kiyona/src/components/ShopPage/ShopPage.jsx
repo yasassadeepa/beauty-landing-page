@@ -112,9 +112,9 @@ const ShopPage = ({ onNavigateHome }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f2f6ef] text-[#161210]">
+    <div className="min-h-screen bg-[#FAF6EE] text-[#161210]">
       {/* ==================== Shop Sticky Header ==================== */}
-      <header className="sticky top-0 z-40 border-b border-[#B88616]/30 bg-[#f2f6ef]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#B88616]/30 bg-[#FAF6EE]/95 backdrop-blur-md">
         <div
           className={`${containerClass} flex h-[78px] items-center justify-between gap-[20px] max-[767px]:h-[68px]`}
         >
@@ -127,7 +127,7 @@ const ShopPage = ({ onNavigateHome }) => {
             <span className="block font-['Cormorant_Garamond',serif] text-[30px] font-normal uppercase leading-[0.84] tracking-[0.04em] max-[767px]:text-[24px]">
               AARYAN
             </span>
-            <small className="mt-[4px] block font-['Cormorant_Garamond',serif] italic text-[15px] font-normal lowercase leading-none text-[#5c7a5d]">
+            <small className="mt-[4px] block font-['Cormorant_Garamond',serif] italic text-[15px] font-normal lowercase leading-none text-[#6C6257]">
               ayurveda
             </small>
           </button>
@@ -136,7 +136,7 @@ const ShopPage = ({ onNavigateHome }) => {
             <button
               type="button"
               onClick={onNavigateHome}
-              className="cursor-pointer border-0 bg-transparent p-0 font-['Inter',sans-serif] text-[15px] font-medium uppercase tracking-[0.06em] text-[#5c7a5d] transition hover:text-[#161210] max-[767px]:text-[13px]"
+              className="cursor-pointer border-0 bg-transparent p-0 font-['Inter',sans-serif] text-[15px] font-medium uppercase tracking-[0.06em] text-[#6C6257] transition hover:text-[#161210] max-[767px]:text-[13px]"
             >
               Home
             </button>
@@ -150,7 +150,7 @@ const ShopPage = ({ onNavigateHome }) => {
               onClick={() =>
                 window.dispatchEvent(new CustomEvent("kiyoni-open-account"))
               }
-              className="cursor-pointer border-0 bg-transparent p-0 font-['Inter',sans-serif] text-[15px] font-medium uppercase tracking-[0.06em] text-[#5c7a5d] transition hover:text-[#161210] max-[767px]:text-[13px]"
+              className="cursor-pointer border-0 bg-transparent p-0 font-['Inter',sans-serif] text-[15px] font-medium uppercase tracking-[0.06em] text-[#6C6257] transition hover:text-[#161210] max-[767px]:text-[13px]"
             >
               Account
             </button>
@@ -160,7 +160,7 @@ const ShopPage = ({ onNavigateHome }) => {
               onClick={() =>
                 window.dispatchEvent(new CustomEvent("beauty-open-cart"))
               }
-              className="cursor-pointer rounded-full border border-[#161210] bg-[#161210] px-[18px] py-[9px] font-['Inter',sans-serif] text-[13px] font-medium uppercase tracking-[0.08em] text-white transition hover:bg-[#1a2f1f] max-[767px]:px-[13px] max-[767px]:py-[7px] max-[767px]:text-[12px]"
+              className="cursor-pointer rounded-full border border-[#161210] bg-[#161210] px-[18px] py-[9px] font-['Inter',sans-serif] text-[13px] font-medium uppercase tracking-[0.08em] text-white transition hover:bg-[#4A0E12] max-[767px]:px-[13px] max-[767px]:py-[7px] max-[767px]:text-[12px]"
             >
               Cart ({cartCount})
             </button>
@@ -169,11 +169,11 @@ const ShopPage = ({ onNavigateHome }) => {
       </header>
 
       {/* ==================== Shop Banner ==================== */}
-      <section className="border-b border-[#B88616]/30 bg-[#e6eee2]/65 py-[54px] max-[767px]:py-[38px]">
+      <section className="border-b border-[#B88616]/30 bg-[#F5EFE4]/65 py-[54px] max-[767px]:py-[38px]">
         <div className={containerClass}>
           <div className="flex flex-wrap items-end justify-between gap-[24px]">
             <div>
-              <p className="mb-[12px] mt-0 font-['Inter',sans-serif] text-[14px] font-medium uppercase tracking-[0.2em] text-[#6d8b69]">
+              <p className="mb-[12px] mt-0 font-['Inter',sans-serif] text-[14px] font-medium uppercase tracking-[0.2em] text-[#6C6257]">
                 AARYAN Ayurveda Shop
               </p>
               <h1 className="m-0 font-['Cormorant_Garamond',serif] text-[clamp(42px,4.2vw,68px)] font-light leading-[1.04] tracking-[-0.04em] text-[#161210]">
@@ -182,7 +182,7 @@ const ShopPage = ({ onNavigateHome }) => {
             </div>
 
             <div className="rounded-[14px] border border-[#B88616]/35 bg-white/80 px-[18px] py-[12px]">
-              <p className="m-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6d8b69]">
+              <p className="m-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6C6257]">
                 Islandwide Cash on Delivery
               </p>
               <a
@@ -230,7 +230,7 @@ const ShopPage = ({ onNavigateHome }) => {
                   className={`h-[40px] cursor-pointer rounded-full border px-[18px] font-['Inter',sans-serif] text-[14px] font-medium transition ${
                     isActive
                       ? "border-[#161210] bg-[#161210] text-white"
-                      : "border-[#B88616]/45 bg-white text-[#4f744e] hover:border-[#161210] hover:text-[#161210]"
+                      : "border-[#B88616]/45 bg-white text-[#6C6257] hover:border-[#161210] hover:text-[#161210]"
                   }`}
                 >
                   {cat.label}
@@ -244,7 +244,7 @@ const ShopPage = ({ onNavigateHome }) => {
       {/* ==================== Product Grid ==================== */}
       <section className="py-[56px] max-[767px]:py-[38px]">
         <div className={containerClass}>
-          <p className="mb-[24px] mt-0 font-['Inter',sans-serif] text-[14px] text-[#5c7a5d]">
+          <p className="mb-[24px] mt-0 font-['Inter',sans-serif] text-[14px] text-[#6C6257]">
             Showing <strong className="text-[#161210]">{filteredProducts.length}</strong>{" "}
             {filteredProducts.length === 1 ? "product" : "products"} — click any
             product to view full details
@@ -255,7 +255,7 @@ const ShopPage = ({ onNavigateHome }) => {
               <p className="m-0 font-['Cormorant_Garamond',serif] text-[34px] font-light text-[#161210]">
                 No matching products found
               </p>
-              <p className="mb-0 mt-[10px] font-['Inter',sans-serif] text-[15px] text-[#5c7a5d]">
+              <p className="mb-0 mt-[10px] font-['Inter',sans-serif] text-[15px] text-[#6C6257]">
                 Try clearing your search or switching to All Products.
               </p>
               <button
@@ -280,7 +280,7 @@ const ShopPage = ({ onNavigateHome }) => {
                     className="group flex cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#B88616]/30 bg-white p-[18px] shadow-[0_8px_24px_rgba(36,63,42,0.04)] transition-all duration-300 hover:-translate-y-[4px] hover:border-[#161210]/40 hover:shadow-[0_20px_44px_rgba(36,63,42,0.1)]"
                   >
                     {/* Clean Studio Stage */}
-                    <div className="relative flex h-[270px] items-center justify-center overflow-hidden rounded-[14px] bg-[#f7faf4] p-[16px]">
+                    <div className="relative flex h-[270px] items-center justify-center overflow-hidden rounded-[14px] bg-[#FAF6EE] p-[16px]">
                       <img
                         src={product.image}
                         alt={product.fullName || product.name}
@@ -301,7 +301,7 @@ const ShopPage = ({ onNavigateHome }) => {
                           }}
                           aria-label={`Wishlist ${product.name}`}
                           className={`flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[#B88616]/35 bg-white/95 shadow-sm transition hover:scale-105 ${
-                            isWishlisted ? "text-[#161210]" : "text-[#5c7a5d]"
+                            isWishlisted ? "text-[#161210]" : "text-[#6C6257]"
                           }`}
                         >
                           <HeartIcon filled={isWishlisted} />
@@ -334,7 +334,7 @@ const ShopPage = ({ onNavigateHome }) => {
                         <h2 className="m-0 font-['Inter',sans-serif] text-[18px] font-semibold leading-snug tracking-[-0.02em] text-[#161210]">
                           {product.name}
                         </h2>
-                        <p className="mb-0 mt-[6px] line-clamp-2 font-['Inter',sans-serif] text-[13.5px] leading-[1.45] text-[#5c7a5d]">
+                        <p className="mb-0 mt-[6px] line-clamp-2 font-['Inter',sans-serif] text-[13.5px] leading-[1.45] text-[#6C6257]">
                           {product.description}
                         </p>
                       </div>
@@ -351,7 +351,7 @@ const ShopPage = ({ onNavigateHome }) => {
                             e.stopPropagation();
                             addToBeautyCart(product, 1);
                           }}
-                          className="h-[40px] cursor-pointer rounded-[10px] border-0 bg-[#161210] px-[16px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#1a2f1f] disabled:cursor-not-allowed disabled:opacity-55"
+                          className="h-[40px] cursor-pointer rounded-[10px] border-0 bg-[#161210] px-[16px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#4A0E12] disabled:cursor-not-allowed disabled:opacity-55"
                         >
                           {product.price ? "Add to Cart" : "Price to confirm"}
                         </button>

@@ -224,7 +224,7 @@ const CartDrawer = () => {
     <>
       {/* ==================== Add To Cart Toast ==================== */}
       <div
-        className={`fixed bottom-[24px] left-[24px] z-[160] w-[min(calc(100%_-_32px),345px)] overflow-hidden rounded-[14px] border border-[#B88616]/35 bg-[#f7faf4]/95 shadow-[0_18px_46px_rgba(12,35,17,0.18)] backdrop-blur-md transition-all duration-500 max-[767px]:bottom-[16px] max-[767px]:left-[16px] max-[767px]:w-[min(calc(100%_-_32px),320px)] ${
+        className={`fixed bottom-[24px] left-[24px] z-[160] w-[min(calc(100%_-_32px),345px)] overflow-hidden rounded-[14px] border border-[#B88616]/35 bg-[#FAF6EE]/95 shadow-[0_18px_46px_rgba(12,35,17,0.18)] backdrop-blur-md transition-all duration-500 max-[767px]:bottom-[16px] max-[767px]:left-[16px] max-[767px]:w-[min(calc(100%_-_32px),320px)] ${
           toast.isOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none translate-y-5 opacity-0"
@@ -263,7 +263,7 @@ const CartDrawer = () => {
                   />
                 ))}
               </div>
-              <span className="font-['Inter',sans-serif] text-[12px] leading-none text-[#5c7a5d]">
+              <span className="font-['Inter',sans-serif] text-[12px] leading-none text-[#6C6257]">
                 {toast.productRating.toFixed(1)}
               </span>
             </div>
@@ -290,7 +290,7 @@ const CartDrawer = () => {
       {/* ==================== Cart Drawer ==================== */}
       <aside
         id="cart"
-        className={`fixed right-0 top-0 z-[165] flex h-[100dvh] w-[min(calc(100%_-_24px),400px)] flex-col overflow-hidden border-l border-[#B88616]/35 bg-[#f7faf4] shadow-[-22px_0_80px_rgba(12,35,17,0.22)] transition-all duration-500 max-[767px]:w-[min(calc(100%_-_18px),360px)] ${
+        className={`fixed right-0 top-0 z-[165] flex h-[100dvh] w-[min(calc(100%_-_24px),400px)] flex-col overflow-hidden border-l border-[#B88616]/35 bg-[#FAF6EE] shadow-[-22px_0_80px_rgba(12,35,17,0.22)] transition-all duration-500 max-[767px]:w-[min(calc(100%_-_18px),360px)] ${
           cartOpen
             ? "visible translate-x-0 opacity-100"
             : "invisible translate-x-full opacity-0"
@@ -310,7 +310,7 @@ const CartDrawer = () => {
           <button
             type="button"
             onClick={() => setCartOpen(false)}
-            className="flex h-[36px] w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#B88616]/35 bg-transparent p-0 text-[#161210] transition hover:bg-[#e6eee2]"
+            className="flex h-[36px] w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#B88616]/35 bg-transparent p-0 text-[#161210] transition hover:bg-[#F5EFE4]"
             aria-label="Close cart"
           >
             <CloseIcon className="h-[17px] w-[17px]" />
@@ -323,7 +323,7 @@ const CartDrawer = () => {
               <p className="m-0 font-['Cormorant_Garamond',serif] text-[31px] font-light leading-[1.08] tracking-[-0.04em] text-[#161210]">
                 Your cart is empty
               </p>
-              <p className="mx-auto mb-0 mt-[10px] max-w-[260px] font-['Inter',sans-serif] text-[14px] leading-[1.55] text-[#5c7a5d]">
+              <p className="mx-auto mb-0 mt-[10px] max-w-[260px] font-['Inter',sans-serif] text-[14px] leading-[1.55] text-[#6C6257]">
                 Add your favorite Aaryan Ayurveda products and they
                 will appear here.
               </p>
@@ -356,7 +356,7 @@ const CartDrawer = () => {
                         <h3 className="m-0 font-['Inter',sans-serif] text-[15px] font-medium uppercase leading-tight tracking-[-0.02em] text-[#161210]">
                           {item.name}
                         </h3>
-                        <p className="mb-0 mt-[6px] font-['Inter',sans-serif] text-[14px] font-medium text-[#5c7a5d]">
+                        <p className="mb-0 mt-[6px] font-['Inter',sans-serif] text-[14px] font-medium text-[#6C6257]">
                           {formatLkr(item.price)}
                         </p>
                       </div>
@@ -407,7 +407,7 @@ const CartDrawer = () => {
         {cartItems.length > 0 && (
           <div className="border-t border-[#B88616]/25 px-[20px] py-[20px]">
             <div className="mb-[16px] flex items-center justify-between">
-              <span className="font-['Inter',sans-serif] text-[14px] uppercase tracking-[0.12em] text-[#5c7a5d]">
+              <span className="font-['Inter',sans-serif] text-[14px] uppercase tracking-[0.12em] text-[#6C6257]">
                 Subtotal
               </span>
               <strong className="font-['Inter',sans-serif] text-[21px] text-[#161210]">
@@ -416,7 +416,7 @@ const CartDrawer = () => {
             </div>
 
             {checkoutNotice && (
-              <div className="mb-[14px] rounded-[10px] border border-[#B88616]/40 bg-[#e6eee2] p-[12px] text-left">
+              <div className="mb-[14px] rounded-[10px] border border-[#B88616]/40 bg-[#F5EFE4] p-[12px] text-left">
                 <p className="m-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.08em] text-[#161210]">
                   Cash on Delivery Order
                 </p>
@@ -430,7 +430,7 @@ const CartDrawer = () => {
                     <p className="m-0 font-semibold">
                       Order Confirmed: {codResult.orderNumber}
                     </p>
-                    <p className="mb-0 mt-[4px] text-[#4f744e]">
+                    <p className="mb-0 mt-[4px] text-[#6C6257]">
                       Our team will call {codResult.customerPhone} shortly to confirm delivery.
                     </p>
                   </div>
@@ -508,7 +508,7 @@ const CartDrawer = () => {
                 setCodError("");
                 setCheckoutNotice((prev) => !prev);
               }}
-              className="h-[50px] w-full cursor-pointer rounded-[10px] border-0 bg-[#161210] font-['Inter',sans-serif] text-[13px] font-medium uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f]"
+              className="h-[50px] w-full cursor-pointer rounded-[10px] border-0 bg-[#161210] font-['Inter',sans-serif] text-[13px] font-medium uppercase tracking-[0.14em] text-white transition hover:bg-[#4A0E12]"
             >
               Order (Cash on Delivery)
             </button>
@@ -516,7 +516,7 @@ const CartDrawer = () => {
             <button
               type="button"
               onClick={() => updateCartItems([])}
-              className="mt-[10px] h-[42px] w-full cursor-pointer rounded-[10px] border border-[#B88616]/35 bg-transparent font-['Inter',sans-serif] text-[12px] font-medium uppercase tracking-[0.14em] text-[#161210] transition hover:bg-[#e6eee2]"
+              className="mt-[10px] h-[42px] w-full cursor-pointer rounded-[10px] border border-[#B88616]/35 bg-transparent font-['Inter',sans-serif] text-[12px] font-medium uppercase tracking-[0.14em] text-[#161210] transition hover:bg-[#F5EFE4]"
             >
               Clear cart
             </button>

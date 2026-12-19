@@ -14,7 +14,7 @@ const titleClass =
   "m-0 font-['Cormorant_Garamond',serif] text-[clamp(38px,2.58vw,52px)] font-light leading-[1.08] tracking-[-0.056em] text-[#161210] max-[1280px]:text-[clamp(35px,3vw,44px)] max-[767px]:text-[clamp(34px,9vw,42px)]";
 
 const buttonClass =
-  "group mt-[29px] inline-flex h-[74px] w-[324px] items-center justify-center gap-[20px] border border-[#161210] bg-transparent font-['Inter',sans-serif] text-[20px] font-normal leading-none tracking-[-0.045em] text-[#161210] no-underline transition duration-300 hover:bg-[#161210] hover:text-[#f7faf4] max-[1280px]:h-[66px] max-[1280px]:w-[290px] max-[1280px]:text-[19px] max-[767px]:mt-[24px] max-[767px]:h-[56px] max-[767px]:w-[240px] max-[767px]:gap-[15px] max-[767px]:text-[16px]";
+  "group mt-[29px] inline-flex h-[74px] w-[324px] items-center justify-center gap-[20px] border border-[#161210] bg-transparent font-['Inter',sans-serif] text-[20px] font-normal leading-none tracking-[-0.045em] text-[#161210] no-underline transition duration-300 hover:bg-[#161210] hover:text-[#FAF6EE] max-[1280px]:h-[66px] max-[1280px]:w-[290px] max-[1280px]:text-[19px] max-[767px]:mt-[24px] max-[767px]:h-[56px] max-[767px]:w-[240px] max-[767px]:gap-[15px] max-[767px]:text-[16px]";
 
 const ArrowIcon = ({ className = "" }) => (
   <svg viewBox="0 0 64 24" aria-hidden="true" className={className}>
@@ -96,7 +96,7 @@ const PerksSection = () => {
     <section
       ref={sectionRef}
       id="perks"
-      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#f2f6ef]"
+      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#FAF6EE]"
     >
       {/* ==================== Perks Content ==================== */}
       <div
