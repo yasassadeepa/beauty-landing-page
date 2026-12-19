@@ -127,7 +127,7 @@ const ShopPage = ({ onNavigateHome }) => {
             <span className="block font-['Cormorant_Garamond',serif] text-[30px] font-normal uppercase leading-[0.84] tracking-[0.04em] max-[767px]:text-[24px]">
               AARYAN
             </span>
-            <small className="mt-[4px] block font-['Great_Vibes',cursive] text-[15px] font-normal lowercase leading-none text-[#5c7a5d]">
+            <small className="mt-[4px] block font-['Cormorant_Garamond',serif] italic text-[15px] font-normal lowercase leading-none text-[#5c7a5d]">
               ayurveda
             </small>
           </button>
@@ -346,13 +346,14 @@ const ShopPage = ({ onNavigateHome }) => {
 
                         <button
                           type="button"
+                          disabled={!product.price}
                           onClick={(e) => {
                             e.stopPropagation();
                             addToBeautyCart(product, 1);
                           }}
-                          className="h-[40px] cursor-pointer rounded-[10px] border-0 bg-[#243f2a] px-[16px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#1a2f1f]"
+                          className="h-[40px] cursor-pointer rounded-[10px] border-0 bg-[#243f2a] px-[16px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#1a2f1f] disabled:cursor-not-allowed disabled:opacity-55"
                         >
-                          Add to Cart
+                          {product.price ? "Add to Cart" : "Price to confirm"}
                         </button>
                       </div>
                     </div>

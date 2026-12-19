@@ -67,15 +67,15 @@ const TraditionSection = () => {
           <div className="mt-8 grid grid-cols-3 gap-4 border-t border-[#c8962e]/25 pt-6 sm:gap-8">
             <div>
               <div className="font-['Cormorant_Garamond',serif] text-3xl font-semibold text-[#2b1a0f]">
-                100%
+                30 g
               </div>
-              <div className="text-xs text-[#6e5239]">Botanical Extracts</div>
+              <div className="text-xs text-[#6e5239]">Kunkumadhi Face Cream</div>
             </div>
             <div>
               <div className="font-['Cormorant_Garamond',serif] text-3xl font-semibold text-[#2b1a0f]">
-                0%
+                50 ml
               </div>
-              <div className="text-xs text-[#6e5239]">Parabens &amp; Mineral Oils</div>
+              <div className="text-xs text-[#6e5239]">Anti-Acne Serum</div>
             </div>
             <div>
               <div className="font-['Cormorant_Garamond',serif] text-3xl font-semibold text-[#2b1a0f]">

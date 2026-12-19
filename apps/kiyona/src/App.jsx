@@ -4,6 +4,7 @@ import ShopPage from "./components/ShopPage/ShopPage";
 import CartDrawer from "./components/CartDrawer/CartDrawer";
 import CustomerAccountDrawer from "./components/CustomerAccountDrawer/CustomerAccountDrawer";
 import { captureReferralFromUrl } from "./utils/referralTracker";
+import useSmoothScroll from "./hooks/useSmoothScroll";
 
 class StorefrontErrorBoundary extends Component {
   constructor(props) {
@@ -29,6 +30,7 @@ class StorefrontErrorBoundary extends Component {
 }
 
 const App = () => {
+  useSmoothScroll();
   const [activePage, setActivePage] = useState(() =>
     window.location.hash === "#/shop" ? "shop" : "home"
   );

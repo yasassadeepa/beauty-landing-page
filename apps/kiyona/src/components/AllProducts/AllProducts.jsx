@@ -51,8 +51,8 @@ const AllProducts = ({ onOpenShop }) => {
             <span className="italic text-[#8a5d19]">every ritual</span>
           </h2>
           <p className="mb-6 mt-4 text-sm leading-relaxed text-[#6e5239]">
-            Explore our complete 6-product Aaryan Ayurveda range—crafted for
-            radiance, hair strength, clear skin, and holistic relief.
+            Explore our complete Aaryan Ayurveda range—crafted for radiance,
+            hair strength, clear skin, and everyday comfort.
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -145,13 +145,14 @@ const AllProducts = ({ onOpenShop }) => {
                         </span>
                         <button
                           type="button"
+                          disabled={!product.price}
                           onClick={(e) => {
                             e.stopPropagation();
                             addToBeautyCart(product, 1);
                           }}
-                          className="cursor-pointer rounded-full border-0 bg-[#2b1a0f] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#faf6ee] transition hover:bg-[#8a5d19]"
+                          className="cursor-pointer rounded-full border-0 bg-[#2b1a0f] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#faf6ee] transition hover:bg-[#8a5d19] disabled:cursor-not-allowed disabled:opacity-55"
                         >
-                          Add to Cart
+                          {product.price ? "Add to Cart" : "Price to confirm"}
                         </button>
                       </div>
                     </div>

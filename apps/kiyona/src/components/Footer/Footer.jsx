@@ -10,6 +10,7 @@ const footerLinks = {
     "Anti-Acne Face Serum",
     "Foot Crack Cream",
     "Head Massage Oil",
+    "Pain Relief Oil",
     "Peenas Oil",
   ],
   help: [
@@ -228,7 +229,7 @@ const Footer = () => {
                   AARYAN
                 </span>
 
-                <small className="mt-[7px] block pl-[23px] font-['Great_Vibes',cursive] text-[18px] font-normal lowercase leading-none tracking-[0.03em] max-[1024px]:pl-0 max-[767px]:text-[16px]">
+                <small className="mt-[7px] block pl-[23px] font-['Cormorant_Garamond',serif] italic text-[18px] font-normal lowercase leading-none tracking-[0.03em] max-[1024px]:pl-0 max-[767px]:text-[16px]">
                   ayurveda
                 </small>
               </a>

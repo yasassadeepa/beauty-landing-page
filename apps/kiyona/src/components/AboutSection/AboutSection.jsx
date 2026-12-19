@@ -15,11 +15,9 @@ const bodyTextClass =
   "font-['Inter',sans-serif] text-[clamp(20px,1.42vw,24px)] font-normal leading-[1.34] tracking-[-0.058em] text-[#4f744e] max-[1280px]:text-[21px] max-[767px]:text-[18px] max-[767px]:leading-[1.46]";
 
 const brandPillars = [
-  "NO PARABENS",
-  "NO ARTIFICIAL COLORS",
-  "NO MINERAL OILS",
-  "NO VASELINE",
-  "DERMATOLOGIST RECOMMENDED",
+  "ROOTED IN AYURVEDA",
+  "KUNKUMADHI FACE CARE",
+  "SALICYLIC ACID 2%",
   "AYU. REG. 6/2/1/01/219",
 ];
 
@@ -127,7 +125,7 @@ const AboutSection = () => {
             Manufactured by PureLife Wellness (Pvt) Ltd in Panagoda and
             marketed by Opulux Ayurveda (Pvt) Ltd, our signature collection
             spans Kunkumadhi Face Cream, Hair Serum, Anti-Acne Face Serum, Foot
-            Crack Healing Cream, Head Massage Oil, and Peenas Oil.
+            Crack Healing Cream, Head Massage Oil, Pain Relief Oil, and Peenas Oil.
           </p>
         </div>
       </div>

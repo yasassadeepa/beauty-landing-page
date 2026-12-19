@@ -5,6 +5,9 @@ import antiAcneSerumImg from "../assets/images/aaryan/anti-acne-face-serum.jpg";
 import headMassageOilImg from "../assets/images/aaryan/head-massage-oil.jpg";
 import peenasOilImg from "../assets/images/aaryan/peenas-oil.jpg";
 
+const painReliefOilImg =
+  "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Aaryan%20Ayurveda%20Pain%20Relief%20Oil%20Set-MadTaUcGAaZtrKNVV99xrjIgnVzHhT.png";
+
 export const BRAND_INFO = {
   name: "AARYAN",
   subName: "Ayurveda",
@@ -22,7 +25,9 @@ export const BRAND_INFO = {
 };
 
 export const formatLkr = (price) =>
-  `Rs. ${Number(price || 0).toLocaleString("en-LK")}`;
+  Number(price) > 0
+    ? `Rs. ${Number(price).toLocaleString("en-LK")}`
+    : "Price to confirm";
 
 export const TESTIMONIAL_IMAGE = kunkumadhiFaceCreamImg;
 
@@ -232,6 +237,20 @@ export const ALL_PRODUCTS = [
     ],
     howToUse:
       "Apply gently onto scalp and temples and massage in circular motions.",
+  },
+  {
+    id: "aaryan-pain-relief-oil",
+    name: "Aaryan Pain Relief Oil",
+    fullName: "Aaryan Ayurveda Pain Relief Oil",
+    brand: "AARYAN AYURVEDA",
+    category: "Ayurvedic Wellness",
+    tags: ["all-needs", "ayurveda-oils"],
+    volume: "100 ml",
+    price: 0,
+    pricePending: true,
+    image: painReliefOilImg,
+    description: "For Muscle, Joint & Body Pain Relief.",
+    benefits: ["For Muscle, Joint & Body Pain Relief"],
   },
   {
     id: "aaryan-peenas-oil",
