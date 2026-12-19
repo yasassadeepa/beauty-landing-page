@@ -2,11 +2,11 @@
 @import "tailwindcss";
 
 :root {
-  --aaryan-ivory: #faf6ef;
-  --aaryan-white: #ffffff;
-  --aaryan-gold: #c49118;
-  --aaryan-burgundy: #4d0f12;
-  --aaryan-ink: #191412;
+  --aaryan-ivory: #FAF6EE;
+  --aaryan-white: #FFFFFF;
+  --aaryan-gold: #B88616;
+  --aaryan-burgundy: #4A0E12;
+  --aaryan-ink: #161210;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Inter", Arial, sans-serif;
   color-scheme: light;
@@ -56,20 +56,7 @@ button {
   outline-offset: 3px;
 }
 
-/* The original storefront used a green palette; these semantic overrides keep
-   its existing interactions while bringing every route into the gold/ivory identity. */
-[class*="text-[#243f2a]"] { color: var(--aaryan-ink) !important; }
-[class*="text-[#2f6334]"],
-[class*="text-[#8fa58d]"] { color: var(--aaryan-gold) !important; }
-[class*="text-[#4f744e]"],
-[class*="text-[#5c7a5d]"],
-[class*="text-[#6d8b69]"] { color: #6c6257 !important; }
-[class*="bg-[#243f2a]"],
-[class*="bg-[#2f6334]"] { background-color: var(--aaryan-ink) !important; }
-[class*="bg-[#f2f6ef]"],
-[class*="bg-[#f7faf4]"] { background-color: var(--aaryan-ivory) !important; }
-[class*="bg-[#e6eee2]"] { background-color: #f4ecdc !important; }
-[class*="border-[#8fa58d]"] { border-color: rgb(196 145 24 / 28%) !important; }
+
 
 .gold-hotspot-ring {
   animation: goldPulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -85,8 +72,8 @@ button {
   padding: clamp(4.5rem, 8vw, 8rem) 1rem;
 }
 
-.rituals-section { background: #faf6ef; }
-.bundles-section { background: #f4ecdc; }
+.rituals-section { background: #FAF6EE; }
+.bundles-section { background: #F5EFE4; }
 
 .rituals-shell {
   width: min(100%, 1380px);
@@ -166,7 +153,9 @@ button {
 .ritual-card__image {
   display: grid;
   width: 100%;
-  height: clamp(12rem, 25vw, 20rem);
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: 12rem;
   place-items: center;
   overflow: hidden;
   border: 0;
@@ -177,7 +166,7 @@ button {
 .ritual-card__image img {
   width: 100%;
   height: 100%;
-  padding: 0.8rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
   object-fit: contain;
   mix-blend-mode: multiply;
   transition: transform 600ms cubic-bezier(.2,.8,.2,1);

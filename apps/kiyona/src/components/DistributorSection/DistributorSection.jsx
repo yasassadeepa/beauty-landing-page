@@ -10,10 +10,10 @@ const containerClass =
   "mx-auto w-[min(calc(100%_-_128px),1380px)] max-[1600px]:w-[min(calc(100%_-_112px),1320px)] max-[1440px]:w-[min(calc(100%_-_96px),1240px)] max-[1280px]:w-[min(calc(100%_-_96px),1180px)] max-[1024px]:w-[calc(100%_-_72px)] max-[880px]:w-[calc(100%_-_48px)] max-[767px]:w-[calc(100%_-_30px)] max-[360px]:w-[calc(100%_-_26px)]";
 
 const inputClass =
-  "h-[50px] w-full rounded-[12px] border border-[#8fa58d]/45 bg-[#f7faf4] px-[16px] font-['Inter',sans-serif] text-[15px] text-[#243f2a] outline-none transition placeholder:text-[#8fa58d] focus:border-[#243f2a] focus:bg-white";
+  "h-[50px] w-full rounded-[12px] border border-[#B88616]/45 bg-[#FAF6EE] px-[16px] font-['Inter',sans-serif] text-[15px] text-[#161210] outline-none transition placeholder:text-[#B88616] focus:border-[#161210] focus:bg-white";
 
 const labelClass =
-  "mb-[7px] block font-['Inter',sans-serif] text-[13px] font-semibold uppercase tracking-[0.08em] text-[#243f2a]";
+  "mb-[7px] block font-['Inter',sans-serif] text-[13px] font-semibold uppercase tracking-[0.08em] text-[#161210]";
 
 const initialFormState = {
   name: "",
@@ -149,7 +149,7 @@ const DistributorSection = () => {
     <section
       ref={sectionRef}
       id="distributor"
-      className="relative z-0 w-full overflow-hidden border-b border-[#8fa58d]/35 bg-[#e6eee2]/60 py-[clamp(72px,5.8vw,108px)] max-[767px]:py-[54px]"
+      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#F5EFE4]/60 py-[clamp(72px,5.8vw,108px)] max-[767px]:py-[54px]"
     >
       <div
         className={`${containerClass} grid grid-cols-[44%_1fr] items-start gap-[clamp(44px,5vw,88px)] max-[1024px]:grid-cols-1 max-[1024px]:gap-[40px]`}
@@ -161,43 +161,43 @@ const DistributorSection = () => {
               : "-translate-x-[32px] opacity-0 blur-[8px]"
             }`}
         >
-          <p className="mb-[18px] mt-0 font-['Inter',sans-serif] text-[clamp(18px,1.35vw,24px)] font-normal leading-none tracking-[-0.03em] text-[#6d8b69]">
+          <p className="mb-[18px] mt-0 font-['Inter',sans-serif] text-[clamp(18px,1.35vw,24px)] font-normal leading-none tracking-[-0.03em] text-[#6C6257]">
             Partner With Us
           </p>
 
-          <h2 className="m-0 font-['Cormorant_Garamond',serif] text-[clamp(46px,4vw,74px)] font-light leading-[1.06] tracking-[-0.045em] text-[#243f2a]">
+          <h2 className="m-0 font-['Cormorant_Garamond',serif] text-[clamp(46px,4vw,74px)] font-light leading-[1.06] tracking-[-0.045em] text-[#161210]">
             Become an AARYAN
             <span className="block">Distributor</span>
           </h2>
 
-          <p className="mb-0 mt-[22px] max-w-[520px] font-['Inter',sans-serif] text-[16px] leading-[1.6] text-[#4f744e]">
+          <p className="mb-0 mt-[22px] max-w-[520px] font-['Inter',sans-serif] text-[16px] leading-[1.6] text-[#6C6257]">
             Join our growing islandwide network distributing{" "}
-            <strong className="text-[#243f2a]">AARYAN Ayurveda</strong> skin,
+            <strong className="text-[#161210]">AARYAN Ayurveda</strong> skin,
             hair &amp; wellness essentials. Register your interest and our team
             will reach out with wholesale pricing and territory details.
           </p>
 
-          <div className="mt-[28px] space-y-[12px] rounded-[18px] border border-[#8fa58d]/35 bg-white/80 p-[22px]">
-            <p className="m-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-[#6d8b69]">
+          <div className="mt-[28px] space-y-[12px] rounded-[18px] border border-[#B88616]/35 bg-white/80 p-[22px]">
+            <p className="m-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-[#6C6257]">
               Distributor Support Desk
             </p>
-            <p className="m-0 font-['Inter',sans-serif] text-[15px] text-[#243f2a]">
+            <p className="m-0 font-['Inter',sans-serif] text-[15px] text-[#161210]">
               <strong>Marketed by:</strong> {BRAND_INFO.marketer}
             </p>
-            <p className="m-0 font-['Inter',sans-serif] text-[15px] text-[#243f2a]">
+            <p className="m-0 font-['Inter',sans-serif] text-[15px] text-[#161210]">
               <strong>Hotline:</strong>{" "}
               <a
                 href={`tel:${BRAND_INFO.hotlineRaw}`}
-                className="font-semibold text-[#243f2a] underline"
+                className="font-semibold text-[#161210] underline"
               >
                 {BRAND_INFO.hotline}
               </a>
             </p>
-            <p className="m-0 font-['Inter',sans-serif] text-[15px] text-[#243f2a]">
+            <p className="m-0 font-['Inter',sans-serif] text-[15px] text-[#161210]">
               <strong>Email:</strong>{" "}
               <a
                 href={`mailto:${BRAND_INFO.email}`}
-                className="font-semibold text-[#243f2a] underline"
+                className="font-semibold text-[#161210] underline"
               >
                 {BRAND_INFO.email}
               </a>
@@ -207,33 +207,33 @@ const DistributorSection = () => {
 
         {/* ==================== Right Form Card ==================== */}
         <div
-          className={`rounded-[24px] border border-[#8fa58d]/35 bg-white p-[36px] shadow-[0_18px_50px_rgba(36,63,42,0.08)] transition-all delay-[120ms] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:p-[24px] ${isVisible
+          className={`rounded-[24px] border border-[#B88616]/35 bg-white p-[36px] shadow-[0_18px_50px_rgba(36,63,42,0.08)] transition-all delay-[120ms] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:p-[24px] ${isVisible
               ? "translate-x-0 opacity-100 blur-0"
               : "translate-x-[32px] opacity-0 blur-[8px]"
             }`}
         >
           {submittedApp ? (
             <div className="py-[18px] text-center">
-              <div className="mx-auto flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#e6eee2] text-[28px] text-[#243f2a]">
+              <div className="mx-auto flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#F5EFE4] text-[28px] text-[#161210]">
                 ✓
               </div>
-              <h3 className="mb-0 mt-[16px] font-['Cormorant_Garamond',serif] text-[36px] font-normal leading-tight text-[#243f2a]">
+              <h3 className="mb-0 mt-[16px] font-['Cormorant_Garamond',serif] text-[36px] font-normal leading-tight text-[#161210]">
                 Distributor Registered
               </h3>
-              <p className="mx-auto mb-0 mt-[10px] max-w-[440px] font-['Inter',sans-serif] text-[15px] leading-[1.6] text-[#4f744e]">
-                Welcome, <strong className="text-[#243f2a]">{submittedApp.name}</strong>!
+              <p className="mx-auto mb-0 mt-[10px] max-w-[440px] font-['Inter',sans-serif] text-[15px] leading-[1.6] text-[#6C6257]">
+                Welcome, <strong className="text-[#161210]">{submittedApp.name}</strong>!
                 Your Distributor ID and personal referral link are ready:
               </p>
 
-              <div className="mt-[20px] rounded-[16px] border border-[#8fa58d]/35 bg-[#f7faf4] p-[18px] text-left">
-                <p className="m-0 font-['Inter',sans-serif] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6d8b69]">
+              <div className="mt-[20px] rounded-[16px] border border-[#B88616]/35 bg-[#FAF6EE] p-[18px] text-left">
+                <p className="m-0 font-['Inter',sans-serif] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6C6257]">
                   Your Distributor ID
                 </p>
-                <p className="mb-0 mt-[4px] font-['Inter',sans-serif] text-[24px] font-bold tracking-[0.04em] text-[#243f2a]">
+                <p className="mb-0 mt-[4px] font-['Inter',sans-serif] text-[24px] font-bold tracking-[0.04em] text-[#161210]">
                   {submittedApp.distributorId}
                 </p>
 
-                <p className="mb-0 mt-[14px] font-['Inter',sans-serif] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6d8b69]">
+                <p className="mb-0 mt-[14px] font-['Inter',sans-serif] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6C6257]">
                   Your Referral Link
                 </p>
                 <div className="mt-[6px] flex items-center gap-[8px] max-[520px]:flex-col max-[520px]:items-stretch">
@@ -241,27 +241,27 @@ const DistributorSection = () => {
                     type="text"
                     readOnly
                     value={submittedApp.referralLink}
-                    className="h-[42px] min-w-0 flex-1 rounded-[10px] border border-[#8fa58d]/40 bg-white px-[12px] font-['Inter',sans-serif] text-[13px] text-[#243f2a] outline-none"
+                    className="h-[42px] min-w-0 flex-1 rounded-[10px] border border-[#B88616]/40 bg-white px-[12px] font-['Inter',sans-serif] text-[13px] text-[#161210] outline-none"
                     aria-label="Your referral link"
                   />
                   <button
                     type="button"
                     onClick={handleCopyReferralLink}
-                    className="h-[42px] shrink-0 cursor-pointer rounded-[10px] border-0 bg-[#243f2a] px-[16px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#1a2f1f]"
+                    className="h-[42px] shrink-0 cursor-pointer rounded-[10px] border-0 bg-[#161210] px-[16px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#4A0E12]"
                   >
                     {copied ? "Copied!" : "Copy Link"}
                   </button>
                 </div>
               </div>
 
-              <div className="mt-[14px] rounded-[14px] border border-[#8fa58d]/35 bg-[#f7faf4] p-[14px] text-[13px] text-[#243f2a]">
+              <div className="mt-[14px] rounded-[14px] border border-[#B88616]/35 bg-[#FAF6EE] p-[14px] text-[13px] text-[#161210]">
                 <p className="m-0 font-semibold">Distributor Portal Login</p>
-                <p className="mb-0 mt-[4px] text-[#4f744e]">
-                  Email: <strong className="text-[#243f2a]">{submittedApp.email}</strong>
+                <p className="mb-0 mt-[4px] text-[#6C6257]">
+                  Email: <strong className="text-[#161210]">{submittedApp.email}</strong>
                   {submittedApp.generatedPassword && (
                     <>
                       {" "}• Temp Password:{" "}
-                      <strong className="font-mono text-[#243f2a]">{submittedApp.generatedPassword}</strong>
+                      <strong className="font-mono text-[#161210]">{submittedApp.generatedPassword}</strong>
                     </>
                   )}
                 </p>
@@ -269,7 +269,7 @@ const DistributorSection = () => {
                   href={submittedApp.portalUrl || "http://localhost:5174/login"}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-[6px] inline-block font-semibold text-[#243f2a] underline"
+                  className="mt-[6px] inline-block font-semibold text-[#161210] underline"
                 >
                   Open Distributor Dashboard →
                 </a>
@@ -281,7 +281,7 @@ const DistributorSection = () => {
                   setSubmittedApp(null);
                   setCopied(false);
                 }}
-                className="mt-[20px] h-[44px] cursor-pointer rounded-[12px] border border-[#243f2a] bg-transparent px-[22px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-[#243f2a] transition hover:bg-[#243f2a] hover:text-white"
+                className="mt-[20px] h-[44px] cursor-pointer rounded-[12px] border border-[#161210] bg-transparent px-[22px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-[#161210] transition hover:bg-[#161210] hover:text-white"
               >
                 Register Another Distributor
               </button>
@@ -289,7 +289,7 @@ const DistributorSection = () => {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-[18px]">
               {referredBy && (
-                <div className="rounded-[12px] border border-[#8fa58d]/40 bg-[#e6eee2]/80 px-[14px] py-[10px] font-['Inter',sans-serif] text-[13px] text-[#243f2a]">
+                <div className="rounded-[12px] border border-[#B88616]/40 bg-[#F5EFE4]/80 px-[14px] py-[10px] font-['Inter',sans-serif] text-[13px] text-[#161210]">
                   Referred by Distributor:{" "}
                   <strong className="font-semibold">{referredBy}</strong>
                 </div>
@@ -389,19 +389,19 @@ const DistributorSection = () => {
                 />
               </div>
 
-              <label className="flex cursor-pointer items-start gap-[12px] rounded-[12px] border border-[#8fa58d]/30 bg-[#f7faf4] p-[14px]">
+              <label className="flex cursor-pointer items-start gap-[12px] rounded-[12px] border border-[#B88616]/30 bg-[#FAF6EE] p-[14px]">
                 <input
                   type="checkbox"
                   checked={formData.termsAccepted}
                   onChange={(e) =>
                     handleChange("termsAccepted", e.target.checked)
                   }
-                  className="mt-[3px] h-[18px] w-[18px] shrink-0 cursor-pointer accent-[#243f2a]"
+                  className="mt-[3px] h-[18px] w-[18px] shrink-0 cursor-pointer accent-[#161210]"
                   required
                 />
-                <span className="font-['Inter',sans-serif] text-[13.5px] leading-[1.5] text-[#4f744e]">
+                <span className="font-['Inter',sans-serif] text-[13.5px] leading-[1.5] text-[#6C6257]">
                   I agree to the{" "}
-                  <strong className="text-[#243f2a]">
+                  <strong className="text-[#161210]">
                     Terms and Conditions
                   </strong>{" "}
                   and confirm that the information provided above is accurate
@@ -422,7 +422,7 @@ const DistributorSection = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-[54px] w-full cursor-pointer rounded-[12px] border-0 bg-[#243f2a] font-['Inter',sans-serif] text-[14px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f] disabled:cursor-not-allowed disabled:opacity-65"
+                className="h-[54px] w-full cursor-pointer rounded-[12px] border-0 bg-[#161210] font-['Inter',sans-serif] text-[14px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#4A0E12] disabled:cursor-not-allowed disabled:opacity-65"
               >
                 {isSubmitting ? "Submitting..." : "Submit Application"}
               </button>

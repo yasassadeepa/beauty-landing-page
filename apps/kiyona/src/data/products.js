@@ -31,6 +31,11 @@ export const formatLkr = (price) =>
 
 export const TESTIMONIAL_IMAGE = kunkumadhiFaceCreamImg;
 
+export const HERO_SOCIAL_PROOF = {
+  ratingLabel: "Verified customer rating",
+  promise: "Rooted in Sri Lankan Ayurveda, made for the everyday rituals that bring you back to yourself.",
+};
+
 export const HERO_SLIDES = [
   {
     id: 1,

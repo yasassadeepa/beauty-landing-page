@@ -30,10 +30,10 @@ const footerLinks = {
 };
 
 const footerTitleClass =
-  "mb-[30px] mt-0 font-['Inter',sans-serif] text-[24px] font-normal leading-none tracking-[-0.04em] text-[#8fa58d] max-[767px]:text-[21px]";
+  "mb-[30px] mt-0 font-['Inter',sans-serif] text-[24px] font-normal leading-none tracking-[-0.04em] text-[#B88616] max-[767px]:text-[21px]";
 
 const footerLinkClass =
-  "font-['Inter',sans-serif] text-[19px] font-normal leading-none tracking-[-0.045em] text-[#243f2a] no-underline transition hover:text-[#8fa58d] max-[767px]:text-[17px]";
+  "font-['Inter',sans-serif] text-[19px] font-normal leading-none tracking-[-0.045em] text-[#161210] no-underline transition hover:text-[#B88616] max-[767px]:text-[17px]";
 
 const ArrowIcon = ({ className = "" }) => (
   <svg viewBox="0 0 64 24" aria-hidden="true" className={className}>
@@ -163,14 +163,14 @@ const Footer = () => {
   return (
     <footer
       id="footer"
-      className="w-full max-w-full overflow-x-hidden bg-[#f2f6ef]"
+      className="w-full max-w-full overflow-x-hidden bg-[#FAF6EE]"
     >
       {/* ==================== Newsletter Area ==================== */}
-      <div className="w-full max-w-full overflow-x-hidden bg-[#8fa58d] text-[#f7faf4]">
+      <div className="w-full max-w-full overflow-x-hidden bg-[#B88616] text-[#FAF6EE]">
         <div
           className={`${containerClass} flex min-h-[214px] items-center justify-between gap-[70px] max-[1024px]:min-h-[260px] max-[1024px]:flex-col max-[1024px]:items-start max-[1024px]:justify-center max-[1024px]:gap-[34px] max-[767px]:min-h-[235px] max-[767px]:gap-[28px]`}
         >
-          <h2 className="m-0 max-w-[610px] font-['Cormorant_Garamond',serif] text-[clamp(54px,4.2vw,70px)] font-light leading-[1.08] tracking-[-0.055em] text-[#f7faf4] max-[1280px]:text-[clamp(48px,4.6vw,62px)] max-[767px]:max-w-[330px] max-[767px]:text-[clamp(32px,10vw,40px)]">
+          <h2 className="m-0 max-w-[610px] font-['Cormorant_Garamond',serif] text-[clamp(54px,4.2vw,70px)] font-light leading-[1.08] tracking-[-0.055em] text-[#FAF6EE] max-[1280px]:text-[clamp(48px,4.6vw,62px)] max-[767px]:max-w-[330px] max-[767px]:text-[clamp(32px,10vw,40px)]">
             Subscribe to get 10% off
             <span className="block">your first order</span>
           </h2>
@@ -179,7 +179,7 @@ const Footer = () => {
             onSubmit={handleNewsletterSubmit}
             className="w-[min(100%,538px)] max-w-full"
           >
-            <div className="flex h-[72px] w-full max-w-full overflow-hidden border border-[#f7faf4]/80 bg-[#f7faf4] max-[767px]:h-[58px]">
+            <div className="flex h-[72px] w-full max-w-full overflow-hidden border border-[#FAF6EE]/80 bg-[#FAF6EE] max-[767px]:h-[58px]">
               <input
                 type="email"
                 value={email}
@@ -189,13 +189,13 @@ const Footer = () => {
                   setFormMessage("");
                 }}
                 placeholder="Drop your email here"
-                className="h-full min-w-0 flex-1 border-0 bg-transparent px-[24px] font-['Inter',sans-serif] text-[20px] font-normal leading-none tracking-[-0.04em] text-[#243f2a] outline-none placeholder:text-[#8fa58d] max-[767px]:px-[16px] max-[767px]:text-[16px]"
+                className="h-full min-w-0 flex-1 border-0 bg-transparent px-[24px] font-['Inter',sans-serif] text-[20px] font-normal leading-none tracking-[-0.04em] text-[#161210] outline-none placeholder:text-[#B88616] max-[767px]:px-[16px] max-[767px]:text-[16px]"
                 aria-label="Email address"
               />
 
               <button
                 type="submit"
-                className="flex h-full w-[88px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-[#8fa58d]/45 bg-transparent p-0 text-[#243f2a] transition duration-300 hover:bg-[#e6eee2] max-[767px]:w-[66px]"
+                className="flex h-full w-[88px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-[#B88616]/45 bg-transparent p-0 text-[#161210] transition duration-300 hover:bg-[#F5EFE4] max-[767px]:w-[66px]"
                 aria-label="Subscribe"
               >
                 <ArrowIcon className="h-[22px] w-[48px] transition-transform duration-300 hover:translate-x-[5px] max-[767px]:w-[36px]" />
@@ -205,7 +205,7 @@ const Footer = () => {
             {(formMessage || formError) && (
               <p
                 className={`mb-0 mt-[12px] font-['Inter',sans-serif] text-[14px] font-normal leading-none tracking-[-0.02em] ${
-                  formError ? "text-[#fff2f2]" : "text-[#f7faf4]"
+                  formError ? "text-[#fff2f2]" : "text-[#FAF6EE]"
                 }`}
               >
                 {formError || formMessage}
@@ -216,14 +216,14 @@ const Footer = () => {
       </div>
 
       {/* ==================== Footer Links Area ==================== */}
-      <div className="w-full max-w-full overflow-x-hidden border-b border-[#8fa58d]/35">
+      <div className="w-full max-w-full overflow-x-hidden border-b border-[#B88616]/35">
         <div className="grid max-w-full grid-cols-[21.4%_26%_26.2%_1fr] overflow-hidden max-[1024px]:grid-cols-2 max-[680px]:grid-cols-1">
           {/* ==================== Brand Column ==================== */}
-          <div className="flex min-h-[468px] flex-col justify-between border-r border-[#8fa58d]/35 px-[52px] pb-[43px] pt-[62px] max-[1280px]:px-[36px] max-[1024px]:min-h-[390px] max-[1024px]:items-center max-[1024px]:border-b max-[1024px]:text-center max-[680px]:min-h-[360px] max-[680px]:border-r-0 max-[680px]:px-[26px] max-[680px]:pt-[48px]">
+          <div className="flex min-h-[468px] flex-col justify-between border-r border-[#B88616]/35 px-[52px] pb-[43px] pt-[62px] max-[1280px]:px-[36px] max-[1024px]:min-h-[390px] max-[1024px]:items-center max-[1024px]:border-b max-[1024px]:text-center max-[680px]:min-h-[360px] max-[680px]:border-r-0 max-[680px]:px-[26px] max-[680px]:pt-[48px]">
             <div className="max-[1024px]:flex max-[1024px]:w-full max-[1024px]:flex-col max-[1024px]:items-center">
               <a
                 href="#home"
-                className="inline-block text-[#243f2a] no-underline"
+                className="inline-block text-[#161210] no-underline"
               >
                 <span className="block font-['Cormorant_Garamond',serif] text-[39px] font-normal uppercase leading-[0.86] tracking-[0.04em] max-[767px]:text-[34px]">
                   AARYAN
@@ -235,18 +235,18 @@ const Footer = () => {
               </a>
 
               <div className="mt-[55px] text-center">
-                <p className="mb-[6px] mt-0 font-['Inter',sans-serif] text-[18px] font-normal leading-none tracking-[-0.035em] text-[#8fa58d] max-[767px]:text-[17px]">
+                <p className="mb-[6px] mt-0 font-['Inter',sans-serif] text-[18px] font-normal leading-none tracking-[-0.035em] text-[#B88616] max-[767px]:text-[17px]">
                   Order Hotline (COD)
                 </p>
 
-                <p className="m-0 font-['Inter',sans-serif] text-[20px] font-normal leading-[1.38] tracking-[-0.045em] text-[#243f2a] max-[767px]:text-[18px]">
+                <p className="m-0 font-['Inter',sans-serif] text-[20px] font-normal leading-[1.38] tracking-[-0.045em] text-[#161210] max-[767px]:text-[18px]">
                   +94 74 133 7548
                   <span className="block">info@aaryaayurveda.com</span>
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-[22px] text-[#243f2a] max-[1024px]:mt-[46px]">
+            <div className="flex items-center justify-center gap-[22px] text-[#161210] max-[1024px]:mt-[46px]">
               <a
                 href="#instagram"
                 aria-label="Instagram"
@@ -270,7 +270,7 @@ const Footer = () => {
           </div>
 
           {/* ==================== Shop Column ==================== */}
-          <div className="min-h-[468px] border-r border-[#8fa58d]/35 px-[34px] pb-[42px] pt-[60px] text-center max-[1024px]:min-h-[390px] max-[1024px]:border-b max-[680px]:min-h-0 max-[680px]:border-r-0 max-[680px]:px-[26px] max-[680px]:py-[42px]">
+          <div className="min-h-[468px] border-r border-[#B88616]/35 px-[34px] pb-[42px] pt-[60px] text-center max-[1024px]:min-h-[390px] max-[1024px]:border-b max-[680px]:min-h-0 max-[680px]:border-r-0 max-[680px]:px-[26px] max-[680px]:py-[42px]">
             <h3 className={footerTitleClass}>Shop</h3>
 
             <nav className="flex flex-col items-center gap-[18px]">
@@ -283,7 +283,7 @@ const Footer = () => {
           </div>
 
           {/* ==================== Help Desk Column ==================== */}
-          <div className="min-h-[468px] border-r border-[#8fa58d]/35 px-[34px] pb-[42px] pt-[60px] text-center max-[1024px]:min-h-[390px] max-[1024px]:border-r-0 max-[1024px]:border-b max-[680px]:min-h-0 max-[680px]:px-[26px] max-[680px]:py-[42px]">
+          <div className="min-h-[468px] border-r border-[#B88616]/35 px-[34px] pb-[42px] pt-[60px] text-center max-[1024px]:min-h-[390px] max-[1024px]:border-r-0 max-[1024px]:border-b max-[680px]:min-h-0 max-[680px]:px-[26px] max-[680px]:py-[42px]">
             <h3 className={footerTitleClass}>Customer Care</h3>
 
             <nav className="flex flex-col items-center gap-[18px]">
@@ -314,9 +314,9 @@ const Footer = () => {
       <div
         className={`${containerClass} flex min-h-[62px] max-w-full items-center justify-between gap-[28px] overflow-hidden max-[767px]:flex-col max-[767px]:items-center max-[767px]:justify-center max-[767px]:gap-[14px] max-[767px]:py-[18px] max-[767px]:text-center`}
       >
-        <p className="m-0 font-['Inter',sans-serif] text-[16px] font-normal leading-none tracking-[-0.035em] text-[#6d8b69] max-[767px]:max-w-[310px] max-[767px]:text-center max-[767px]:text-[14px] max-[767px]:leading-[1.45]">
+        <p className="m-0 font-['Inter',sans-serif] text-[16px] font-normal leading-none tracking-[-0.035em] text-[#6C6257] max-[767px]:max-w-[310px] max-[767px]:text-center max-[767px]:text-[14px] max-[767px]:leading-[1.45]">
           © {currentYear}{" "}
-          <span className="font-semibold text-[#243f2a]">AARYAN Ayurveda</span>. All
+          <span className="font-semibold text-[#161210]">AARYAN Ayurveda</span>. All
           rights reserved.
         </p>
 
@@ -325,7 +325,7 @@ const Footer = () => {
             <a
               key={link}
               href="#footer"
-              className="font-['Inter',sans-serif] text-[16px] font-normal leading-none tracking-[-0.035em] text-[#243f2a] no-underline transition hover:text-[#8fa58d] max-[767px]:text-[14px]"
+              className="font-['Inter',sans-serif] text-[16px] font-normal leading-none tracking-[-0.035em] text-[#161210] no-underline transition hover:text-[#B88616] max-[767px]:text-[14px]"
             >
               {link}
             </a>

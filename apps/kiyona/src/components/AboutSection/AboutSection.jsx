@@ -6,13 +6,13 @@ const containerClass =
   "mx-auto w-[min(calc(100%_-_128px),1380px)] max-[1600px]:w-[min(calc(100%_-_112px),1320px)] max-[1440px]:w-[min(calc(100%_-_96px),1240px)] max-[1280px]:w-[min(calc(100%_-_96px),1180px)] max-[1024px]:w-[calc(100%_-_72px)] max-[880px]:w-[calc(100%_-_48px)] max-[767px]:w-[calc(100%_-_30px)] max-[360px]:w-[calc(100%_-_26px)]";
 
 const sectionLabelClass =
-  "mb-[25px] mt-0 font-['Inter',sans-serif] text-[clamp(22px,1.52vw,30px)] font-normal leading-none tracking-[-0.04em] text-[#8fa58d] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1280px]:text-[25px] max-[767px]:mb-[16px] max-[767px]:text-[20px]";
+  "mb-[25px] mt-0 font-['Inter',sans-serif] text-[clamp(22px,1.52vw,30px)] font-normal leading-none tracking-[-0.04em] text-[#B88616] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1280px]:text-[25px] max-[767px]:mb-[16px] max-[767px]:text-[20px]";
 
 const sectionHeadingClass =
-  "m-0 font-['Cormorant_Garamond',serif] text-[clamp(56px,4.2vw,82px)] font-light leading-[1.08] tracking-[-0.056em] text-[#243f2a] max-[1440px]:text-[clamp(50px,4.35vw,62px)] max-[1280px]:text-[clamp(48px,4.25vw,58px)] max-[1024px]:text-[clamp(52px,6.2vw,68px)] max-[767px]:text-[clamp(38px,11vw,54px)] max-[430px]:text-[40px]";
+  "m-0 font-['Cormorant_Garamond',serif] text-[clamp(56px,4.2vw,82px)] font-light leading-[1.08] tracking-[-0.056em] text-[#161210] max-[1440px]:text-[clamp(50px,4.35vw,62px)] max-[1280px]:text-[clamp(48px,4.25vw,58px)] max-[1024px]:text-[clamp(52px,6.2vw,68px)] max-[767px]:text-[clamp(38px,11vw,54px)] max-[430px]:text-[40px]";
 
 const bodyTextClass =
-  "font-['Inter',sans-serif] text-[clamp(20px,1.42vw,24px)] font-normal leading-[1.34] tracking-[-0.058em] text-[#4f744e] max-[1280px]:text-[21px] max-[767px]:text-[18px] max-[767px]:leading-[1.46]";
+  "font-['Inter',sans-serif] text-[clamp(20px,1.42vw,24px)] font-normal leading-[1.34] tracking-[-0.058em] text-[#6C6257] max-[1280px]:text-[21px] max-[767px]:text-[18px] max-[767px]:leading-[1.46]";
 
 const brandPillars = [
   "ROOTED IN AYURVEDA",
@@ -88,7 +88,7 @@ const AboutSection = () => {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-0 w-full overflow-hidden border-b border-[#8fa58d]/35 bg-[#f2f6ef]"
+      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#FAF6EE]"
     >
       {/* ==================== About Content ==================== */}
       <div
@@ -132,7 +132,7 @@ const AboutSection = () => {
 
       {/* ==================== Stable Divider ==================== */}
       <div className={containerClass}>
-        <div className="h-px w-full bg-[#8fa58d]/30" />
+        <div className="h-px w-full bg-[#B88616]/30" />
       </div>
 
       {/* ==================== Brand Promises ==================== */}
@@ -150,7 +150,7 @@ const AboutSection = () => {
                 key={`${pillar}-${index}`}
                 className="about-brand-item flex min-w-max items-center justify-center"
               >
-                <span className="font-['Cormorant_Garamond',serif] text-[clamp(26px,2.4vw,40px)] font-light tracking-[-0.03em] text-[#243f2a]">
+                <span className="font-['Cormorant_Garamond',serif] text-[clamp(26px,2.4vw,40px)] font-light tracking-[-0.03em] text-[#161210]">
                   {pillar}
                 </span>
               </div>
@@ -162,7 +162,7 @@ const AboutSection = () => {
       {/* ==================== Bottom CTA ==================== */}
       <a
         href="#all-products"
-        className="group block w-full bg-[#8fa58d] text-[#f7faf4] no-underline"
+        className="group block w-full border-y border-[#C89B2D]/30 bg-[#3A0C0F] text-[#FAF6EE] no-underline"
       >
         <div
           className={`${containerClass} flex min-h-[clamp(104px,8.55vw,132px)] items-center justify-between gap-[30px] max-[767px]:min-h-[108px]`}
@@ -173,7 +173,7 @@ const AboutSection = () => {
             Explore our complete Aaryan Ayurveda collection
           </span>
 
-          <ArrowIcon className="h-[32px] w-[86px] shrink-0 transition-transform duration-500 group-hover:translate-x-[10px] max-[767px]:w-[62px]" />
+          <ArrowIcon className="h-[32px] w-[86px] shrink-0 text-[#D8B152] transition-transform duration-500 group-hover:translate-x-[10px] max-[767px]:w-[62px]" />
         </div>
       </a>
     </section>
