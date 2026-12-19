@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
 import { AnimatePresence, motion } from "framer-motion";
 import { ALL_PRODUCTS, HERO_SLIDES, formatLkr } from "../../data/products";
 import ProductQuickViewModal from "../ProductQuickViewModal/ProductQuickViewModal";
-import GoldParticlesCanvas from "./GoldParticlesCanvas";
 
 const ArrowUpRightIcon = ({ className = "h-4 w-4" }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={className}>
@@ -57,15 +57,32 @@ const Hero = ({ onOpenShop }) => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".hero-stagger", {
-        y: 36,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.1,
-        ease: "power3.out",
-      });
+      gsap.registerPlugin(SplitText);
+      const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (motionAllowed) {
+        gsap.from(".hero-stagger:not(.hero-title)", {
+          y: 36,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: "power3.out",
+        });
+      }
 
-      if (floatStageRef.current) {
+      const title = heroRef.current?.querySelector(".hero-title");
+      if (title && motionAllowed) {
+        const splitTitle = new SplitText(title, { type: "lines", mask: "lines" });
+        gsap.from(splitTitle.lines, {
+          yPercent: 110,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.12,
+          delay: 0.1,
+          ease: "power4.out",
+        });
+      }
+
+      if (floatStageRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         gsap.to(floatStageRef.current, {
           y: -14,
           duration: 3.2,
@@ -77,13 +94,6 @@ const Hero = ({ onOpenShop }) => {
     }, heroRef);
 
     return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveDot((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6500);
-    return () => clearInterval(timer);
   }, []);
 
   const openCart = () => {
@@ -102,9 +112,6 @@ const Hero = ({ onOpenShop }) => {
       id="home"
       className="relative min-h-[100svh] w-full overflow-hidden bg-[radial-gradient(ellipse_at_62%_42%,#ffffff_0%,#f7eed9_36%,#ead7ae_72%,#d6b97c_100%)] text-[#2b1a0f]"
     >
-      {/* Subtle Three.js Golden Botanical Particles */}
-      <GoldParticlesCanvas />
-
       {/* Warm Ambient Radial Glows */}
       <div
         aria-hidden="true"
@@ -131,7 +138,7 @@ const Hero = ({ onOpenShop }) => {
             <span className="block font-['Cormorant_Garamond',serif] text-[24px] font-semibold uppercase leading-none tracking-[0.08em] text-[#2b1a0f]">
               AARYAN
             </span>
-            <small className="block font-['Great_Vibes',cursive] text-[15px] leading-none text-[#8a5d19]">
+            <small className="block font-['Cormorant_Garamond',serif] italic text-[15px] leading-none text-[#8a5d19]">
               ayurveda
             </small>
           </div>
@@ -149,14 +156,14 @@ const Hero = ({ onOpenShop }) => {
           >
             • Catalog
           </button>
-          <a href="#shop" className="text-[13px] font-medium text-[#2b1a0f] no-underline transition hover:text-[#b8821e]">
+          <a href="#rituals" className="text-[13px] font-medium text-[#2b1a0f] no-underline transition hover:text-[#b8821e]">
             • Rituals
           </a>
-          <a href="#about" className="text-[13px] font-medium text-[#2b1a0f] no-underline transition hover:text-[#b8821e]">
-            • About
+          <a href="#bundles" className="text-[13px] font-medium text-[#2b1a0f] no-underline transition hover:text-[#b8821e]">
+            • Bundles
           </a>
-          <a href="#distributor" className="text-[13px] font-medium text-[#2b1a0f] no-underline transition hover:text-[#b8821e]">
-            • Distributor
+          <a href="#about" className="text-[13px] font-medium text-[#2b1a0f] no-underline transition hover:text-[#b8821e]">
+            • Story
           </a>
           <a href="#footer" className="text-[13px] font-medium text-[#2b1a0f] no-underline transition hover:text-[#b8821e]">
             • Contact
@@ -260,7 +267,7 @@ const Hero = ({ onOpenShop }) => {
               Pure Sri Lankan Ayurveda
             </div>
 
-            <h1 className="hero-stagger m-0 font-['Cormorant_Garamond',serif] text-[clamp(44px,4.8vw,74px)] font-light uppercase leading-[0.96] tracking-[-0.03em] text-[#2b1a0f]">
+            <h1 className="hero-stagger hero-title m-0 font-['Cormorant_Garamond',serif] text-[clamp(44px,4.8vw,74px)] font-light uppercase leading-[0.96] tracking-[-0.03em] text-[#2b1a0f]">
               AARYAN — YOUR{" "}
               <span className="inline-flex items-center gap-2.5">
                 DAILY
@@ -325,12 +332,12 @@ const Hero = ({ onOpenShop }) => {
                   exit={{ opacity: 0, scale: 0.94, y: -14 }}
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setQuickViewProduct(activeProduct)}
-                  className="relative z-10 cursor-pointer"
+                  className="relative z-10 cursor-pointer mix-blend-multiply"
                 >
                   <img
                     src={activeProduct.image}
                     alt={activeProduct.fullName}
-                    className="h-[300px] w-auto rounded-[28px] object-contain drop-shadow-[0_28px_45px_rgba(43,26,15,0.22)] sm:h-[390px]"
+                    className="h-[300px] w-auto rounded-[28px] object-contain mix-blend-multiply drop-shadow-[0_28px_45px_rgba(43,26,15,0.22)] sm:h-[390px]"
                   />
                 </motion.div>
               </AnimatePresence>
@@ -338,7 +345,9 @@ const Hero = ({ onOpenShop }) => {
               {/* Hotspot 1: Left */}
               <div className="hidden sm:flex absolute left-0 top-[58%] z-20 items-center gap-2">
                 <div className="rounded-full border border-[#c8962e]/35 bg-white/85 px-3 py-1.5 text-[11px] font-medium text-[#2b1a0f] shadow-sm backdrop-blur-md">
-                  Ayurvedic Gold Formula
+                  {activeProduct.id === "aaryan-kunkumadhi-face-cream"
+                    ? "Heritage Kunkumadhi Formula"
+                    : "Ayurvedic Formula"}
                 </div>
                 <div className="h-px w-8 bg-[#c8962e]/60" />
                 <span className="relative flex h-3.5 w-3.5 items-center justify-center">
@@ -355,7 +364,9 @@ const Hero = ({ onOpenShop }) => {
                 </span>
                 <div className="h-px w-8 bg-[#c8962e]/60" />
                 <div className="rounded-full border border-[#c8962e]/35 bg-white/85 px-3 py-1.5 text-[11px] font-medium text-[#2b1a0f] shadow-sm backdrop-blur-md">
-                  100% Botanical Actives
+                  {activeProduct.id === "aaryan-kunkumadhi-face-cream"
+                    ? "Mirror-Gold Apothecary Jar"
+                    : "Explore the Collection"}
                 </div>
               </div>
             </div>
@@ -397,9 +408,9 @@ const Hero = ({ onOpenShop }) => {
           >
             <div className="flex items-baseline gap-2.5">
               <span className="font-['Cormorant_Garamond',serif] text-4xl font-semibold text-[#8a5d19]">
-                2k+
+                4.9
               </span>
-              <span className="text-xs font-medium text-[#5a3f28]">positive reviews</span>
+              <span className="text-xs font-medium text-[#5a3f28]">sample rating · replace before launch</span>
             </div>
             <div className="mt-3 flex items-center">
               {["NS", "AK", "DM", "PR"].map((initials, i) => (

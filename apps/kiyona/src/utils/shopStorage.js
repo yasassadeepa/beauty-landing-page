@@ -1,4 +1,6 @@
 export const addToBeautyCart = (product, quantity = 1) => {
+  if (!product || Number(product.price) <= 0) return;
+
   const savedCart = JSON.parse(localStorage.getItem("beautyCartItems")) || [];
   const existingProduct = savedCart.find((item) => item.id === product.id);
   const addQty = Math.max(1, Number(quantity || 1));

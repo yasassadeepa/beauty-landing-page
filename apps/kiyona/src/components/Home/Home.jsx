@@ -8,6 +8,7 @@ import Testimonials from "../Testimonials/Testimonials";
 import PerksSection from "../PerksSection/PerksSection";
 import DistributorSection from "../DistributorSection/DistributorSection";
 import Footer from "../../components/Footer/Footer";
+import RitualsSection from "../RitualsSection/RitualsSection";
 
 const Home = ({ onOpenShop }) => {
   return (
@@ -26,6 +27,8 @@ const Home = ({ onOpenShop }) => {
 
       {/* ==================== All Products Section ==================== */}
       <AllProducts onOpenShop={onOpenShop} />
+
+      <RitualsSection />
 
       {/* ==================== Skin Diagnosis Section ==================== */}
       <SkinDiagnosis />

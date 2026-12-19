@@ -68,7 +68,7 @@ const ProductQuickViewModal = ({
   }, [product, onClose]);
 
   const handleAdd = () => {
-    if (!product) return;
+    if (!product || Number(product.price) <= 0) return;
     onAddToCart(product, quantity);
     onClose();
   };
@@ -134,15 +134,17 @@ const ProductQuickViewModal = ({
                     {formatLkr(product.price)}
                   </p>
 
-                  <div className="flex items-center gap-[8px]">
-                    <StarRating
-                      rating={product.rating || 5}
-                      uniqueId={product.id}
-                    />
-                    <span className="font-['Inter',sans-serif] text-[15px] font-medium text-[#4f744e]">
-                      {(product.rating || 5).toFixed(1)}
-                    </span>
-                  </div>
+                  {typeof product.rating === "number" && product.rating > 0 && (
+                    <div className="flex items-center gap-[8px]">
+                      <StarRating
+                        rating={product.rating}
+                        uniqueId={product.id}
+                      />
+                      <span className="font-['Inter',sans-serif] text-[15px] font-medium text-[#4f744e]">
+                        {product.rating.toFixed(1)}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <p className="mb-0 mt-[18px] font-['Inter',sans-serif] text-[15px] leading-[1.6] text-[#4f744e]">
@@ -198,10 +200,11 @@ const ProductQuickViewModal = ({
 
                   <button
                     type="button"
+                    disabled={!product.price}
                     onClick={handleAdd}
-                    className="h-[46px] min-w-[160px] flex-1 cursor-pointer rounded-[10px] border-0 bg-[#243f2a] px-[20px] font-['Inter',sans-serif] text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#1a2f1f]"
+                    className="h-[46px] min-w-[160px] flex-1 cursor-pointer rounded-[10px] border-0 bg-[#243f2a] px-[20px] font-['Inter',sans-serif] text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#1a2f1f] disabled:cursor-not-allowed disabled:opacity-55"
                   >
-                    Add to Cart
+                    {product.price ? "Add to Cart" : "Price to confirm"}
                   </button>
 
                   {onToggleWishlist && (
