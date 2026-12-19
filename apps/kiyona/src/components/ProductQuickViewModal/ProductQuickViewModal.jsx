@@ -131,7 +131,7 @@ const ProductQuickViewModal = ({
 
                 <div className="mt-[14px] flex flex-wrap items-center justify-between gap-[12px]">
                   <p className="m-0 font-['Inter',sans-serif] text-[24px] font-bold text-[#161210]">
-                    {formatLkr(product.price)}
+                    {Number(product.price) > 0 ? formatLkr(product.price) : "Price to confirm"}
                   </p>
 
                   {typeof product.rating === "number" && product.rating > 0 && (
