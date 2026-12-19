@@ -7,6 +7,10 @@ import hairSerumImg from "../assets/images/aaryan/optimized/hair-serum.jpg";
 import footCrackCreamImg from "../assets/images/aaryan/optimized/foot-crack-healing-cream.jpg";
 import elixirPerfumeImg from "../assets/images/aaryan/optimized/elixir-perfume.jpg";
 import elixirPourHommeImg from "../assets/images/aaryan/optimized/elixir-pour-homme.jpg";
+import herbalSoapImg from "../assets/images/aaryan/optimized/herbal-soap.jpg";
+import vitaminCSerumImg from "../assets/images/aaryan/optimized/vitamin-c-face-serum.jpg";
+import bodyLotionImg from "../assets/images/aaryan/optimized/body-lotion.jpg";
+import kumkumadhiFaceCreamImg from "../assets/images/aaryan/optimized/kumkumadhi-face-cream.jpg";
 
 export const BRAND_INFO = {
   name: "AARYAN",
@@ -215,6 +219,90 @@ export const ALL_PRODUCTS = [
       "Restores skin softness",
     ],
     howToUse: "Massage generously onto clean, dry feet every night.",
+  },
+  {
+    id: "aaryan-kumkumadhi-face-cream",
+    name: "Aaryan Kumkumadhi Face Cream",
+    fullName: "Aaryan Ayurveda Kumkumadhi Face Cream",
+    brand: "AARYAN AYURVEDA",
+    category: "Face Care",
+    tags: ["all-needs", "face-care", "brightening"],
+    volume: "30 g",
+    price: 2450,
+    rating: 5.0,
+    image: kumkumadhiFaceCreamImg,
+    keyActives: "Kumkumadhi Botanicals & Radiance-Boosting Herbal Extracts",
+    description:
+      "Ayurvedic Kumkumadhi face cream designed to nourish skin, support a healthy glow, and soften dry texture.",
+    benefits: [
+      "Supports a natural healthy glow",
+      "Nourishes and softens facial skin",
+      "Daily radiance care with Ayurvedic botanicals",
+    ],
+    howToUse: "Apply a small amount to cleansed face and neck daily.",
+  },
+  {
+    id: "aaryan-vitamin-c-face-serum",
+    name: "Aaryan Vitamin C Face Serum",
+    fullName: "Aaryan Ayurveda Radiant Boost Vitamin C Face Serum",
+    brand: "AARYAN AYURVEDA",
+    category: "Serums",
+    tags: ["all-needs", "face-care", "brightening"],
+    volume: "50 ml",
+    price: 2350,
+    rating: 5.0,
+    image: vitaminCSerumImg,
+    keyActives: "Vitamin C, Antioxidants & Brightening Botanical Extracts",
+    description:
+      "Radiant Boost Vitamin C serum that helps brighten skin, even skin tone, and support antioxidant care.",
+    benefits: [
+      "Brightens dull-looking skin",
+      "Helps even skin tone",
+      "Supports daily antioxidant care",
+    ],
+    howToUse: "Apply 2–3 drops to clean skin before moisturizer each morning.",
+  },
+  {
+    id: "aaryan-body-lotion",
+    name: "Aaryan Body Lotion",
+    fullName: "Aaryan Ayurveda Body Lotion",
+    brand: "AARYAN AYURVEDA",
+    category: "Body Care",
+    tags: ["all-needs", "body-foot", "brightening"],
+    volume: "200 ml",
+    price: 2850,
+    rating: 5.0,
+    image: bodyLotionImg,
+    keyActives: "Natural Herbal Extracts & Deep Moisturizing Emollients",
+    description:
+      "Nourishing body lotion made to hydrate deeply, moisturize dry skin, and leave a natural healthy glow.",
+    benefits: [
+      "Nourishes and hydrates",
+      "Deep moisturization for dry skin",
+      "Leaves skin with a natural healthy glow",
+    ],
+    howToUse: "Massage generously over clean body skin after bathing.",
+  },
+  {
+    id: "aaryan-herbal-soap",
+    name: "Aaryan Herbal Soap",
+    fullName: "Aaryan Ayurveda Purifying Herbal Soap",
+    brand: "AARYAN AYURVEDA",
+    category: "Body Care",
+    tags: ["all-needs", "body-foot"],
+    volume: "100 g",
+    price: 850,
+    rating: 5.0,
+    image: herbalSoapImg,
+    keyActives: "Purifying Herbal Cleansers & Skin-Refreshing Botanicals",
+    description:
+      "Purifying herbal soap for clean, healthy-feeling skin with a gentle everyday Ayurvedic cleanse.",
+    benefits: [
+      "Cleanses skin gently",
+      "Leaves skin feeling fresh",
+      "Daily purifying herbal care",
+    ],
+    howToUse: "Lather onto wet skin, cleanse gently, and rinse well.",
   },
   {
     id: "aaryan-head-massage-oil",

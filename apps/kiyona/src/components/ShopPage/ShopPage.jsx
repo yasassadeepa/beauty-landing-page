@@ -200,7 +200,7 @@ const ShopPage = ({ onNavigateHome }) => {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Kiyoni Face Cream, Body Lotion, Hair Serum, Salicylic..."
+              placeholder="Search Aaryan Face Cream, Body Lotion, Hair Serum, Salicylic..."
               className="h-[50px] w-full rounded-[12px] border border-[#B88616]/45 bg-white px-[18px] font-['Inter',sans-serif] text-[15px] text-[#161210] outline-none transition focus:border-[#161210]"
               aria-label="Search products"
             />
