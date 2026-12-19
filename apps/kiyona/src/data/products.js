@@ -1,12 +1,12 @@
-import kunkumadhiFaceCreamImg from "../assets/images/aaryan/kunkumadhi-face-cream.jpg";
-import hairSerumImg from "../assets/images/aaryan/hair-serum.jpg";
-import footCrackCreamImg from "../assets/images/aaryan/foot-crack-healing-cream.jpg";
-import antiAcneSerumImg from "../assets/images/aaryan/anti-acne-face-serum.jpg";
-import headMassageOilImg from "../assets/images/aaryan/head-massage-oil.jpg";
-import peenasOilImg from "../assets/images/aaryan/peenas-oil.jpg";
-
-const painReliefOilImg =
-  "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Aaryan%20Ayurveda%20Pain%20Relief%20Oil%20Set-MadTaUcGAaZtrKNVV99xrjIgnVzHhT.png";
+import antiWrinkleSerumImg from "../assets/images/aaryan/anti-wrinkle-face-serum.png";
+import antiAcneSerumImg from "../assets/images/aaryan/anti-acne-serum.png";
+import headMassageOilImg from "../assets/images/aaryan/head-massage-oil.png";
+import painReliefOilImg from "../assets/images/aaryan/pain-relief-oil.png";
+import peenasOilImg from "../assets/images/aaryan/peenas-oil.png";
+import hairSerumImg from "../assets/images/aaryan/hair-serum.png";
+import footCrackCreamImg from "../assets/images/aaryan/foot-crack-healing-cream.png";
+import elixirPerfumeImg from "../assets/images/aaryan/elixir-perfume.png";
+import elixirPourHommeImg from "../assets/images/aaryan/elixir-pour-homme.png";
 
 export const BRAND_INFO = {
   name: "AARYAN",
@@ -25,25 +25,24 @@ export const BRAND_INFO = {
 };
 
 export const formatLkr = (price) =>
-  Number(price) > 0
-    ? `Rs. ${Number(price).toLocaleString("en-LK")}`
-    : "Price to confirm";
+  `Rs. ${Number(price || 0).toLocaleString("en-LK")}`;
 
-export const TESTIMONIAL_IMAGE = kunkumadhiFaceCreamImg;
+export const TESTIMONIAL_IMAGE = antiWrinkleSerumImg;
 
 export const HERO_SOCIAL_PROOF = {
-  ratingLabel: "Verified customer rating",
-  promise: "Rooted in Sri Lankan Ayurveda, made for the everyday rituals that bring you back to yourself.",
+  ratingLabel: "2k+ positive reviews",
+  promise:
+    "Our customers value authentic Sri Lankan Ayurveda, visible skin clarity, and pure botanical formulations.",
 };
 
 export const HERO_SLIDES = [
   {
     id: 1,
-    productId: "aaryan-kunkumadhi-face-cream",
-    productName: "Aaryan Kunkumadhi Face Cream",
-    productImage: kunkumadhiFaceCreamImg,
-    title: ["Kunkumadhi", "Ayurvedic", "Face Cream"],
-    subtitle: "Radiant Glow • Saffron & Traditional Kunkumadhi Botanicals",
+    productId: "aaryan-anti-wrinkle-serum",
+    productName: "Aaryan Skin Renewing Anti-Wrinkle Face Serum",
+    productImage: antiWrinkleSerumImg,
+    title: ["Skin Renewing", "Anti-Wrinkle", "Face Serum"],
+    subtitle: "Reduces Fine Lines • Improves Skin Firmness • Restores Radiance",
   },
   {
     id: 2,
@@ -55,37 +54,36 @@ export const HERO_SLIDES = [
   },
   {
     id: 3,
-    productId: "aaryan-anti-acne-serum",
-    productName: "Aaryan Anti-Acne Face Serum",
-    productImage: antiAcneSerumImg,
-    title: ["Salicylic 2%", "Anti-Acne", "Face Serum"],
-    subtitle: "Reduces Pimples & Acne • Controls Excess Oil • Clarifies Skin",
+    productId: "aaryan-elixir-perfume",
+    productName: "Aaryan Élixir Eau de Parfum",
+    productImage: elixirPerfumeImg,
+    title: ["Aaryan Élixir", "Eau de", "Parfum"],
+    subtitle: "Signature Botanical Fragrance • Long-Lasting Luxury",
   },
 ];
 
 export const FEATURED_PRODUCTS = [
   {
-    id: "aaryan-kunkumadhi-face-cream",
-    name: "Aaryan Kunkumadhi Face Cream",
-    fullName: "Aaryan Ayurveda Kunkumadhi Face Cream",
+    id: "aaryan-anti-wrinkle-serum",
+    name: "Aaryan Anti-Wrinkle Face Serum",
+    fullName: "Aaryan Ayurveda Skin Renewing Anti-Wrinkle Face Serum",
     brand: "AARYAN AYURVEDA",
-    volume: "30 g",
-    price: 2450,
+    volume: "50 ml",
+    price: 2580,
     rating: 5.0,
-    image: kunkumadhiFaceCreamImg,
+    image: antiWrinkleSerumImg,
     imageStyle: "panel",
     badge: "Flagship Care",
-    keyActives:
-      "Kunkumadhi Taila, Pure Saffron, Sandalwood, Licorice & Botanical Extracts",
+    keyActives: "Ayurvedic Youth Botanicals, Peptides & Restorative Actives",
     description:
-      "Luxurious Ayurvedic brightening cream enriched with authentic Kunkumadhi formulation to diminish dark spots, even skin tone, and restore a luminous golden glow.",
+      "Skin-renewing Ayurvedic facial serum that reduces fine lines, improves skin firmness, and restores youthful radiance.",
     benefits: [
-      "Targets dark spots and uneven skin tone",
-      "Infused with traditional Kunkumadhi & Saffron actives",
-      "Deeply nourishes for a smooth, radiant complexion",
+      "Reduces fine lines and visible signs of aging",
+      "Improves skin firmness and elasticity",
+      "Restores youthful, luminous radiance",
     ],
     howToUse:
-      "Apply twice daily onto cleansed face and neck with gentle upward strokes.",
+      "Apply 2–3 drops onto cleansed face and neck morning and night.",
   },
   {
     id: "aaryan-hair-serum",
@@ -98,22 +96,21 @@ export const FEATURED_PRODUCTS = [
     image: hairSerumImg,
     imageStyle: "oval",
     badge: "Best Seller",
-    keyActives:
-      "Ayurvedic Root-Strengthening Herbal Extracts & Essential Botanicals",
+    keyActives: "Ayurvedic Root-Strengthening Herbal Extracts",
     description:
-      "Concentrated Ayurvedic hair nourishment serum formulated for hair fall control, stronger hair roots, and noticeably thicker, healthier hair.",
+      "Concentrated Ayurvedic hair nourishment serum formulated for hair fall control, stronger hair roots, and thicker, healthier hair.",
     benefits: [
-      "Helps control hair fall and breakage",
-      "Strengthens hair roots and nourishes the scalp",
-      "Promotes thicker, shinier, healthier-looking hair",
+      "Hair fall control & reduced breakage",
+      "Stronger hair roots and scalp nourishment",
+      "Thicker, healthier, non-greasy finish",
     ],
     howToUse:
-      "Apply a few drops directly onto the scalp and hair lengths, massaging gently.",
+      "Apply a few drops onto scalp and hair lengths, massaging gently.",
   },
   {
     id: "aaryan-anti-acne-serum",
-    name: "Aaryan Anti-Acne Face Serum",
-    fullName: "Aaryan Ayurveda Anti-Acne Face Serum (Salicylic 2%)",
+    name: "Aaryan Anti-Acne Salicylic 2% Serum",
+    fullName: "Aaryan Ayurveda Acne Defense Anti-Acne Salicylic 2% Serum",
     brand: "AARYAN AYURVEDA",
     volume: "50 ml",
     price: 2200,
@@ -121,41 +118,61 @@ export const FEATURED_PRODUCTS = [
     image: antiAcneSerumImg,
     imageStyle: "panel",
     badge: "Salicylic 2%",
-    keyActives: "Salicylic Acid 2%, Neem, Tea Tree & Soothing Botanicals",
+    keyActives: "Salicylic Acid 2%, Neem & Clarifying Botanicals",
     description:
-      "Targeted clarifying treatment formulated with 2% Salicylic Acid and calming Ayurvedic extracts to unclog pores, reduce pimples, and balance excess oil.",
+      "Acne-defense facial serum with 2% Salicylic Acid that helps reduce acne, controls excess oil, and clarifies pores.",
     benefits: [
-      "Reduces pimples, blackheads, and acne breakouts",
-      "Controls excess sebum and pore congestion",
-      "Clarifies and smoothens uneven skin texture",
+      "Helps reduce acne and breakouts",
+      "Controls excess oil & shine",
+      "Clarifies pores and smoothens skin",
     ],
     howToUse:
-      "Apply 2–3 drops onto clean, dry skin in the evening before moisturizing.",
+      "Apply 2–3 drops onto clean, dry skin in the evening before moisturizer.",
   },
 ];
 
 export const ALL_PRODUCTS = [
   {
-    id: "aaryan-kunkumadhi-face-cream",
-    name: "Aaryan Kunkumadhi Face Cream",
-    fullName: "Aaryan Ayurveda Kunkumadhi Face Cream",
+    id: "aaryan-anti-wrinkle-serum",
+    name: "Aaryan Anti-Wrinkle Face Serum",
+    fullName: "Aaryan Ayurveda Skin Renewing Anti-Wrinkle Face Serum",
     brand: "AARYAN AYURVEDA",
-    category: "Skincare",
-    tags: ["all-needs", "face-care", "brightening"],
-    volume: "30 g",
-    price: 2450,
+    category: "Serums",
+    tags: ["all-needs", "face-care", "acne-anti-aging", "brightening"],
+    volume: "50 ml",
+    price: 2580,
     rating: 5.0,
-    image: kunkumadhiFaceCreamImg,
-    keyActives:
-      "Kunkumadhi Taila, Pure Saffron, White Sandalwood & Licorice",
+    image: antiWrinkleSerumImg,
+    keyActives: "Skin-Renewing Botanicals & Firming Actives",
     description:
-      "Luxurious Ayurvedic brightening cream that reduces dark spots and uneven tone for a clearer, radiant glow.",
+      "Skin-renewing facial serum formulated to reduce fine lines, improve skin firmness, and restore youthful radiance.",
     benefits: [
-      "Brightens dull skin & reduces dark spots",
-      "Authentic Kunkumadhi herbal nourishment",
-      "Gentle daily care for face & neck",
+      "Reduces fine lines",
+      "Improves skin firmness",
+      "Restores youthful radiance",
     ],
-    howToUse: "Apply twice daily onto cleansed face and neck.",
+    howToUse: "Apply 2–3 drops onto cleansed face and neck twice daily.",
+  },
+  {
+    id: "aaryan-anti-acne-serum",
+    name: "Aaryan Anti-Acne Salicylic 2% Serum",
+    fullName: "Aaryan Ayurveda Acne Defense Anti-Acne Salicylic 2% Serum",
+    brand: "AARYAN AYURVEDA",
+    category: "Serums",
+    tags: ["all-needs", "face-care", "acne-anti-aging"],
+    volume: "50 ml",
+    price: 2200,
+    rating: 5.0,
+    image: antiAcneSerumImg,
+    keyActives: "Salicylic Acid 2% & Clarifying Herbs",
+    description:
+      "Targeted Acne Defense Salicylic 2% serum that helps reduce acne, controls excess oil, and clarifies pores.",
+    benefits: [
+      "Helps reduce acne",
+      "Controls excess oil",
+      "Clarifies pores",
+    ],
+    howToUse: "Apply 2–3 drops on clean skin before moisturizer at night.",
   },
   {
     id: "aaryan-hair-serum",
@@ -170,34 +187,13 @@ export const ALL_PRODUCTS = [
     image: hairSerumImg,
     keyActives: "Ayurvedic Root-Nourishing Herbal Extracts",
     description:
-      "Lightweight Ayurvedic hair serum designed for hair fall control, stronger hair roots, and thicker, healthier hair.",
+      "Lightweight Ayurvedic hair serum for hair fall control, stronger hair roots, and thicker, healthier hair.",
     benefits: [
-      "Hair fall control & reduced breakage",
-      "Stronger hair roots & scalp vitality",
-      "Thicker, healthier, non-greasy finish",
+      "Hair fall control",
+      "Stronger hair roots",
+      "Thicker & healthier hair",
     ],
     howToUse: "Massage a few drops into the scalp and hair lengths daily.",
-  },
-  {
-    id: "aaryan-anti-acne-serum",
-    name: "Aaryan Anti-Acne Face Serum",
-    fullName: "Aaryan Ayurveda Anti-Acne Face Serum (Salicylic 2%)",
-    brand: "AARYAN AYURVEDA",
-    category: "Serums",
-    tags: ["all-needs", "face-care", "acne-anti-aging"],
-    volume: "50 ml",
-    price: 2200,
-    rating: 5.0,
-    image: antiAcneSerumImg,
-    keyActives: "Salicylic Acid 2%, Neem & Clarifying Herbal Extracts",
-    description:
-      "Clarifying Salicylic 2% facial serum that reduces pimples & acne, controls excess oil, and smoothens skin texture.",
-    benefits: [
-      "Reduces pimples & acne breakouts",
-      "Controls excess oil & shine",
-      "Clarifies & smoothens skin",
-    ],
-    howToUse: "Apply 2–3 drops on clean skin before moisturizer at night.",
   },
   {
     id: "aaryan-foot-crack-cream",
@@ -210,16 +206,15 @@ export const ALL_PRODUCTS = [
     price: 1350,
     rating: 5.0,
     image: footCrackCreamImg,
-    keyActives: "Deep-Hydrating Ayurvedic Butters & Skin Barrier Herbs",
+    keyActives: "Deep-Moisturizing Herbal Butters & Barrier Repair Actives",
     description:
-      "Intensive repair cream that heals dry & cracked skin, restores the skin barrier, and softens rough heels.",
+      "Heals dry & cracked skin with deep moisturizing care, repairing cracked heels and restoring skin softness.",
     benefits: [
-      "Heals dry & cracked heels",
-      "Deep hydration & skin barrier repair",
-      "Softens rough, calloused skin",
+      "Deep moisturizing",
+      "Repairs cracked skin",
+      "Restores skin softness",
     ],
-    howToUse:
-      "Massage generously onto clean, dry heels and feet every night.",
+    howToUse: "Massage generously onto clean, dry feet every night.",
   },
   {
     id: "aaryan-head-massage-oil",
@@ -232,16 +227,15 @@ export const ALL_PRODUCTS = [
     price: 1508,
     rating: 4.9,
     image: headMassageOilImg,
-    keyActives: "Cooling & Stress-Relieving Sri Lankan Herbal Oils",
+    keyActives: "Cooling & Relaxing Sri Lankan Herbal Oils",
     description:
-      "Soothing Ayurvedic head massage oil formulated to relieve headache, reduce stress, and promote deep relaxation.",
+      "Traditional Ayurvedic head massage oil that relieves headache, reduces stress, and nourishes scalp & hair.",
     benefits: [
-      "Relieves headache & scalp tension",
-      "Reduces daily stress & fatigue",
-      "Promotes calm relaxation & restful sleep",
+      "Relieves headache",
+      "Reduces stress",
+      "Nourishes scalp & hair",
     ],
-    howToUse:
-      "Apply gently onto scalp and temples and massage in circular motions.",
+    howToUse: "Apply gently onto scalp and temples in circular motions.",
   },
   {
     id: "aaryan-pain-relief-oil",
@@ -251,16 +245,23 @@ export const ALL_PRODUCTS = [
     category: "Ayurvedic Wellness",
     tags: ["all-needs", "ayurveda-oils"],
     volume: "100 ml",
-    price: 0,
-    pricePending: true,
+    price: 1885,
+    rating: 5.0,
     image: painReliefOilImg,
-    description: "For Muscle, Joint & Body Pain Relief.",
-    benefits: ["For Muscle, Joint & Body Pain Relief"],
+    keyActives: "Warming Ayurvedic Joint & Muscle Botanicals",
+    description:
+      "Fast-absorbing Ayurvedic oil formulated for muscle, joint & body pain relief.",
+    benefits: [
+      "Targets muscle & back stiffness",
+      "Soothes knee & shoulder joint pain",
+      "Authentic warming herbal blend",
+    ],
+    howToUse: "Massage gently onto affected joints or muscles twice daily.",
   },
   {
     id: "aaryan-peenas-oil",
     name: "Aaryan Peenas Oil",
-    fullName: "Aaryan Ayurveda Peenas Catarrh Relief Oil",
+    fullName: "Aaryan Ayurveda Peenas Oil",
     brand: "AARYAN AYURVEDA",
     category: "Ayurvedic Wellness",
     tags: ["all-needs", "ayurveda-oils"],
@@ -270,13 +271,55 @@ export const ALL_PRODUCTS = [
     image: peenasOilImg,
     keyActives: "Traditional Ayurvedic Sinus & Catarrh Relief Herbs",
     description:
-      "Authentic Ayurvedic catarrh relief oil that helps reduce nasal discharge, relieve nasal congestion, and control sneezing.",
+      "Authentic Ayurvedic relief from catarrh, sinus congestion & nasal blockage.",
     benefits: [
-      "Reduces nasal discharge & sinus heaviness",
-      "Relieves nasal congestion naturally",
-      "Helps control frequent sneezing",
+      "Relief from catarrh",
+      "Clears sinus congestion",
+      "Eases nasal blockage naturally",
     ],
     howToUse:
-      "Apply gently onto the forehead, bridge of nose, or as directed by your Ayurvedic practitioner.",
+      "Apply gently onto forehead and bridge of nose as needed.",
+  },
+  {
+    id: "aaryan-elixir-perfume",
+    name: "Aaryan Élixir Eau de Parfum",
+    fullName: "Aaryan Ayurveda Élixir Eau de Parfum",
+    brand: "AARYAN AYURVEDA",
+    category: "Fragrance",
+    tags: ["all-needs", "brightening"],
+    volume: "30 ml",
+    price: 1800,
+    rating: 5.0,
+    image: elixirPerfumeImg,
+    keyActives: "Warm Amber, Golden Vanilla & Botanical Musk",
+    description:
+      "Luminous ivory & gold signature Eau de Parfum crafted for lasting elegance throughout the day.",
+    benefits: [
+      "Long-lasting Eau de Parfum concentration",
+      "Warm golden amber & floral heart",
+      "Travel-friendly 30 ml luxury flacon",
+    ],
+    howToUse: "Mist lightly onto pulse points at wrists and neck.",
+  },
+  {
+    id: "aaryan-elixir-pour-homme",
+    name: "Aaryan Élixir Pour Homme",
+    fullName: "Aaryan Ayurveda Élixir Pour Homme Eau de Parfum",
+    brand: "AARYAN AYURVEDA",
+    category: "Fragrance",
+    tags: ["all-needs"],
+    volume: "30 ml",
+    price: 1950,
+    rating: 5.0,
+    image: elixirPourHommeImg,
+    keyActives: "Spiced Sandalwood, Cedar & Rich Amber",
+    description:
+      "Bold black & gold Pour Homme Eau de Parfum blending warm woods, spice, and refined masculine depth.",
+    benefits: [
+      "Rich woody & spiced amber signature",
+      "Long-lasting Eau de Parfum formula",
+      "30 ml luxury glass flacon",
+    ],
+    howToUse: "Spray onto pulse points for lasting all-day presence.",
   },
 ];

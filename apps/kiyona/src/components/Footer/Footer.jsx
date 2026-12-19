@@ -5,13 +5,14 @@ const containerClass =
 
 const footerLinks = {
   shop: [
-    "Kunkumadhi Face Cream",
+    "Anti-Wrinkle Serum",
+    "Anti-Acne Serum",
     "Aaryan Hair Serum",
-    "Anti-Acne Face Serum",
     "Foot Crack Cream",
     "Head Massage Oil",
     "Pain Relief Oil",
     "Peenas Oil",
+    "Aaryan Élixir Perfumes",
   ],
   help: [
     "Hotline: +94 74 133 7548",

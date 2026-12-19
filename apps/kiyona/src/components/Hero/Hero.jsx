@@ -34,7 +34,7 @@ const Hero = ({ onOpenShop }) => {
     try { return Number(localStorage.getItem("beautyCartCount") || 0); } catch { return 0; }
   });
 
-  const flagship = ALL_PRODUCTS.find((product) => product.id === "aaryan-kunkumadhi-face-cream") || ALL_PRODUCTS[0];
+  const flagship = ALL_PRODUCTS.find((product) => product.id === "aaryan-anti-wrinkle-serum") || ALL_PRODUCTS[0];
   const spotlight = ALL_PRODUCTS.find((product) => product.id === "aaryan-anti-acne-serum") || ALL_PRODUCTS[1];
   const hairSerum = ALL_PRODUCTS.find((product) => product.id === "aaryan-hair-serum");
 
@@ -148,18 +148,18 @@ const Hero = ({ onOpenShop }) => {
             <div ref={productStageRef} className="relative z-10 flex h-full min-h-[340px] w-full items-center justify-center">
               <div aria-hidden="true" className="pointer-events-none absolute bottom-[9%] left-1/2 h-8 w-[62%] -translate-x-1/2 rounded-full bg-[#4B3626]/20 blur-xl" />
               <button type="button" onClick={() => setQuickViewProduct(flagship)} aria-label={`View ${flagship.name}`} className="relative z-10 flex h-full w-full cursor-pointer items-center justify-center border-0 bg-transparent">
-                <img src={flagship.image} alt={flagship.fullName} className="h-[min(52vh,540px)] max-h-[540px] w-auto max-w-[90%] object-contain mix-blend-multiply sm:h-[min(60vh,620px)]"
+                <img src={flagship.image} alt={flagship.fullName} className="h-[min(52vh,540px)] max-h-[540px] w-auto max-w-[90%] object-contain drop-shadow-[0_24px_38px_rgba(43,26,15,0.2)] sm:h-[min(60vh,620px)]"
  />
               </button>
-              <div className="pointer-events-none absolute -left-32 top-[52%] z-20 hidden items-center gap-2 whitespace-nowrap text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><span>Heritage Kunkumadhi Formula</span><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><i className="gold-hotspot-ring h-1.5 w-1.5 rounded-full bg-[#D8B152]" /></div>
-              <div className="pointer-events-none absolute -right-24 top-[25%] z-20 hidden items-center gap-2 text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><i className="h-1.5 w-1.5 rounded-full bg-[#D8B152]"/><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><span>Mirror-gold apothecary jar</span></div>
+              <div className="pointer-events-none absolute -left-32 top-[52%] z-20 hidden items-center gap-2 whitespace-nowrap text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><span>Skin Renewing Formula</span><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><i className="gold-hotspot-ring h-1.5 w-1.5 rounded-full bg-[#D8B152]" /></div>
+              <div className="pointer-events-none absolute -right-24 top-[25%] z-20 hidden items-center gap-2 text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><i className="h-1.5 w-1.5 rounded-full bg-[#D8B152]"/><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><span>50 ml amber apothecary bottle</span></div>
             </div>
           </div>
 
           <aside className="hero-reveal relative z-20 order-3 hidden justify-self-end lg:col-span-3 lg:block">
             <button type="button" onClick={() => setQuickViewProduct(hairSerum)} className="group w-[190px] rounded-[26px] border border-white/75 bg-white/75 p-3 text-left shadow-[0_20px_55px_rgba(42,29,18,.12)] backdrop-blur-md transition-transform duration-500 hover:-translate-y-1">
               <span className="block px-2 pt-2 text-[9px] font-semibold uppercase tracking-[.2em] text-[#4A0E12]">The hair ritual</span>
-              <div className="mt-2 grid h-48 place-items-center overflow-hidden rounded-[19px] border border-[#E7DDD0] bg-[radial-gradient(ellipse_at_center,#fff_0%,#F5EFE4_100%)] p-3"><img src={hairSerum?.image} alt={hairSerum?.fullName || "Aaryan Hair Serum"} className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]" /></div>
+              <div className="mt-2 grid h-48 place-items-center overflow-hidden rounded-[19px] border border-[#E7DDD0] bg-[radial-gradient(ellipse_at_center,#fff_0%,#F5EFE4_100%)] p-3"><img src={hairSerum?.image} alt={hairSerum?.fullName || "Aaryan Hair Serum"} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]" /></div>
               <span className="flex items-center justify-between px-2 pb-1 pt-3 font-['Cormorant_Garamond',serif] text-lg text-[#161210]">Hair Serum <ArrowUpRightIcon className="h-4 w-4 text-[#B88616]" /></span>
             </button>
           </aside>
@@ -172,7 +172,7 @@ const Hero = ({ onOpenShop }) => {
           </article>
           <div className="hidden lg:col-span-4 lg:block" />
           <article className="hero-floating-card relative flex min-h-[132px] items-center gap-3 overflow-visible rounded-[24px] border border-[#B88616]/25 bg-white/90 p-4 shadow-[0_18px_48px_rgba(22,18,16,.11)] backdrop-blur-md sm:p-5 lg:col-span-4">
-            <button type="button" onClick={() => setQuickViewProduct(spotlight)} aria-label={`View ${spotlight.name}`} className="absolute -top-7 right-3 grid h-[126px] w-[86px] cursor-pointer place-items-center border-0 bg-transparent p-1 sm:-top-9 sm:right-5 sm:h-[145px] sm:w-[100px]"><img src={spotlight.image} alt={spotlight.fullName} className="h-full w-full object-contain mix-blend-multiply drop-shadow-[0_12px_10px_rgba(22,18,16,.22)]" /></button>
+            <button type="button" onClick={() => setQuickViewProduct(spotlight)} aria-label={`View ${spotlight.name}`} className="absolute -top-7 right-3 grid h-[126px] w-[86px] cursor-pointer place-items-center border-0 bg-transparent p-1 sm:-top-9 sm:right-5 sm:h-[145px] sm:w-[100px]"><img src={spotlight.image} alt={spotlight.fullName} className="h-full w-full object-contain drop-shadow-[0_12px_10px_rgba(22,18,16,.22)]" /></button>
             <div className="min-w-0 flex-1 pr-[74px] sm:pr-[90px]"><span className="text-[9px] font-semibold uppercase tracking-[.2em] text-[#4A0E12]">New Formula</span><h2 className="mb-1 mt-1 font-['Cormorant_Garamond',serif] text-xl leading-tight text-[#161210]">Acne Defense</h2><p className="m-0 line-clamp-2 text-[10px] leading-relaxed text-[#493C30]">Salicylic 2% serum for a clear, balanced-looking complexion.</p></div>
             <button type="button" aria-label="Explore Acne Defense serum" onClick={() => setQuickViewProduct(spotlight)} className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full border-0 bg-[#161210] text-[#FAF6EE] transition-colors hover:bg-[#4A0E12] sm:bottom-4 sm:right-4"><ArrowUpRightIcon /></button>
           </article>

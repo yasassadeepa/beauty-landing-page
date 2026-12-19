@@ -43,12 +43,15 @@ type Tab = "overview" | "tree" | "leaderboard" | "ledger" | "orders" | "payouts"
 
 const PRODUCT_OPTIONS = [
   { sku: "", label: "Storefront Home (All Products)" },
-  { sku: "aaryan-kunkumadhi-face-cream", label: "Aaryan Kunkumadhi Face Cream (30g)" },
+  { sku: "aaryan-anti-wrinkle-serum", label: "Aaryan Anti-Wrinkle Face Serum (50ml)" },
+  { sku: "aaryan-anti-acne-serum", label: "Aaryan Anti-Acne Salicylic 2% Serum (50ml)" },
   { sku: "aaryan-hair-serum", label: "Aaryan Hair Serum (50ml)" },
-  { sku: "aaryan-anti-acne-serum", label: "Aaryan Anti-Acne Face Serum (50ml)" },
   { sku: "aaryan-foot-crack-cream", label: "Aaryan Foot Crack Healing Cream (30g)" },
   { sku: "aaryan-head-massage-oil", label: "Aaryan Head Massage Oil (100ml)" },
+  { sku: "aaryan-pain-relief-oil", label: "Aaryan Pain Relief Oil (100ml)" },
   { sku: "aaryan-peenas-oil", label: "Aaryan Peenas Oil (100ml)" },
+  { sku: "aaryan-elixir-perfume", label: "Aaryan Élixir Eau de Parfum (30ml)" },
+  { sku: "aaryan-elixir-pour-homme", label: "Aaryan Élixir Pour Homme (30ml)" },
 ];
 
 export const DistributorDashboard: React.FC = () => {
