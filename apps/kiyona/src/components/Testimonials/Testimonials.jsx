@@ -128,6 +128,8 @@ const Testimonials = () => {
           <img
             src={TESTIMONIAL_IMAGE}
             alt="Kiyoni Maha Kesha Wardhani Hair Serum"
+            loading="lazy"
+            decoding="async"
             className="relative z-10 block h-[82%] w-[82%] rounded-[24px] object-cover shadow-[0_24px_50px_rgba(22,49,24,0.18)] max-[767px]:h-[80%]"
           />
         </div>
@@ -146,6 +148,8 @@ const Testimonials = () => {
                 key={star}
                 src={starIcon}
                 alt=""
+                loading="lazy"
+                decoding="async"
                 className="h-[44px] w-[44px] object-contain max-[1440px]:h-[38px] max-[1440px]:w-[38px] max-[767px]:h-[25px] max-[767px]:w-[25px]"
               />
             ))}

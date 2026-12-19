@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/kiyona/ref-api/internal/auth"
@@ -22,7 +23,25 @@ func ConnectDB(databaseURL string) (*gorm.DB, error) {
 	if err != nil {
 		return nil, err
 	}
-	return db, nil
+
+	sqlDB, err := db.DB()
+	if err != nil {
+		return nil, fmt.Errorf("get database connection pool: %w", err)
+	}
+	sqlDB.SetMaxOpenConns(25)
+	sqlDB.SetMaxIdleConns(5)
+	sqlDB.SetConnMaxLifetime(30 * time.Minute)
+	sqlDB.SetConnMaxIdleTime(5 * time.Minute)
+
+	var pingErr error
+	for attempt := 1; attempt <= 10; attempt++ {
+		if pingErr = sqlDB.Ping(); pingErr == nil {
+			return db, nil
+		}
+		time.Sleep(time.Duration(attempt) * 500 * time.Millisecond)
+	}
+	_ = sqlDB.Close()
+	return nil, fmt.Errorf("database did not become ready: %w", pingErr)
 }
 
 func RunMigrations(db *gorm.DB, migrationsDir string) error {
@@ -38,16 +57,42 @@ func RunMigrations(db *gorm.DB, migrationsDir string) error {
 	}
 	sort.Strings(files)
 
-	for _, name := range files {
-		sqlBytes, err := os.ReadFile(filepath.Join(migrationsDir, name))
-		if err != nil {
-			return fmt.Errorf("read migration %s: %w", name, err)
+	return db.Transaction(func(tx *gorm.DB) error {
+		// Serialize migrations when multiple replicas start at the same time.
+		if err := tx.Exec("SELECT pg_advisory_xact_lock(?)", int64(724150891)).Error; err != nil {
+			return fmt.Errorf("acquire migration lock: %w", err)
 		}
-		if err := db.Exec(string(sqlBytes)).Error; err != nil {
-			return fmt.Errorf("exec migration %s: %w", name, err)
+		if err := tx.Exec(`
+			CREATE TABLE IF NOT EXISTS schema_migrations (
+				version VARCHAR(255) PRIMARY KEY,
+				applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+			)
+		`).Error; err != nil {
+			return fmt.Errorf("create schema migrations table: %w", err)
 		}
-	}
-	return nil
+
+		for _, name := range files {
+			var applied int64
+			if err := tx.Raw("SELECT COUNT(*) FROM schema_migrations WHERE version = ?", name).Scan(&applied).Error; err != nil {
+				return fmt.Errorf("check migration %s: %w", name, err)
+			}
+			if applied > 0 {
+				continue
+			}
+
+			sqlBytes, err := os.ReadFile(filepath.Join(migrationsDir, name))
+			if err != nil {
+				return fmt.Errorf("read migration %s: %w", name, err)
+			}
+			if err := tx.Exec(string(sqlBytes)).Error; err != nil {
+				return fmt.Errorf("exec migration %s: %w", name, err)
+			}
+			if err := tx.Exec("INSERT INTO schema_migrations (version) VALUES (?)", name).Error; err != nil {
+				return fmt.Errorf("record migration %s: %w", name, err)
+			}
+		}
+		return nil
+	})
 }
 
 func SeedDemoUsers(db *gorm.DB) error {
@@ -137,4 +182,3 @@ func SeedDemoUsers(db *gorm.DB) error {
 
 	return nil
 }
-

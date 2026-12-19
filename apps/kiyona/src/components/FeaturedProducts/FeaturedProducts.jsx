@@ -66,6 +66,8 @@ const FeaturedProducts = ({ onOpenShop }) => {
                   <img
                     src={product.image}
                     alt={product.fullName}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute left-3.5 top-3.5 rounded-full border border-[#c8962e]/30 bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#8a5d19]">

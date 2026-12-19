@@ -92,6 +92,8 @@ const SkinDiagnosis = () => {
           <img
             src={diagnosisImage}
             alt="Floral face line art"
+            loading="lazy"
+            decoding="async"
             className="block h-full w-full object-contain"
           />
         </div>

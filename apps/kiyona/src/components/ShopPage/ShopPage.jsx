@@ -284,6 +284,8 @@ const ShopPage = ({ onNavigateHome }) => {
                       <img
                         src={product.image}
                         alt={product.fullName || product.name}
+                        loading="lazy"
+                        decoding="async"
                         className={`block transition-transform duration-500 group-hover:scale-[1.04] ${
                           product.id === "aarya-joint-pain-oil"
                             ? "h-full w-full rounded-[10px] object-cover"

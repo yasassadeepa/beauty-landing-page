@@ -4,6 +4,7 @@ import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { ALL_PRODUCTS, HERO_SOCIAL_PROOF } from "../../data/products";
+import flagshipImage from "../../assets/images/hero/aaryan-face-cream.webp";
 import ProductQuickViewModal from "../ProductQuickViewModal/ProductQuickViewModal";
 
 const ArrowUpRightIcon = ({ className = "h-4 w-4" }) => (
@@ -41,7 +42,7 @@ const Hero = ({ onOpenShop }) => {
     brand: "AARYAN AYURVEDA",
     volume: "30 g",
     price: 0,
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image%20%281%29.png-tKrneJ6tNRHp3Y8Gjk2wcKIOLJxA3B.webp",
+    image: flagshipImage,
     description: "A nourishing Ayurvedic face cream for soft, moisturized-looking skin and a naturally radiant feel.",
     benefits: [
       "Comforting daily moisture",
@@ -78,13 +79,15 @@ const Hero = ({ onOpenShop }) => {
           gsap.from(split.lines, { yPercent: 110, opacity: 0, duration: 1.15, stagger: 0.1, delay: 0.16, ease: "expo.out" });
         }
         gsap.from(".hero-reveal", { y: 26, opacity: 0, duration: 1, stagger: 0.12, delay: 0.2, ease: "power4.out" });
-        gsap.fromTo(productStageRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.8, ease: "expo.out", clearProps: "opacity,visibility" });
+        gsap.fromTo(productStageRef.current, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.75, delay: 0.08, ease: "power3.out", clearProps: "opacity,visibility,transform" });
+        gsap.from(".hero-callout-line", { scaleX: 0, transformOrigin: "left center", duration: 0.9, stagger: 0.15, delay: 0.8, ease: "power3.out" });
+      }, heroRef);
+      media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.to(productStageRef.current, {
-          top: -24,
+          y: -24,
           ease: "none",
           scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: true },
         });
-        gsap.from(".hero-callout-line", { scaleX: 0, transformOrigin: "left center", duration: 0.9, stagger: 0.15, delay: 0.8, ease: "power3.out" });
         gsap.to(".hero-floating-card", {
           y: -18,
           ease: "none",
@@ -121,7 +124,7 @@ const Hero = ({ onOpenShop }) => {
         <div className="mx-auto flex w-[min(calc(100%-32px),1440px)] items-center justify-between py-4 sm:py-5">
           <a href="#home" className="flex items-center gap-2.5 text-[#161210] no-underline" aria-label="AARYAN Ayurveda Home">
             <span className="grid h-10 w-10 place-items-center rounded-full border border-[#B88616]/45 bg-[#FAF6EE]/65 font-['Cormorant_Garamond',serif] text-lg font-semibold text-[#4A0E12]">AA</span>
-            <span><span className="block font-['Cormorant_Garamond',serif] text-[21px] font-semibold leading-none tracking-[.12em]">AARYAN</span><span className="mt-1 block font-['Cormorant_Garamond',serif] text-[12px] italic leading-none tracking-[.12em] text-[#4A0E12]">Ayurveda</span></span>
+            <span className="hidden min-[411px]:block"><span className="block font-['Cormorant_Garamond',serif] text-[21px] font-semibold leading-none tracking-[.12em]">AARYAN</span><span className="mt-1 block font-['Cormorant_Garamond',serif] text-[12px] italic leading-none tracking-[.12em] text-[#4A0E12]">Ayurveda</span></span>
           </a>
           <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
             {navigation.map((item) => item.onClick ? (
@@ -147,23 +150,23 @@ const Hero = ({ onOpenShop }) => {
         </motion.div>}
       </AnimatePresence>
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-[min(calc(100%-32px),1440px)] flex-col justify-between pb-5 pt-24 sm:pt-28 lg:pt-32">
-        <div className="grid flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-0">
-          <div className="relative z-20 order-1 space-y-5 lg:col-span-4 lg:space-y-7">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-[min(calc(100%-32px),1440px)] flex-col justify-between pb-5 pt-20 sm:pt-24 lg:pt-32">
+        <div className="grid flex-1 grid-cols-1 items-center gap-x-6 gap-y-2 md:grid-cols-2 lg:grid-cols-12 lg:gap-0">
+          <div className="relative z-20 order-1 space-y-4 py-4 md:col-span-1 md:space-y-5 lg:col-span-4 lg:space-y-7 lg:py-0">
             <p className="hero-reveal m-0 text-[10px] font-semibold uppercase tracking-[.26em] text-[#4A0E12]">AARYAN AYURVEDA · SRI LANKA</p>
-            <h1 className="hero-title m-0 max-w-[12ch] font-['Cormorant_Garamond',serif] text-[clamp(48px,5.5vw,80px)] font-light uppercase leading-[.82] tracking-[-.045em] text-[#161210]">Kumkumadhi <em className="block pt-2 font-normal normal-case text-[#4A0E12]">Face Cream</em> ritual</h1>
+            <h1 className="hero-title m-0 max-w-full font-['Cormorant_Garamond',serif] text-[clamp(38px,11.5vw,48px)] font-light uppercase leading-[.88] tracking-[-.055em] text-[#161210] md:max-w-[12ch] md:text-[clamp(48px,7vw,68px)] md:tracking-[-.045em] lg:text-[clamp(48px,5.5vw,80px)] lg:leading-[.82]">Kumkumadhi <em className="block pt-2 font-normal normal-case text-[#4A0E12]">Face Cream</em> ritual</h1>
             <p className="hero-reveal m-0 max-w-[340px] text-[13px] leading-[1.7] text-[#493C30]">{flagship.description}</p>
             <motion.button whileHover={{ y: -2 }} whileTap={{ scale: .98 }} type="button" onClick={onOpenShop} className="group inline-flex items-center gap-4 rounded-full border border-[#B88616]/40 bg-[#FAF6EE]/85 py-1.5 pl-6 pr-1.5 text-[13px] font-semibold text-[#161210] shadow-[0_12px_32px_rgba(43,26,15,.12)] backdrop-blur transition hover:bg-white">
               <span>View catalog</span><span className="grid h-10 w-10 place-items-center rounded-full bg-[#161210] text-[#FAF6EE] transition-transform duration-300 group-hover:rotate-45"><ArrowUpRightIcon /></span>
             </motion.button>
           </div>
 
-          <div className="relative order-2 flex min-h-[340px] items-center justify-center lg:col-span-5 lg:min-h-[60vh]">
+          <div className="relative order-2 flex h-[42svh] min-h-[280px] max-h-[380px] items-center justify-center md:col-span-1 md:h-[62svh] md:min-h-[460px] md:max-h-[620px] lg:col-span-5 lg:h-auto lg:min-h-[60vh] lg:max-h-none">
             <div aria-hidden="true" className="absolute inset-[10%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.56),rgba(216,177,82,.14)_48%,transparent_73%)] blur-2xl" />
-            <div ref={productStageRef} className="relative z-10 flex h-full min-h-[340px] w-full items-center justify-center">
+            <div ref={productStageRef} className="relative z-10 flex h-full min-h-0 w-full items-center justify-center">
               <div aria-hidden="true" className="pointer-events-none absolute bottom-[9%] left-1/2 h-8 w-[62%] -translate-x-1/2 rounded-full bg-[#4B3626]/20 blur-xl" />
               <button type="button" onClick={() => setQuickViewProduct(flagship)} aria-label={`View ${flagship.name}`} className="relative z-10 flex h-full w-full cursor-pointer items-center justify-center border-0 bg-transparent">
-                <img src={flagship.image} alt={flagship.fullName} className="h-[min(52vh,540px)] max-h-[540px] w-auto max-w-[90%] object-contain drop-shadow-[0_24px_38px_rgba(43,26,15,0.2)] sm:h-[min(60vh,620px)]"
+                <img src={flagship.image} alt={flagship.fullName} fetchPriority="high" decoding="async" className="h-full max-h-[540px] w-auto max-w-[92%] object-contain drop-shadow-[0_24px_38px_rgba(43,26,15,0.2)] md:max-h-[620px]"
  />
               </button>
               <div className="pointer-events-none absolute -left-32 top-[52%] z-20 hidden items-center gap-2 whitespace-nowrap text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><span>Nourishing daily moisture</span><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><i className="gold-hotspot-ring h-1.5 w-1.5 rounded-full bg-[#D8B152]" /></div>
@@ -174,7 +177,7 @@ const Hero = ({ onOpenShop }) => {
           <aside className="hero-reveal relative z-20 order-3 hidden justify-self-end lg:col-span-3 lg:block">
             <button type="button" onClick={() => setQuickViewProduct(hairSerum)} className="group w-[190px] rounded-[26px] border border-white/75 bg-white/75 p-3 text-left shadow-[0_20px_55px_rgba(42,29,18,.12)] backdrop-blur-md transition-transform duration-500 hover:-translate-y-1">
               <span className="block px-2 pt-2 text-[9px] font-semibold uppercase tracking-[.2em] text-[#4A0E12]">The hair ritual</span>
-              <div className="mt-2 grid h-48 place-items-center overflow-hidden rounded-[19px] border border-[#E7DDD0] bg-[radial-gradient(ellipse_at_center,#fff_0%,#F5EFE4_100%)] p-3"><img src={hairSerum?.image} alt={hairSerum?.fullName || "Aaryan Hair Serum"} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]" /></div>
+              <div className="mt-2 grid h-48 place-items-center overflow-hidden rounded-[19px] border border-[#E7DDD0] bg-[radial-gradient(ellipse_at_center,#fff_0%,#F5EFE4_100%)] p-3"><img src={hairSerum?.image} alt={hairSerum?.fullName || "Aaryan Hair Serum"} loading="lazy" decoding="async" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]" /></div>
               <span className="flex items-center justify-between px-2 pb-1 pt-3 font-['Cormorant_Garamond',serif] text-lg text-[#161210]">Hair Serum <ArrowUpRightIcon className="h-4 w-4 text-[#B88616]" /></span>
             </button>
           </aside>
@@ -187,7 +190,7 @@ const Hero = ({ onOpenShop }) => {
           </article>
           <div className="hidden lg:col-span-4 lg:block" />
           <article className="hero-floating-card relative flex min-h-[132px] items-center gap-3 overflow-visible rounded-[24px] border border-[#B88616]/25 bg-white/90 p-4 shadow-[0_18px_48px_rgba(22,18,16,.11)] backdrop-blur-md sm:p-5 lg:col-span-4">
-            <button type="button" onClick={() => setQuickViewProduct(spotlight)} aria-label={`View ${spotlight.name}`} className="absolute -top-7 right-3 grid h-[126px] w-[86px] cursor-pointer place-items-center border-0 bg-transparent p-1 sm:-top-9 sm:right-5 sm:h-[145px] sm:w-[100px]"><img src={spotlight.image} alt={spotlight.fullName} className="h-full w-full object-contain drop-shadow-[0_12px_10px_rgba(22,18,16,.22)]" /></button>
+            <button type="button" onClick={() => setQuickViewProduct(spotlight)} aria-label={`View ${spotlight.name}`} className="absolute -top-7 right-3 grid h-[126px] w-[86px] cursor-pointer place-items-center border-0 bg-transparent p-1 sm:-top-9 sm:right-5 sm:h-[145px] sm:w-[100px]"><img src={spotlight.image} alt={spotlight.fullName} loading="lazy" decoding="async" className="h-full w-full object-contain drop-shadow-[0_12px_10px_rgba(22,18,16,.22)]" /></button>
             <div className="min-w-0 flex-1 pr-[74px] sm:pr-[90px]"><span className="text-[9px] font-semibold uppercase tracking-[.2em] text-[#4A0E12]">New Formula</span><h2 className="mb-1 mt-1 font-['Cormorant_Garamond',serif] text-xl leading-tight text-[#161210]">Acne Defense</h2><p className="m-0 line-clamp-2 text-[10px] leading-relaxed text-[#493C30]">Salicylic 2% serum for a clear, balanced-looking complexion.</p></div>
             <button type="button" aria-label="Explore Acne Defense serum" onClick={() => setQuickViewProduct(spotlight)} className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full border-0 bg-[#161210] text-[#FAF6EE] transition-colors hover:bg-[#4A0E12] sm:bottom-4 sm:right-4"><ArrowUpRightIcon /></button>
           </article>

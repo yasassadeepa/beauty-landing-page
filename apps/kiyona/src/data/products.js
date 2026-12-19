@@ -1,12 +1,12 @@
-import antiWrinkleSerumImg from "../assets/images/aaryan/anti-wrinkle-face-serum.png";
-import antiAcneSerumImg from "../assets/images/aaryan/anti-acne-serum.png";
-import headMassageOilImg from "../assets/images/aaryan/head-massage-oil.png";
-import painReliefOilImg from "../assets/images/aaryan/pain-relief-oil.png";
-import peenasOilImg from "../assets/images/aaryan/peenas-oil.png";
-import hairSerumImg from "../assets/images/aaryan/hair-serum.png";
-import footCrackCreamImg from "../assets/images/aaryan/foot-crack-healing-cream.png";
-import elixirPerfumeImg from "../assets/images/aaryan/elixir-perfume.png";
-import elixirPourHommeImg from "../assets/images/aaryan/elixir-pour-homme.png";
+import antiWrinkleSerumImg from "../assets/images/aaryan/optimized/anti-wrinkle-face-serum.jpg";
+import antiAcneSerumImg from "../assets/images/aaryan/optimized/anti-acne-serum.jpg";
+import headMassageOilImg from "../assets/images/aaryan/optimized/head-massage-oil.jpg";
+import painReliefOilImg from "../assets/images/aaryan/optimized/pain-relief-oil.jpg";
+import peenasOilImg from "../assets/images/aaryan/optimized/peenas-oil.jpg";
+import hairSerumImg from "../assets/images/aaryan/optimized/hair-serum.jpg";
+import footCrackCreamImg from "../assets/images/aaryan/optimized/foot-crack-healing-cream.jpg";
+import elixirPerfumeImg from "../assets/images/aaryan/optimized/elixir-perfume.jpg";
+import elixirPourHommeImg from "../assets/images/aaryan/optimized/elixir-pour-homme.jpg";
 
 export const BRAND_INFO = {
   name: "AARYAN",
