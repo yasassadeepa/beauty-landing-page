@@ -34,7 +34,22 @@ const Hero = ({ onOpenShop }) => {
     try { return Number(localStorage.getItem("beautyCartCount") || 0); } catch { return 0; }
   });
 
-  const flagship = ALL_PRODUCTS.find((product) => product.id === "aaryan-anti-wrinkle-serum") || ALL_PRODUCTS[0];
+  const flagship = {
+    id: "aaryan-kumkumadhi-face-cream",
+    name: "Aaryan Kumkumadhi Face Cream",
+    fullName: "Aaryan Ayurveda Kumkumadhi Face Cream",
+    brand: "AARYAN AYURVEDA",
+    volume: "30 g",
+    price: 0,
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image%20%281%29.png-tKrneJ6tNRHp3Y8Gjk2wcKIOLJxA3B.webp",
+    description: "A nourishing Ayurvedic face cream for soft, moisturized-looking skin and a naturally radiant feel.",
+    benefits: [
+      "Comforting daily moisture",
+      "Leaves skin feeling soft and nourished",
+      "A simple addition to your face-care ritual",
+    ],
+    howToUse: "Apply a small amount to clean face and neck as part of your skincare routine.",
+  };
   const spotlight = ALL_PRODUCTS.find((product) => product.id === "aaryan-anti-acne-serum") || ALL_PRODUCTS[1];
   const hairSerum = ALL_PRODUCTS.find((product) => product.id === "aaryan-hair-serum");
 
@@ -136,7 +151,7 @@ const Hero = ({ onOpenShop }) => {
         <div className="grid flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-0">
           <div className="relative z-20 order-1 space-y-5 lg:col-span-4 lg:space-y-7">
             <p className="hero-reveal m-0 text-[10px] font-semibold uppercase tracking-[.26em] text-[#4A0E12]">AARYAN AYURVEDA · SRI LANKA</p>
-            <h1 className="hero-title m-0 max-w-[12ch] font-['Cormorant_Garamond',serif] text-[clamp(48px,5.5vw,80px)] font-light uppercase leading-[.82] tracking-[-.045em] text-[#161210]">Your daily <em className="block pt-2 font-normal normal-case text-[#4A0E12]">Ayurvedic</em> glow</h1>
+            <h1 className="hero-title m-0 max-w-[12ch] font-['Cormorant_Garamond',serif] text-[clamp(48px,5.5vw,80px)] font-light uppercase leading-[.82] tracking-[-.045em] text-[#161210]">Kumkumadhi <em className="block pt-2 font-normal normal-case text-[#4A0E12]">Face Cream</em> ritual</h1>
             <p className="hero-reveal m-0 max-w-[340px] text-[13px] leading-[1.7] text-[#493C30]">{flagship.description}</p>
             <motion.button whileHover={{ y: -2 }} whileTap={{ scale: .98 }} type="button" onClick={onOpenShop} className="group inline-flex items-center gap-4 rounded-full border border-[#B88616]/40 bg-[#FAF6EE]/85 py-1.5 pl-6 pr-1.5 text-[13px] font-semibold text-[#161210] shadow-[0_12px_32px_rgba(43,26,15,.12)] backdrop-blur transition hover:bg-white">
               <span>View catalog</span><span className="grid h-10 w-10 place-items-center rounded-full bg-[#161210] text-[#FAF6EE] transition-transform duration-300 group-hover:rotate-45"><ArrowUpRightIcon /></span>
@@ -151,8 +166,8 @@ const Hero = ({ onOpenShop }) => {
                 <img src={flagship.image} alt={flagship.fullName} className="h-[min(52vh,540px)] max-h-[540px] w-auto max-w-[90%] object-contain drop-shadow-[0_24px_38px_rgba(43,26,15,0.2)] sm:h-[min(60vh,620px)]"
  />
               </button>
-              <div className="pointer-events-none absolute -left-32 top-[52%] z-20 hidden items-center gap-2 whitespace-nowrap text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><span>Skin Renewing Formula</span><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><i className="gold-hotspot-ring h-1.5 w-1.5 rounded-full bg-[#D8B152]" /></div>
-              <div className="pointer-events-none absolute -right-24 top-[25%] z-20 hidden items-center gap-2 text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><i className="h-1.5 w-1.5 rounded-full bg-[#D8B152]"/><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><span>50 ml amber apothecary bottle</span></div>
+              <div className="pointer-events-none absolute -left-32 top-[52%] z-20 hidden items-center gap-2 whitespace-nowrap text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><span>Nourishing daily moisture</span><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><i className="gold-hotspot-ring h-1.5 w-1.5 rounded-full bg-[#D8B152]" /></div>
+              <div className="pointer-events-none absolute -right-24 top-[25%] z-20 hidden items-center gap-2 text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><i className="h-1.5 w-1.5 rounded-full bg-[#D8B152]"/><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><span>30 g Kumkumadhi face cream</span></div>
             </div>
           </div>
 
