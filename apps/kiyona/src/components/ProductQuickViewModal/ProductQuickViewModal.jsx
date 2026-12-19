@@ -88,7 +88,7 @@ const ProductQuickViewModal = ({
         role="dialog"
         aria-modal="true"
         aria-hidden={!product}
-        className={`fixed left-1/2 top-1/2 z-[150] grid max-h-[90dvh] w-[min(calc(100%_-_28px),820px)] -translate-x-1/2 grid-cols-[44%_1fr] overflow-hidden rounded-[20px] border border-[#8fa58d]/35 bg-[#f7faf4] shadow-[0_32px_90px_rgba(12,35,17,0.28)] transition-all duration-400 max-[767px]:grid-cols-1 max-[767px]:overflow-y-auto ${
+        className={`fixed left-1/2 top-1/2 z-[150] grid max-h-[90dvh] w-[min(calc(100%_-_28px),820px)] -translate-x-1/2 grid-cols-[44%_1fr] overflow-hidden rounded-[20px] border border-[#B88616]/35 bg-[#f7faf4] shadow-[0_32px_90px_rgba(12,35,17,0.28)] transition-all duration-400 max-[767px]:grid-cols-1 max-[767px]:overflow-y-auto ${
           product
             ? "visible -translate-y-1/2 scale-100 opacity-100"
             : "invisible -translate-y-[46%] scale-[0.97] opacity-0"
@@ -114,7 +114,7 @@ const ProductQuickViewModal = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="absolute right-[18px] top-[18px] flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[#8fa58d]/35 bg-white p-0 text-[20px] leading-none text-[#243f2a] transition hover:bg-[#e6eee2]"
+                className="absolute right-[18px] top-[18px] flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[#B88616]/35 bg-white p-0 text-[20px] leading-none text-[#161210] transition hover:bg-[#e6eee2]"
                 aria-label="Close product details"
               >
                 ×
@@ -125,12 +125,12 @@ const ProductQuickViewModal = ({
                   {product.brand || "AARYAN AYURVEDA"} • {product.volume}
                 </p>
 
-                <h3 className="m-0 pr-[40px] font-['Cormorant_Garamond',serif] text-[34px] font-normal leading-[1.08] tracking-[-0.03em] text-[#243f2a] max-[767px]:text-[28px]">
+                <h3 className="m-0 pr-[40px] font-['Cormorant_Garamond',serif] text-[34px] font-normal leading-[1.08] tracking-[-0.03em] text-[#161210] max-[767px]:text-[28px]">
                   {product.fullName || product.name}
                 </h3>
 
                 <div className="mt-[14px] flex flex-wrap items-center justify-between gap-[12px]">
-                  <p className="m-0 font-['Inter',sans-serif] text-[24px] font-bold text-[#243f2a]">
+                  <p className="m-0 font-['Inter',sans-serif] text-[24px] font-bold text-[#161210]">
                     {formatLkr(product.price)}
                   </p>
 
@@ -161,37 +161,37 @@ const ProductQuickViewModal = ({
 
                 {product.keyActives && (
                   <p className="mb-0 mt-[14px] rounded-[10px] bg-[#e6eee2]/70 px-[12px] py-[10px] font-['Inter',sans-serif] text-[13px] leading-[1.45] text-[#4f744e]">
-                    <strong className="text-[#243f2a]">Key Actives:</strong>{" "}
+                    <strong className="text-[#161210]">Key Actives:</strong>{" "}
                     {product.keyActives}
                   </p>
                 )}
 
                 {product.howToUse && (
                   <p className="mb-0 mt-[10px] font-['Inter',sans-serif] text-[13px] leading-[1.45] text-[#5c7a5d]">
-                    <strong className="text-[#243f2a]">How to use:</strong>{" "}
+                    <strong className="text-[#161210]">How to use:</strong>{" "}
                     {product.howToUse}
                   </p>
                 )}
               </div>
 
-              <div className="mt-[22px] border-t border-[#8fa58d]/25 pt-[18px]">
+              <div className="mt-[22px] border-t border-[#B88616]/25 pt-[18px]">
                 <div className="flex flex-wrap items-center gap-[12px]">
-                  <div className="flex h-[46px] items-center rounded-[10px] border border-[#8fa58d]/40 bg-white">
+                  <div className="flex h-[46px] items-center rounded-[10px] border border-[#B88616]/40 bg-white">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="h-full w-[38px] cursor-pointer border-0 bg-transparent text-[18px] text-[#243f2a]"
+                      className="h-full w-[38px] cursor-pointer border-0 bg-transparent text-[18px] text-[#161210]"
                       aria-label="Decrease quantity"
                     >
                       −
                     </button>
-                    <span className="min-w-[28px] text-center font-['Inter',sans-serif] text-[14px] font-semibold text-[#243f2a]">
+                    <span className="min-w-[28px] text-center font-['Inter',sans-serif] text-[14px] font-semibold text-[#161210]">
                       {quantity}
                     </span>
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => q + 1)}
-                      className="h-full w-[38px] cursor-pointer border-0 bg-transparent text-[18px] text-[#243f2a]"
+                      className="h-full w-[38px] cursor-pointer border-0 bg-transparent text-[18px] text-[#161210]"
                       aria-label="Increase quantity"
                     >
                       +
@@ -202,7 +202,7 @@ const ProductQuickViewModal = ({
                     type="button"
                     disabled={!product.price}
                     onClick={handleAdd}
-                    className="h-[46px] min-w-[160px] flex-1 cursor-pointer rounded-[10px] border-0 bg-[#243f2a] px-[20px] font-['Inter',sans-serif] text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#1a2f1f] disabled:cursor-not-allowed disabled:opacity-55"
+                    className="h-[46px] min-w-[160px] flex-1 cursor-pointer rounded-[10px] border-0 bg-[#161210] px-[20px] font-['Inter',sans-serif] text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#1a2f1f] disabled:cursor-not-allowed disabled:opacity-55"
                   >
                     {product.price ? "Add to Cart" : "Price to confirm"}
                   </button>
@@ -213,8 +213,8 @@ const ProductQuickViewModal = ({
                       onClick={() => onToggleWishlist(product)}
                       className={`h-[46px] cursor-pointer rounded-[10px] border px-[16px] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] transition ${
                         isWishlisted
-                          ? "border-[#243f2a] bg-[#e6eee2] text-[#243f2a]"
-                          : "border-[#8fa58d]/45 bg-white text-[#243f2a] hover:bg-[#e6eee2]"
+                          ? "border-[#161210] bg-[#e6eee2] text-[#161210]"
+                          : "border-[#B88616]/45 bg-white text-[#161210] hover:bg-[#e6eee2]"
                       }`}
                     >
                       {isWishlisted ? "Saved" : "Wishlist"}
@@ -226,7 +226,7 @@ const ProductQuickViewModal = ({
                   Cash on Delivery available • Hotline:{" "}
                   <a
                     href={`tel:${BRAND_INFO.hotlineRaw}`}
-                    className="font-semibold text-[#243f2a] underline"
+                    className="font-semibold text-[#161210] underline"
                   >
                     {BRAND_INFO.hotline}
                   </a>

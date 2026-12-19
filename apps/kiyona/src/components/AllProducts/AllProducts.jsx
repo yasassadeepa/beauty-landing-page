@@ -55,7 +55,7 @@ const AllProducts = ({ onOpenShop }) => {
             hair strength, clear skin, and everyday comfort.
           </p>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:thin] lg:max-w-full">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -63,7 +63,7 @@ const AllProducts = ({ onOpenShop }) => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${
+                  className={`shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${
                     active
                       ? "border border-[#2b1a0f] bg-[#2b1a0f] text-[#faf6ee]"
                       : "border border-[#c8962e]/30 bg-white text-[#5a3f28] hover:border-[#b8821e]"
@@ -104,7 +104,7 @@ const AllProducts = ({ onOpenShop }) => {
                     onClick={() => setQuickViewProduct(product)}
                     className="group flex cursor-pointer flex-col rounded-[24px] border border-[#c8962e]/25 bg-white p-4 shadow-[0_10px_30px_rgba(43,26,15,0.05)] transition hover:-translate-y-1 hover:shadow-[0_20px_45px_rgba(43,26,15,0.11)]"
                   >
-                    <div className="relative flex h-60 items-center justify-center overflow-hidden rounded-[18px] bg-gradient-to-b from-[#faf6ee] to-[#f4ecdc] p-4">
+                    <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[18px] border border-[#E7DDD0] bg-[radial-gradient(ellipse_at_center,#FFFFFF_0%,#FFFFFF_65%,#F5EFE4_100%)] p-5">
                       <img
                         src={product.image}
                         alt={product.fullName}

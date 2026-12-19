@@ -7,7 +7,7 @@ const containerClass =
   "mx-auto w-[min(calc(100%_-_128px),1380px)] max-[1600px]:w-[min(calc(100%_-_112px),1320px)] max-[1440px]:w-[min(calc(100%_-_96px),1240px)] max-[1280px]:w-[min(calc(100%_-_96px),1180px)] max-[1024px]:w-[calc(100%_-_72px)] max-[880px]:w-[calc(100%_-_48px)] max-[767px]:w-[calc(100%_-_30px)] max-[360px]:w-[calc(100%_-_26px)]";
 
 const sectionLabelClass =
-  "mb-[25px] mt-0 font-['Inter',sans-serif] text-[clamp(22px,1.52vw,30px)] font-normal leading-none tracking-[-0.04em] text-[#8fa58d] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1280px]:text-[25px] max-[767px]:mb-[16px] max-[767px]:text-[20px]";
+  "mb-[25px] mt-0 font-['Inter',sans-serif] text-[clamp(22px,1.52vw,30px)] font-normal leading-none tracking-[-0.04em] text-[#B88616] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1280px]:text-[25px] max-[767px]:mb-[16px] max-[767px]:text-[20px]";
 
 const testimonials = [
   {
@@ -113,7 +113,7 @@ const Testimonials = () => {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="relative z-0 w-full overflow-hidden border-b border-[#8fa58d]/35 bg-[#f2f6ef]"
+      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#f2f6ef]"
     >
       {/* ==================== Testimonials Content ==================== */}
       <div
@@ -155,11 +155,11 @@ const Testimonials = () => {
             key={currentTestimonial.id}
             className="animate-[testimonialFade_650ms_ease_both]"
           >
-            <blockquote className="m-0 max-w-[920px] font-['Cormorant_Garamond',serif] text-[clamp(32px,3.85vw,50px)] font-light leading-[1.12] tracking-[-0.052em] text-[#243f2a] max-[1440px]:text-[clamp(32px,3.2vw,50px)] max-[1280px]:text-[clamp(40px,4.25vw,54px)] max-[1024px]:mx-auto max-[767px]:text-[clamp(28px,6.8vw,40px)] max-[767px]:leading-[1.14]">
+            <blockquote className="m-0 max-w-[920px] font-['Cormorant_Garamond',serif] text-[clamp(32px,3.85vw,50px)] font-light leading-[1.12] tracking-[-0.052em] text-[#161210] max-[1440px]:text-[clamp(32px,3.2vw,50px)] max-[1280px]:text-[clamp(40px,4.25vw,54px)] max-[1024px]:mx-auto max-[767px]:text-[clamp(28px,6.8vw,40px)] max-[767px]:leading-[1.14]">
               “{currentTestimonial.quote}”
             </blockquote>
 
-            <p className="mb-0 mt-[42px] font-['Inter',sans-serif] text-[clamp(20px,1.45vw,26px)] font-normal italic leading-none tracking-[-0.045em] text-[#8fa58d] max-[1280px]:mt-[32px] max-[1280px]:text-[24px] max-[767px]:mt-[24px] max-[767px]:text-[18px]">
+            <p className="mb-0 mt-[42px] font-['Inter',sans-serif] text-[clamp(20px,1.45vw,26px)] font-normal italic leading-none tracking-[-0.045em] text-[#B88616] max-[1280px]:mt-[32px] max-[1280px]:text-[24px] max-[767px]:mt-[24px] max-[767px]:text-[18px]">
               - {currentTestimonial.author}
             </p>
           </div>
@@ -170,7 +170,7 @@ const Testimonials = () => {
               type="button"
               onClick={handleNextSlide}
               aria-label="Next testimonial"
-              className="cursor-pointer border-0 bg-transparent p-0 text-[#243f2a]"
+              className="cursor-pointer border-0 bg-transparent p-0 text-[#161210]"
             >
               <ArrowIcon className="block h-[20px] w-[38px] max-[767px]:h-[17px] max-[767px]:w-[32px]" />
             </button>
@@ -184,7 +184,7 @@ const Testimonials = () => {
                   aria-label={`Go to testimonial ${index + 1}`}
                   aria-current={activeSlide === index ? "true" : "false"}
                   className={`h-[6px] w-[6px] rotate-45 cursor-pointer border-0 p-0 transition duration-300 ${
-                    activeSlide === index ? "bg-[#243f2a]" : "bg-[#8fa58d]"
+                    activeSlide === index ? "bg-[#161210]" : "bg-[#B88616]"
                   }`}
                 />
               ))}
@@ -194,7 +194,7 @@ const Testimonials = () => {
               type="button"
               onClick={handlePrevSlide}
               aria-label="Previous testimonial"
-              className="rotate-180 cursor-pointer border-0 bg-transparent p-0 text-[#243f2a]"
+              className="rotate-180 cursor-pointer border-0 bg-transparent p-0 text-[#161210]"
             >
               <ArrowIcon className="block h-[20px] w-[38px] max-[767px]:h-[17px] max-[767px]:w-[32px]" />
             </button>

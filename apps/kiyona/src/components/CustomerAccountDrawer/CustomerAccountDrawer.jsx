@@ -11,7 +11,7 @@ import {
 } from "../../utils/referralTracker";
 
 const inputClass =
-  "h-[44px] w-full rounded-[10px] border border-[#8fa58d]/45 bg-white px-[14px] font-['Inter',sans-serif] text-[14px] text-[#243f2a] outline-none transition placeholder:text-[#8fa58d] focus:border-[#243f2a]";
+  "h-[44px] w-full rounded-[10px] border border-[#B88616]/45 bg-white px-[14px] font-['Inter',sans-serif] text-[14px] text-[#161210] outline-none transition placeholder:text-[#B88616] focus:border-[#161210]";
 
 const labelClass =
   "mb-[5px] block font-['Inter',sans-serif] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5c7a5d]";
@@ -19,7 +19,7 @@ const labelClass =
 const statusBadgeStyle = (status) => {
   switch (status) {
     case "ORDER_DELIVERED_PAID":
-      return "bg-emerald-100 text-emerald-800 border-emerald-200";
+      return "bg-amber-50 text-amber-900 border-amber-200";
     case "ORDER_CANCELLED":
     case "RETURNED":
       return "bg-red-100 text-red-700 border-red-200";
@@ -196,7 +196,7 @@ const CustomerAccountDrawer = () => {
       />
 
       <aside
-        className={`fixed right-0 top-0 z-[166] flex h-[100dvh] w-[min(calc(100%_-_24px),440px)] flex-col overflow-hidden border-l border-[#8fa58d]/35 bg-[#f7faf4] shadow-[-22px_0_80px_rgba(12,35,17,0.22)] transition-all duration-500 ${
+        className={`fixed right-0 top-0 z-[166] flex h-[100dvh] w-[min(calc(100%_-_24px),440px)] flex-col overflow-hidden border-l border-[#B88616]/35 bg-[#f7faf4] shadow-[-22px_0_80px_rgba(12,35,17,0.22)] transition-all duration-500 ${
           isOpen
             ? "visible translate-x-0 opacity-100"
             : "invisible translate-x-full opacity-0"
@@ -204,12 +204,12 @@ const CustomerAccountDrawer = () => {
         aria-hidden={!isOpen}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-[16px] border-b border-[#8fa58d]/25 px-[22px] py-[20px]">
+        <div className="flex items-start justify-between gap-[16px] border-b border-[#B88616]/25 px-[22px] py-[20px]">
           <div>
-            <p className="mb-[5px] mt-0 font-['Inter',sans-serif] text-[11px] font-medium uppercase tracking-[0.22em] text-[#8fa58d]">
+            <p className="mb-[5px] mt-0 font-['Inter',sans-serif] text-[11px] font-medium uppercase tracking-[0.22em] text-[#B88616]">
               {user ? "Customer Account" : "AARYAN Ayurveda Shopper"}
             </p>
-            <h2 className="m-0 font-['Cormorant_Garamond',serif] text-[32px] font-light leading-none tracking-[-0.04em] text-[#243f2a]">
+            <h2 className="m-0 font-['Cormorant_Garamond',serif] text-[32px] font-light leading-none tracking-[-0.04em] text-[#161210]">
               {user ? user.fullName : authMode === "login" ? "Sign In" : "Create Account"}
             </h2>
           </div>
@@ -217,7 +217,7 @@ const CustomerAccountDrawer = () => {
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="flex h-[36px] w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#8fa58d]/35 bg-transparent text-[#243f2a] transition hover:bg-[#e6eee2]"
+            className="flex h-[36px] w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#B88616]/35 bg-transparent text-[#161210] transition hover:bg-[#e6eee2]"
             aria-label="Close account drawer"
           >
             ✕
@@ -228,7 +228,7 @@ const CustomerAccountDrawer = () => {
         <div className="min-h-0 flex-1 overflow-y-auto px-[22px] py-[20px]">
           {!user ? (
             <div>
-              <div className="mb-[18px] grid grid-cols-2 gap-[8px] rounded-[10px] border border-[#8fa58d]/30 bg-white p-[4px]">
+              <div className="mb-[18px] grid grid-cols-2 gap-[8px] rounded-[10px] border border-[#B88616]/30 bg-white p-[4px]">
                 <button
                   type="button"
                   onClick={() => {
@@ -237,7 +237,7 @@ const CustomerAccountDrawer = () => {
                   }}
                   className={`h-[36px] cursor-pointer rounded-[8px] border-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.08em] transition ${
                     authMode === "login"
-                      ? "bg-[#243f2a] text-white"
+                      ? "bg-[#161210] text-white"
                       : "bg-transparent text-[#5c7a5d]"
                   }`}
                 >
@@ -251,7 +251,7 @@ const CustomerAccountDrawer = () => {
                   }}
                   className={`h-[36px] cursor-pointer rounded-[8px] border-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.08em] transition ${
                     authMode === "register"
-                      ? "bg-[#243f2a] text-white"
+                      ? "bg-[#161210] text-white"
                       : "bg-transparent text-[#5c7a5d]"
                   }`}
                 >
@@ -302,7 +302,7 @@ const CustomerAccountDrawer = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="h-[46px] w-full cursor-pointer rounded-[10px] border-0 bg-[#243f2a] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f] disabled:opacity-60"
+                    className="h-[46px] w-full cursor-pointer rounded-[10px] border-0 bg-[#161210] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f] disabled:opacity-60"
                   >
                     {loading ? "Signing in..." : "Sign In"}
                   </button>
@@ -378,7 +378,7 @@ const CustomerAccountDrawer = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="h-[46px] w-full cursor-pointer rounded-[10px] border-0 bg-[#243f2a] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f] disabled:opacity-60"
+                    className="h-[46px] w-full cursor-pointer rounded-[10px] border-0 bg-[#161210] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f] disabled:opacity-60"
                   >
                     {loading ? "Creating Account..." : "Create Customer Account"}
                   </button>
@@ -388,13 +388,13 @@ const CustomerAccountDrawer = () => {
           ) : (
             <div>
               {/* Signed-in Tabs */}
-              <div className="mb-[18px] grid grid-cols-2 gap-[8px] rounded-[10px] border border-[#8fa58d]/30 bg-white p-[4px]">
+              <div className="mb-[18px] grid grid-cols-2 gap-[8px] rounded-[10px] border border-[#B88616]/30 bg-white p-[4px]">
                 <button
                   type="button"
                   onClick={() => setActiveTab("orders")}
                   className={`h-[36px] cursor-pointer rounded-[8px] border-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.08em] transition ${
                     activeTab === "orders"
-                      ? "bg-[#243f2a] text-white"
+                      ? "bg-[#161210] text-white"
                       : "bg-transparent text-[#5c7a5d]"
                   }`}
                 >
@@ -405,7 +405,7 @@ const CustomerAccountDrawer = () => {
                   onClick={() => setActiveTab("profile")}
                   className={`h-[36px] cursor-pointer rounded-[8px] border-0 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.08em] transition ${
                     activeTab === "profile"
-                      ? "bg-[#243f2a] text-white"
+                      ? "bg-[#161210] text-white"
                       : "bg-transparent text-[#5c7a5d]"
                   }`}
                 >
@@ -416,8 +416,8 @@ const CustomerAccountDrawer = () => {
               {activeTab === "orders" ? (
                 <div className="space-y-[12px]">
                   {orders.length === 0 ? (
-                    <div className="rounded-[12px] border border-[#8fa58d]/30 bg-white p-[24px] text-center">
-                      <p className="m-0 font-['Cormorant_Garamond',serif] text-[26px] text-[#243f2a]">
+                    <div className="rounded-[12px] border border-[#B88616]/30 bg-white p-[24px] text-center">
+                      <p className="m-0 font-['Cormorant_Garamond',serif] text-[26px] text-[#161210]">
                         No orders yet
                       </p>
                       <p className="mb-0 mt-[6px] font-['Inter',sans-serif] text-[13px] text-[#5c7a5d]">
@@ -428,11 +428,11 @@ const CustomerAccountDrawer = () => {
                     orders.map((order) => (
                       <div
                         key={order.id}
-                        className="rounded-[12px] border border-[#8fa58d]/35 bg-white p-[14px]"
+                        className="rounded-[12px] border border-[#B88616]/35 bg-white p-[14px]"
                       >
                         <div className="flex items-start justify-between gap-[10px]">
                           <div>
-                            <div className="font-['Inter',sans-serif] text-[13px] font-bold text-[#243f2a]">
+                            <div className="font-['Inter',sans-serif] text-[13px] font-bold text-[#161210]">
                               {order.orderNumber}
                             </div>
                             <div className="font-['Inter',sans-serif] text-[11px] text-[#5c7a5d]">
@@ -449,11 +449,11 @@ const CustomerAccountDrawer = () => {
                         </div>
 
                         {Array.isArray(order.items) && order.items.length > 0 && (
-                          <div className="mt-[10px] space-y-[4px] border-t border-[#8fa58d]/20 pt-[8px]">
+                          <div className="mt-[10px] space-y-[4px] border-t border-[#B88616]/20 pt-[8px]">
                             {order.items.map((item) => (
                               <div
                                 key={item.id}
-                                className="flex justify-between font-['Inter',sans-serif] text-[12px] text-[#243f2a]"
+                                className="flex justify-between font-['Inter',sans-serif] text-[12px] text-[#161210]"
                               >
                                 <span>
                                   {item.productName} × {item.quantity}
@@ -469,11 +469,11 @@ const CustomerAccountDrawer = () => {
                           </div>
                         )}
 
-                        <div className="mt-[10px] flex items-center justify-between border-t border-[#8fa58d]/20 pt-[8px] font-['Inter',sans-serif] text-[12px]">
+                        <div className="mt-[10px] flex items-center justify-between border-t border-[#B88616]/20 pt-[8px] font-['Inter',sans-serif] text-[12px]">
                           <span className="text-[#5c7a5d] truncate max-w-[200px]">
                             {order.shippingAddress}
                           </span>
-                          <strong className="text-[13px] text-[#243f2a]">
+                          <strong className="text-[13px] text-[#161210]">
                             {formatLkr(order.totalMarketRevenue)}
                           </strong>
                         </div>
@@ -531,13 +531,13 @@ const CustomerAccountDrawer = () => {
                     <p className="m-0 text-[12px] font-medium text-red-700">{error}</p>
                   )}
                   {notice && (
-                    <p className="m-0 text-[12px] font-medium text-emerald-700">{notice}</p>
+                    <p className="m-0 text-[12px] font-medium text-amber-800">{notice}</p>
                   )}
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="h-[44px] w-full cursor-pointer rounded-[10px] border-0 bg-[#243f2a] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f]"
+                    className="h-[44px] w-full cursor-pointer rounded-[10px] border-0 bg-[#161210] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1a2f1f]"
                   >
                     {loading ? "Saving..." : "Save Profile"}
                   </button>
@@ -545,7 +545,7 @@ const CustomerAccountDrawer = () => {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="h-[42px] w-full cursor-pointer rounded-[10px] border border-[#8fa58d]/40 bg-transparent font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-[#243f2a] transition hover:bg-[#e6eee2]"
+                    className="h-[42px] w-full cursor-pointer rounded-[10px] border border-[#B88616]/40 bg-transparent font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-[#161210] transition hover:bg-[#e6eee2]"
                   >
                     Sign Out
                   </button>

@@ -17,7 +17,7 @@ class StorefrontErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <div className="min-h-screen bg-[#f7faf4] p-8 font-sans text-[#243f2a]">
+        <div className="min-h-screen bg-[#f7faf4] p-8 font-sans text-[#161210]">
           <h1 className="text-2xl font-bold">Storefront Error</h1>
           <pre className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-xs text-red-800 whitespace-pre-wrap">
             {String(this.state.error?.stack || this.state.error)}

@@ -8,13 +8,13 @@ const containerClass =
   "mx-auto w-[min(calc(100%_-_128px),1380px)] max-[1600px]:w-[min(calc(100%_-_112px),1320px)] max-[1440px]:w-[min(calc(100%_-_96px),1240px)] max-[1280px]:w-[min(calc(100%_-_96px),1180px)] max-[1024px]:w-[calc(100%_-_72px)] max-[880px]:w-[calc(100%_-_48px)] max-[767px]:w-[calc(100%_-_30px)] max-[360px]:w-[calc(100%_-_26px)]";
 
 const labelClass =
-  "mb-[21px] mt-0 font-['Inter',sans-serif] text-[clamp(22px,1.52vw,30px)] font-normal leading-none tracking-[-0.04em] text-[#8fa58d] max-[1280px]:text-[25px] max-[767px]:mb-[14px] max-[767px]:text-[20px]";
+  "mb-[21px] mt-0 font-['Inter',sans-serif] text-[clamp(22px,1.52vw,30px)] font-normal leading-none tracking-[-0.04em] text-[#B88616] max-[1280px]:text-[25px] max-[767px]:mb-[14px] max-[767px]:text-[20px]";
 
 const titleClass =
-  "m-0 font-['Cormorant_Garamond',serif] text-[clamp(38px,2.58vw,52px)] font-light leading-[1.08] tracking-[-0.056em] text-[#243f2a] max-[1280px]:text-[clamp(35px,3vw,44px)] max-[767px]:text-[clamp(34px,9vw,42px)]";
+  "m-0 font-['Cormorant_Garamond',serif] text-[clamp(38px,2.58vw,52px)] font-light leading-[1.08] tracking-[-0.056em] text-[#161210] max-[1280px]:text-[clamp(35px,3vw,44px)] max-[767px]:text-[clamp(34px,9vw,42px)]";
 
 const buttonClass =
-  "group mt-[29px] inline-flex h-[74px] w-[324px] items-center justify-center gap-[20px] border border-[#243f2a] bg-transparent font-['Inter',sans-serif] text-[20px] font-normal leading-none tracking-[-0.045em] text-[#243f2a] no-underline transition duration-300 hover:bg-[#243f2a] hover:text-[#f7faf4] max-[1280px]:h-[66px] max-[1280px]:w-[290px] max-[1280px]:text-[19px] max-[767px]:mt-[24px] max-[767px]:h-[56px] max-[767px]:w-[240px] max-[767px]:gap-[15px] max-[767px]:text-[16px]";
+  "group mt-[29px] inline-flex h-[74px] w-[324px] items-center justify-center gap-[20px] border border-[#161210] bg-transparent font-['Inter',sans-serif] text-[20px] font-normal leading-none tracking-[-0.045em] text-[#161210] no-underline transition duration-300 hover:bg-[#161210] hover:text-[#f7faf4] max-[1280px]:h-[66px] max-[1280px]:w-[290px] max-[1280px]:text-[19px] max-[767px]:mt-[24px] max-[767px]:h-[56px] max-[767px]:w-[240px] max-[767px]:gap-[15px] max-[767px]:text-[16px]";
 
 const ArrowIcon = ({ className = "" }) => (
   <svg viewBox="0 0 64 24" aria-hidden="true" className={className}>
@@ -96,7 +96,7 @@ const PerksSection = () => {
     <section
       ref={sectionRef}
       id="perks"
-      className="relative z-0 w-full overflow-hidden border-b border-[#8fa58d]/35 bg-[#f2f6ef]"
+      className="relative z-0 w-full overflow-hidden border-b border-[#B88616]/35 bg-[#f2f6ef]"
     >
       {/* ==================== Perks Content ==================== */}
       <div
@@ -105,9 +105,9 @@ const PerksSection = () => {
         {perks.map((perk, index) => (
           <article
             key={perk.id}
-            className={`relative flex flex-col items-center text-center transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1024px]:border-b max-[1024px]:border-[#8fa58d]/25 max-[1024px]:pb-[56px] last:max-[1024px]:border-b-0 last:max-[1024px]:pb-0 ${
+            className={`relative flex flex-col items-center text-center transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[1024px]:border-b max-[1024px]:border-[#B88616]/25 max-[1024px]:pb-[56px] last:max-[1024px]:border-b-0 last:max-[1024px]:pb-0 ${
               index !== 0
-                ? "before:absolute before:left-0 before:top-1/2 before:h-[126px] before:w-px before:-translate-y-1/2 before:bg-[#8fa58d]/25 max-[1024px]:before:hidden"
+                ? "before:absolute before:left-0 before:top-1/2 before:h-[126px] before:w-px before:-translate-y-1/2 before:bg-[#B88616]/25 max-[1024px]:before:hidden"
                 : ""
             } ${
               isVisible
