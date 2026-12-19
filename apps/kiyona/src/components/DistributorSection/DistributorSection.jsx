@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BRAND_INFO } from "../../data/products";
 import {
   buildReferralLink,
+  getDistributorPortalLoginUrl,
   getStoredReferralId,
   registerDistributor,
 } from "../../utils/referralTracker";
@@ -119,7 +120,7 @@ const DistributorSection = () => {
         name: trimmedName,
         email: result.email || trimmedEmail,
         generatedPassword: result.generatedPassword || "",
-        portalUrl: result.portalUrl || "http://localhost:5174/login",
+        portalUrl: result.portalUrl || getDistributorPortalLoginUrl(),
       };
 
       setSubmittedApp(application);
@@ -266,7 +267,7 @@ const DistributorSection = () => {
                   )}
                 </p>
                 <a
-                  href={submittedApp.portalUrl || "http://localhost:5174/login"}
+                  href={submittedApp.portalUrl || getDistributorPortalLoginUrl()}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-[6px] inline-block font-semibold text-[#161210] underline"

@@ -47,6 +47,10 @@ const PRODUCT_OPTIONS = [
   { sku: "aaryan-anti-acne-serum", label: "Aaryan Anti-Acne Salicylic 2% Serum (50ml)" },
   { sku: "aaryan-hair-serum", label: "Aaryan Hair Serum (50ml)" },
   { sku: "aaryan-foot-crack-cream", label: "Aaryan Foot Crack Healing Cream (30g)" },
+  { sku: "aaryan-kumkumadhi-face-cream", label: "Aaryan Kumkumadhi Face Cream (30g)" },
+  { sku: "aaryan-vitamin-c-face-serum", label: "Aaryan Vitamin C Face Serum (50ml)" },
+  { sku: "aaryan-body-lotion", label: "Aaryan Body Lotion (200ml)" },
+  { sku: "aaryan-herbal-soap", label: "Aaryan Herbal Soap (100g)" },
   { sku: "aaryan-head-massage-oil", label: "Aaryan Head Massage Oil (100ml)" },
   { sku: "aaryan-pain-relief-oil", label: "Aaryan Pain Relief Oil (100ml)" },
   { sku: "aaryan-peenas-oil", label: "Aaryan Peenas Oil (100ml)" },
@@ -212,7 +216,7 @@ export const DistributorDashboard: React.FC = () => {
 
   const wallet = dash?.wallet || {};
   const dist = dash?.distributor || {};
-  const baseReferralLink = dash?.referralLink || `http://localhost:5173/?ref=${dist.distributorCode}`;
+  const baseReferralLink = dash?.referralLink || `${window.location.origin}/?ref=${dist.distributorCode}`;
   const deepLink = selectedProduct
     ? `${baseReferralLink}&product=${encodeURIComponent(selectedProduct)}`
     : baseReferralLink;

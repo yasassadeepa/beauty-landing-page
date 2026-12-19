@@ -14,6 +14,7 @@ type Config struct {
 	AccessTokenTTLMin  int
 	RefreshTokenTTLMin int
 	AllowedOrigins     string
+	RefPortalURL       string
 	SeedDemoData       bool
 }
 
@@ -26,7 +27,8 @@ func Load() *Config {
 		JWTRefreshSecret:   getEnv("JWT_REFRESH_SECRET", "dev-super-secret-refresh-key-change-in-prod"),
 		AccessTokenTTLMin:  getEnvInt("ACCESS_TOKEN_TTL_MIN", 120),
 		RefreshTokenTTLMin: getEnvInt("REFRESH_TOKEN_TTL_MIN", 10080), // 7 days
-		AllowedOrigins:     getEnv("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174"),
+		AllowedOrigins:     getEnv("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174,https://app.aaryanayurveda.com"),
+		RefPortalURL:       getEnv("REF_PORTAL_URL", "https://app.aaryanayurveda.com"),
 		SeedDemoData:       getEnv("SEED_DEMO_DATA", "true") == "true",
 	}
 }
@@ -46,4 +48,3 @@ func getEnvInt(key string, fallback int) int {
 	}
 	return fallback
 }
-

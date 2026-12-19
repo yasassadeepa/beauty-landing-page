@@ -4,6 +4,8 @@ const API_BASE_URL =
   import.meta.env.VITE_REF_API_URL || "http://localhost:8080";
 const SITE_API_KEY =
   import.meta.env.VITE_SITE_API_KEY || "kiyona_pub_live_001";
+const REF_PORTAL_URL =
+  import.meta.env.VITE_REF_PORTAL_URL || "https://app.aaryanayurveda.com";
 
 export const refClient = createRefClient({
   apiBaseUrl: API_BASE_URL,
@@ -12,6 +14,14 @@ export const refClient = createRefClient({
 
 export const buildReferralLink = (distributorId) =>
   refClient.buildReferralLink(distributorId);
+
+export const getDistributorPortalLoginUrl = () => {
+  const rawPortalUrl = REF_PORTAL_URL.replace(/\/+$/, "");
+  const portalUrl = /^https?:\/\//i.test(rawPortalUrl)
+    ? rawPortalUrl
+    : `https://${rawPortalUrl}`;
+  return portalUrl.endsWith("/login") ? portalUrl : `${portalUrl}/login`;
+};
 
 export const getStoredReferralId = () => refClient.getStoredReferralCode();
 

@@ -100,13 +100,28 @@ func (h *PublicHandler) RegisterDistributor(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
+	portalURL := "https://app.aaryanayurveda.com/login"
+	if h.Cfg != nil {
+		portalBase := strings.TrimRight(strings.TrimSpace(h.Cfg.RefPortalURL), "/")
+		if portalBase != "" {
+			if !strings.HasPrefix(portalBase, "http://") && !strings.HasPrefix(portalBase, "https://") {
+				portalBase = "https://" + portalBase
+			}
+			if strings.HasSuffix(portalBase, "/login") {
+				portalURL = portalBase
+			} else {
+				portalURL = portalBase + "/login"
+			}
+		}
+	}
+
 	writeJSON(w, http.StatusCreated, map[string]interface{}{
 		"distributorId":     out.Distributor.ID,
 		"distributorCode":   out.Distributor.DistributorCode,
 		"referredByCode":    out.Distributor.ReferredByCode,
 		"email":             out.Distributor.Email,
 		"generatedPassword": out.GeneratedPass,
-		"portalUrl":         "http://localhost:5174/login",
+		"portalUrl":         portalURL,
 	})
 }
 
@@ -150,4 +165,3 @@ func (h *PublicHandler) ListProducts(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, map[string]interface{}{"products": products})
 }
-

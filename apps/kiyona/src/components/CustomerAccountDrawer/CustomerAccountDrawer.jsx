@@ -4,6 +4,7 @@ import {
   getCustomerOrders,
   getCustomerProfile,
   getCustomerToken,
+  getDistributorPortalLoginUrl,
   loginCustomer,
   logoutCustomer,
   registerCustomer,
@@ -306,6 +307,14 @@ const CustomerAccountDrawer = () => {
                   >
                     {loading ? "Signing in..." : "Sign In"}
                   </button>
+                  <a
+                    href={getDistributorPortalLoginUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex h-[46px] w-full items-center justify-center rounded-[10px] border border-[#161210] bg-transparent font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-[#161210] no-underline transition hover:bg-[#161210] hover:text-white"
+                  >
+                    Sign In as Distributor
+                  </a>
                 </form>
               ) : (
                 <form onSubmit={handleRegister} className="space-y-[12px]">
