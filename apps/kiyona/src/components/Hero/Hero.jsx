@@ -146,12 +146,13 @@ const Hero = ({ onOpenShop }) => {
           <div className="relative order-2 flex min-h-[340px] items-center justify-center lg:col-span-5 lg:min-h-[60vh]">
             <div aria-hidden="true" className="absolute inset-[10%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.56),rgba(216,177,82,.14)_48%,transparent_73%)] blur-2xl" />
             <div ref={productStageRef} className="relative z-10 flex h-full min-h-[340px] w-full items-center justify-center">
+              <div aria-hidden="true" className="pointer-events-none absolute bottom-[9%] left-1/2 h-8 w-[62%] -translate-x-1/2 rounded-full bg-[#4B3626]/20 blur-xl" />
               <button type="button" onClick={() => setQuickViewProduct(flagship)} aria-label={`View ${flagship.name}`} className="relative z-10 flex h-full w-full cursor-pointer items-center justify-center border-0 bg-transparent">
                 <img src={flagship.image} alt={flagship.fullName} className="h-[min(52vh,540px)] max-h-[540px] w-auto max-w-[90%] object-contain mix-blend-multiply sm:h-[min(60vh,620px)]"
-                  style={{ clipPath: "inset(14% 0 8%)", maskImage: "radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.92) 68%, transparent 100%)", WebkitMaskImage: "radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.92) 68%, transparent 100%)" }} />
+ />
               </button>
-              <div className="pointer-events-none absolute -left-10 top-[52%] hidden items-center gap-2 whitespace-nowrap text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><span>Heritage Kunkumadhi Formula</span><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><i className="gold-hotspot-ring h-1.5 w-1.5 rounded-full bg-[#D8B152]" /></div>
-              <div className="pointer-events-none absolute -right-10 top-[25%] hidden items-center gap-2 text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><i className="h-1.5 w-1.5 rounded-full bg-[#D8B152]"/><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><span>Mirror-gold apothecary jar</span></div>
+              <div className="pointer-events-none absolute -left-32 top-[52%] z-20 hidden items-center gap-2 whitespace-nowrap text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><span>Heritage Kunkumadhi Formula</span><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><i className="gold-hotspot-ring h-1.5 w-1.5 rounded-full bg-[#D8B152]" /></div>
+              <div className="pointer-events-none absolute -right-24 top-[25%] z-20 hidden items-center gap-2 text-[10px] font-medium tracking-wide text-[#493C30] xl:flex"><i className="h-1.5 w-1.5 rounded-full bg-[#D8B152]"/><span className="hero-callout-line h-px w-14 bg-[#B88616]/70"/><span>Mirror-gold apothecary jar</span></div>
             </div>
           </div>
 
