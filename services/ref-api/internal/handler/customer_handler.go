@@ -39,18 +39,6 @@ func (h *CustomerHandler) Register(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var existing domain.User
-	if err := h.DB.Where("email = ?", email).First(&existing).Error; err == nil {
-		writeError(w, http.StatusConflict, "an account with this email already exists")
-		return
-	}
-
-	hash, err := auth.HashPassword(body.Password)
-	if err != nil {
-		writeError(w, http.StatusInternalServerError, "failed to hash password")
-		return
-	}
-
 	tID := tenant.ID
 	refCode := strings.TrimSpace(body.ReferredByCode)
 	var directDistributorID *uuid.UUID
@@ -63,6 +51,65 @@ func (h *CustomerHandler) Register(w http.ResponseWriter, r *http.Request) {
 			referredAt = &now
 		}
 	}
+
+	var existing domain.User
+	if err := h.DB.Where("email = ?", email).First(&existing).Error; err == nil {
+		if existing.Role != domain.RoleCustomer {
+			writeError(w, http.StatusConflict, "an account with this email already exists")
+			return
+		}
+		if !auth.CheckPassword(existing.PasswordHash, body.Password) {
+			writeError(w, http.StatusConflict, "this email already has an account. Please sign in, or use the same password to link it to this referral.")
+			return
+		}
+		if existing.DirectDistributorID != nil {
+			writeError(w, http.StatusConflict, "this customer account is already linked to a distributor")
+			return
+		}
+		if directDistributorID == nil {
+			writeError(w, http.StatusConflict, "this email already has an account. Open a distributor referral link, then register again to link it.")
+			return
+		}
+
+		if strings.TrimSpace(body.FullName) != "" {
+			existing.FullName = strings.TrimSpace(body.FullName)
+		}
+		existing.Phone = strings.TrimSpace(body.Phone)
+		existing.Address = strings.TrimSpace(body.Address)
+		existing.ReferredByCode = refCode
+		existing.DirectDistributorID = directDistributorID
+		existing.ReferredAt = referredAt
+		if existing.TenantID == nil {
+			existing.TenantID = &tID
+		}
+		if err := h.DB.Save(&existing).Error; err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to link existing account")
+			return
+		}
+		accessTok, refreshTok, err := auth.GenerateTokenPair(
+			existing.ID, existing.TenantID, existing.Email, existing.Role,
+			h.Cfg.JWTSecret, h.Cfg.JWTRefreshSecret,
+			h.Cfg.AccessTokenTTLMin, h.Cfg.RefreshTokenTTLMin,
+		)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to issue tokens")
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]interface{}{
+			"accessToken":  accessTok,
+			"refreshToken": refreshTok,
+			"user":         existing,
+			"linked":       true,
+		})
+		return
+	}
+
+	hash, err := auth.HashPassword(body.Password)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to hash password")
+		return
+	}
+
 	user := domain.User{
 		ID:                  uuid.New(),
 		TenantID:            &tID,

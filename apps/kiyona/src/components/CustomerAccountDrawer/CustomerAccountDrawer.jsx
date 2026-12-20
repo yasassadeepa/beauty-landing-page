@@ -267,7 +267,7 @@ const CustomerAccountDrawer = () => {
               <p className="mb-[18px] mt-0 font-['Inter',sans-serif] text-[13px] leading-[1.5] text-[#6C6257]">
                 {authMode === "login"
                   ? "Sign in to view your order history, delivery status, and saved shipping details."
-                  : "Create a free shopper account to track your orders and save your delivery address—no distributor registration required."}
+                  : "Create a free shopper account to track orders. If this email already exists, use the same password from a distributor link to attach it."}
               </p>
 
               {error && (
