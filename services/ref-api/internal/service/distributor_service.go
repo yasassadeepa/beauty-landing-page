@@ -30,9 +30,9 @@ type RegisterDistributorInput struct {
 }
 
 type RegisterDistributorOutput struct {
-	Distributor     domain.Distributor `json:"distributor"`
-	GeneratedPass   string             `json:"generatedPassword,omitempty"`
-	UserCreated     bool               `json:"userCreated"`
+	Distributor   domain.Distributor `json:"distributor"`
+	GeneratedPass string             `json:"generatedPassword,omitempty"`
+	UserCreated   bool               `json:"userCreated"`
 }
 
 type DownlineNode struct {
@@ -90,10 +90,49 @@ func RegisterDistributor(db *gorm.DB, in RegisterDistributorInput) (*RegisterDis
 		nic := strings.TrimSpace(strings.ToUpper(in.NIC))
 		contact := strings.TrimSpace(in.ContactNumber)
 
+		var parentID *uuid.UUID
+		refCode := strings.TrimSpace(in.ReferredByCode)
+		if refCode != "" {
+			var parent domain.Distributor
+			if err := tx.Where("tenant_id = ? AND distributor_code = ?", in.TenantID, refCode).First(&parent).Error; err == nil {
+				parentID = &parent.ID
+			}
+		}
+
 		// Prevent duplicate accounts by Email, NIC, or Contact Number within the tenant
 		var existingDup domain.Distributor
 		if email != "" {
 			if err := tx.Where("tenant_id = ? AND LOWER(TRIM(email)) = ?", in.TenantID, email).First(&existingDup).Error; err == nil {
+				canRelink := existingDup.ParentDistributorID == nil &&
+					strings.TrimSpace(existingDup.ReferredByCode) == "" &&
+					parentID != nil &&
+					!strings.EqualFold(strings.TrimSpace(existingDup.Email), "thinkbigpositive@gmail.com") &&
+					((nic != "" && strings.EqualFold(strings.TrimSpace(existingDup.NIC), nic)) ||
+						(contact != "" && strings.TrimSpace(existingDup.ContactNumber) == contact))
+
+				if canRelink {
+					existingDup.ParentDistributorID = parentID
+					existingDup.ReferredByCode = refCode
+					if strings.TrimSpace(in.FullName) != "" {
+						existingDup.FullName = strings.TrimSpace(in.FullName)
+					}
+					if strings.TrimSpace(in.Address) != "" {
+						existingDup.Address = strings.TrimSpace(in.Address)
+					}
+					if nic != "" {
+						existingDup.NIC = strings.TrimSpace(in.NIC)
+					}
+					if contact != "" {
+						existingDup.ContactNumber = contact
+					}
+					if err := tx.Save(&existingDup).Error; err != nil {
+						return err
+					}
+					out = RegisterDistributorOutput{
+						Distributor: existingDup,
+					}
+					return nil
+				}
 				return fmt.Errorf("a distributor with email %q already exists (%s)", email, existingDup.DistributorCode)
 			}
 		}
@@ -105,15 +144,6 @@ func RegisterDistributor(db *gorm.DB, in RegisterDistributorInput) (*RegisterDis
 		if contact != "" {
 			if err := tx.Where("tenant_id = ? AND TRIM(contact_number) = ?", in.TenantID, contact).First(&existingDup).Error; err == nil {
 				return fmt.Errorf("a distributor with contact number %q already exists (%s)", contact, existingDup.DistributorCode)
-			}
-		}
-
-		var parentID *uuid.UUID
-		refCode := strings.TrimSpace(in.ReferredByCode)
-		if refCode != "" {
-			var parent domain.Distributor
-			if err := tx.Where("tenant_id = ? AND distributor_code = ?", in.TenantID, refCode).First(&parent).Error; err == nil {
-				parentID = &parent.ID
 			}
 		}
 
@@ -341,4 +371,3 @@ func GetLeaderboard(db *gorm.DB, tenantID *uuid.UUID, period string) ([]Leaderbo
 	}
 	return rows, nil
 }
-
