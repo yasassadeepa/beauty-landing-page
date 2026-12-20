@@ -116,6 +116,8 @@ export const DistributorDashboard: React.FC = () => {
   const orders: any[] = ordersData?.orders || [];
   const downline: any[] = treeData?.downline || [];
   const payouts: any[] = payoutsData?.payouts || [];
+  const referredCustomers: any[] = dash?.referredCustomers || [];
+  const referredCustomerCount = Number(dash?.referredCustomerCount || referredCustomers.length);
 
   // Analytics derivations
   const layerChartData = useMemo(() => {
@@ -255,7 +257,7 @@ export const DistributorDashboard: React.FC = () => {
             <div className="text-2xl font-bold text-slate-900">{formatLKR(dash?.totalSales)}</div>
             <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
               <span>{dash?.visitCount || 0} tracked link visits</span>
-              <Badge variant="success">{orders.length} orders</Badge>
+              <Badge variant="success">{referredCustomerCount} customers</Badge>
             </div>
           </CardContent>
         </Card>
@@ -445,6 +447,44 @@ export const DistributorDashboard: React.FC = () => {
               </CardContent>
             </Card>
           </div>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Recent Customer Signups</CardTitle>
+              <CardDescription>Customer accounts created through your personal referral link</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Customer</TableHead>
+                    <TableHead>Email</TableHead>
+                    <TableHead>Phone</TableHead>
+                    <TableHead>Signed Up</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {referredCustomers.map((customer) => (
+                    <TableRow key={customer.id}>
+                      <TableCell className="font-semibold text-slate-900">{customer.fullName}</TableCell>
+                      <TableCell>{customer.email}</TableCell>
+                      <TableCell>{customer.phone || "—"}</TableCell>
+                      <TableCell className="text-slate-500">
+                        {new Date(customer.referredAt || customer.createdAt).toLocaleString()}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                  {referredCustomers.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={4} className="text-center py-8 text-slate-400">
+                        No referred customer signups yet. Customer accounts registered through your link will appear here.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
         </div>
       )}
 

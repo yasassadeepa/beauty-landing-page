@@ -50,6 +50,17 @@ func (h *DistributorHandler) Dashboard(w http.ResponseWriter, r *http.Request) {
 
 	downline, _ := service.GetDownlineTree(h.DB, dist.TenantID, dist.ID, 6)
 
+	var referredCustomers []domain.User
+	h.DB.Where("tenant_id = ? AND direct_distributor_id = ? AND role = ?", dist.TenantID, dist.ID, domain.RoleCustomer).
+		Order("referred_at DESC NULLS LAST, created_at DESC").
+		Limit(25).
+		Find(&referredCustomers)
+
+	var referredCustomerCount int64
+	h.DB.Model(&domain.User{}).
+		Where("tenant_id = ? AND direct_distributor_id = ? AND role = ?", dist.TenantID, dist.ID, domain.RoleCustomer).
+		Count(&referredCustomerCount)
+
 	var tenant domain.Tenant
 	h.DB.First(&tenant, "id = ?", dist.TenantID)
 
@@ -65,13 +76,15 @@ func (h *DistributorHandler) Dashboard(w http.ResponseWriter, r *http.Request) {
 	}
 
 	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"distributor":     dist,
-		"tenant":          tenant,
-		"wallet":          wallet,
-		"totalSales":      totalSales.Round(2),
-		"visitCount":      visitCount,
-		"downlineCount":   len(downline),
-		"referralLink":    domainBase + "/?ref=" + dist.DistributorCode,
+		"distributor":           dist,
+		"tenant":                tenant,
+		"wallet":                wallet,
+		"totalSales":            totalSales.Round(2),
+		"visitCount":            visitCount,
+		"downlineCount":         len(downline),
+		"referralLink":          domainBase + "/?ref=" + dist.DistributorCode,
+		"referredCustomerCount": referredCustomerCount,
+		"referredCustomers":     referredCustomers,
 	})
 }
 
@@ -168,4 +181,3 @@ func (h *DistributorHandler) Leaderboard(w http.ResponseWriter, r *http.Request)
 	}
 	writeJSON(w, http.StatusOK, map[string]interface{}{"entries": entries})
 }
-
