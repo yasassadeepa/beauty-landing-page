@@ -32,6 +32,7 @@ export interface RegisterCustomerPayload {
   phone?: string;
   address?: string;
   password: string;
+  referredByCode?: string;
 }
 
 export interface PlaceOrderPayload {

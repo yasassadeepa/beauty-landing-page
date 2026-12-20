@@ -100,17 +100,20 @@ type Tenant struct {
 }
 
 type User struct {
-	ID           uuid.UUID  `gorm:"type:uuid;default:gen_random_uuid();primaryKey" json:"id"`
-	TenantID     *uuid.UUID `gorm:"type:uuid" json:"tenantId,omitempty"`
-	Email        string     `gorm:"uniqueIndex;size:255;not null" json:"email"`
-	PasswordHash string     `gorm:"size:255;not null" json:"-"`
-	FullName     string     `gorm:"size:255;not null" json:"fullName"`
-	Phone        string     `gorm:"size:64" json:"phone"`
-	Address      string     `gorm:"type:text" json:"address"`
-	Role         string     `gorm:"size:32;not null" json:"role"`
-	Status       string     `gorm:"size:32;not null;default:ACTIVE" json:"status"`
-	CreatedAt    time.Time  `json:"createdAt"`
-	UpdatedAt    time.Time  `json:"updatedAt"`
+	ID                  uuid.UUID  `gorm:"type:uuid;default:gen_random_uuid();primaryKey" json:"id"`
+	TenantID            *uuid.UUID `gorm:"type:uuid" json:"tenantId,omitempty"`
+	Email               string     `gorm:"uniqueIndex;size:255;not null" json:"email"`
+	PasswordHash        string     `gorm:"size:255;not null" json:"-"`
+	FullName            string     `gorm:"size:255;not null" json:"fullName"`
+	Phone               string     `gorm:"size:64" json:"phone"`
+	Address             string     `gorm:"type:text" json:"address"`
+	ReferredByCode      string     `gorm:"size:64" json:"referredByCode"`
+	DirectDistributorID *uuid.UUID `gorm:"type:uuid" json:"directDistributorId,omitempty"`
+	ReferredAt          *time.Time `json:"referredAt,omitempty"`
+	Role                string     `gorm:"size:32;not null" json:"role"`
+	Status              string     `gorm:"size:32;not null;default:ACTIVE" json:"status"`
+	CreatedAt           time.Time  `json:"createdAt"`
+	UpdatedAt           time.Time  `json:"updatedAt"`
 }
 
 type Distributor struct {
@@ -211,18 +214,18 @@ type Order struct {
 }
 
 type OrderItem struct {
-	ID                  uuid.UUID       `gorm:"type:uuid;default:gen_random_uuid();primaryKey" json:"id"`
-	OrderID             uuid.UUID       `gorm:"type:uuid;not null" json:"orderId"`
-	ProductID           *uuid.UUID      `gorm:"type:uuid" json:"productId,omitempty"`
-	SKU                 string          `gorm:"size:128;not null" json:"sku"`
-	ProductName         string          `gorm:"size:255;not null" json:"productName"`
-	Quantity            int             `gorm:"not null" json:"quantity"`
-	UnitCostPrice       decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"unitCostPrice"`
-	UnitWholesalePrice  decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"unitWholesalePrice"`
-	UnitMarketPrice     decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"unitMarketPrice"`
-	UnitRetailPrice     decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"unitRetailPrice"`
-	LineMarketRevenue   decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"lineMarketRevenue"`
-	LineUnitCost        decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"lineUnitCost"`
+	ID                 uuid.UUID       `gorm:"type:uuid;default:gen_random_uuid();primaryKey" json:"id"`
+	OrderID            uuid.UUID       `gorm:"type:uuid;not null" json:"orderId"`
+	ProductID          *uuid.UUID      `gorm:"type:uuid" json:"productId,omitempty"`
+	SKU                string          `gorm:"size:128;not null" json:"sku"`
+	ProductName        string          `gorm:"size:255;not null" json:"productName"`
+	Quantity           int             `gorm:"not null" json:"quantity"`
+	UnitCostPrice      decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"unitCostPrice"`
+	UnitWholesalePrice decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"unitWholesalePrice"`
+	UnitMarketPrice    decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"unitMarketPrice"`
+	UnitRetailPrice    decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"unitRetailPrice"`
+	LineMarketRevenue  decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"lineMarketRevenue"`
+	LineUnitCost       decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"lineUnitCost"`
 }
 
 type LedgerEntry struct {
@@ -280,4 +283,3 @@ type WebhookDelivery struct {
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
 }
-

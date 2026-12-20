@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/kiyona/ref-api/internal/auth"
@@ -21,11 +22,12 @@ type CustomerHandler struct {
 func (h *CustomerHandler) Register(w http.ResponseWriter, r *http.Request) {
 	tenant := middleware.GetTenant(r.Context())
 	var body struct {
-		FullName string `json:"fullName"`
-		Email    string `json:"email"`
-		Phone    string `json:"phone"`
-		Address  string `json:"address"`
-		Password string `json:"password"`
+		FullName       string `json:"fullName"`
+		Email          string `json:"email"`
+		Phone          string `json:"phone"`
+		Address        string `json:"address"`
+		Password       string `json:"password"`
+		ReferredByCode string `json:"referredByCode"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		writeError(w, http.StatusBadRequest, "invalid registration payload")
@@ -50,16 +52,30 @@ func (h *CustomerHandler) Register(w http.ResponseWriter, r *http.Request) {
 	}
 
 	tID := tenant.ID
+	refCode := strings.TrimSpace(body.ReferredByCode)
+	var directDistributorID *uuid.UUID
+	var referredAt *time.Time
+	if refCode != "" {
+		var dist domain.Distributor
+		if err := h.DB.Where("tenant_id = ? AND distributor_code = ?", tenant.ID, refCode).First(&dist).Error; err == nil {
+			directDistributorID = &dist.ID
+			now := time.Now()
+			referredAt = &now
+		}
+	}
 	user := domain.User{
-		ID:           uuid.New(),
-		TenantID:     &tID,
-		Email:        email,
-		PasswordHash: hash,
-		FullName:     strings.TrimSpace(body.FullName),
-		Phone:        strings.TrimSpace(body.Phone),
-		Address:      strings.TrimSpace(body.Address),
-		Role:         domain.RoleCustomer,
-		Status:       "ACTIVE",
+		ID:                  uuid.New(),
+		TenantID:            &tID,
+		Email:               email,
+		PasswordHash:        hash,
+		FullName:            strings.TrimSpace(body.FullName),
+		Phone:               strings.TrimSpace(body.Phone),
+		Address:             strings.TrimSpace(body.Address),
+		ReferredByCode:      refCode,
+		DirectDistributorID: directDistributorID,
+		ReferredAt:          referredAt,
+		Role:                domain.RoleCustomer,
+		Status:              "ACTIVE",
 	}
 	if err := h.DB.Create(&user).Error; err != nil {
 		writeError(w, http.StatusBadRequest, err.Error())
@@ -171,4 +187,3 @@ func (h *CustomerHandler) ListOrders(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, http.StatusOK, map[string]interface{}{"orders": orders})
 }
-

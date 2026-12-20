@@ -5,6 +5,7 @@ import {
   getCustomerProfile,
   getCustomerToken,
   getDistributorPortalLoginUrl,
+  getStoredReferralId,
   loginCustomer,
   logoutCustomer,
   registerCustomer,
@@ -149,7 +150,10 @@ const CustomerAccountDrawer = () => {
     setError("");
     setLoading(true);
     try {
-      await registerCustomer(regForm);
+      await registerCustomer({
+        ...regForm,
+        referredByCode: getStoredReferralId() || "",
+      });
       setRegForm({ fullName: "", email: "", phone: "", address: "", password: "" });
       await loadCustomerData();
     } catch (err) {
