@@ -406,8 +406,8 @@ const DistributorSection = () => {
                     Terms and Conditions
                   </strong>{" "}
                   and confirm that the information provided above is accurate
-                  for distributor registration with AARYAN Ayurveda &amp; Opulux Ayurveda
-                  (Pvt) Ltd.
+                  for distributor registration with AARYAN Ayurveda &amp; JS super
+                  enterprises (Pvt) Ltd.
                 </span>
               </label>
 

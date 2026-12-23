@@ -123,7 +123,7 @@ const AboutSection = () => {
             className={`mb-0 mt-[36px] max-w-[800px] max-[767px]:mt-[24px] ${bodyTextClass}`}
           >
             Manufactured by PureLife Wellness (Pvt) Ltd in Panagoda and
-            marketed by Opulux Ayurveda (Pvt) Ltd, our signature collection
+            marketed by JS super enterprises (Pvt) Ltd, our signature collection
             spans Kunkumadhi Face Cream, Hair Serum, Anti-Acne Face Serum, Foot
             Crack Healing Cream, Head Massage Oil, Pain Relief Oil, and Peenas Oil.
           </p>

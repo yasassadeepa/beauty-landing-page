@@ -24,7 +24,7 @@ export const BRAND_INFO = {
   manufacturer:
     "PureLife Wellness (Pvt) Ltd, 467/1, Ebulgama Road, Panagoda, Sri Lanka.",
   marketer:
-    "Opulux Ayurveda (Pvt) Ltd, 350/1, Meemana, Pokunuwita, Sri Lanka.",
+    "JS super enterprises (Pvt) Ltd, 350/1, Meemana, Pokunuwita, Sri Lanka.",
   regNo: "Ayu. Reg. No - 6/2/1/01/219",
 };
 

@@ -25,7 +25,7 @@ const footerLinks = {
     "PureLife Wellness (Pvt) Ltd",
     "467/1, Ebulgama Road",
     "Panagoda, Sri Lanka",
-    "Opulux Ayurveda (Pvt) Ltd",
+    "JS super enterprises (Pvt) Ltd",
     "350/1, Meemana, Pokunuwita",
   ],
 };
