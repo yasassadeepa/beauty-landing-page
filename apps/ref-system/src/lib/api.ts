@@ -64,6 +64,11 @@ export const distributorApi = {
 export const siteApi = {
   dashboard: (tenantId?: string) =>
     apiFetch(`/api/v1/site/dashboard${tenantId ? `?tenantId=${tenantId}` : ""}`),
+  updateSettings: (payload: { deliveryCharge: string }) =>
+    apiFetch("/api/v1/site/settings", {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
   products: () => apiFetch("/api/v1/site/products"),
   upsertProduct: (product: any) =>
     apiFetch("/api/v1/site/products", {

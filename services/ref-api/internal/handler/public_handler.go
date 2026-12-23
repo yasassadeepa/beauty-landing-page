@@ -60,6 +60,13 @@ func (h *PublicHandler) TrackVisit(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+func (h *PublicHandler) Settings(w http.ResponseWriter, r *http.Request) {
+	tenant := middleware.GetTenant(r.Context())
+	writeJSON(w, http.StatusOK, map[string]interface{}{
+		"deliveryCharge": tenant.DeliveryCharge,
+	})
+}
+
 func (h *PublicHandler) RegisterDistributor(w http.ResponseWriter, r *http.Request) {
 	tenant := middleware.GetTenant(r.Context())
 	var body struct {
@@ -133,11 +140,12 @@ func (h *PublicHandler) PlaceOrder(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	body.TenantID = tenant.ID
+	body.CustomerUserID = nil
 	if authHeader := r.Header.Get("Authorization"); strings.HasPrefix(authHeader, "Bearer ") && h.Cfg != nil {
 		if claims, err := auth.ParseToken(strings.TrimPrefix(authHeader, "Bearer "), h.Cfg.JWTSecret); err == nil {
-			uID := claims.UserID
-			body.CustomerUserID = &uID
-			if body.CustomerEmail == "" {
+			if claims.Role == domain.RoleCustomer && claims.TenantID != nil && *claims.TenantID == tenant.ID {
+				uID := claims.UserID
+				body.CustomerUserID = &uID
 				body.CustomerEmail = claims.Email
 			}
 		}

@@ -215,6 +215,12 @@ export class RefClient {
     });
   }
 
+  getStoreSettings() {
+    return this.request<{ deliveryCharge: string | number }>("/api/v1/public/settings", {
+      method: "GET",
+    });
+  }
+
   listProducts() {
     return this.request<{ products: unknown[] }>("/api/v1/public/products", {
       method: "GET",

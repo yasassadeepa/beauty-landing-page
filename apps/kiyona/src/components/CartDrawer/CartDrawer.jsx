@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { BRAND_INFO, formatLkr } from "../../data/products";
-import { getCustomerProfile, getCustomerToken, getStoredReferralId, placeOrder } from "../../utils/referralTracker";
+import {
+  getCustomerProfile,
+  getCustomerToken,
+  getStoreSettings,
+  getStoredReferralId,
+  placeOrder,
+} from "../../utils/referralTracker";
 
 const getStoredCartSummary = () => {
   if (typeof window === "undefined") {
@@ -73,6 +79,8 @@ const CartDrawer = () => {
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState(initialCart.items);
   const [cartTotal, setCartTotal] = useState(initialCart.total);
+  const [deliveryCharge, setDeliveryCharge] = useState(null);
+  const [deliveryChargeError, setDeliveryChargeError] = useState("");
   const [checkoutNotice, setCheckoutNotice] = useState(false);
   const [codForm, setCodForm] = useState({ name: "", phone: "", address: "", email: "" });
   const [codSubmitting, setCodSubmitting] = useState(false);
@@ -181,11 +189,12 @@ const CartDrawer = () => {
     const handleCustomerUpdated = (e) => {
       const u = e.detail?.user;
       if (u) {
+        const profileUpdated = e.detail?.profileUpdated === true;
         setCodForm((prev) => ({
-          name: prev.name || u.fullName || "",
-          phone: prev.phone || u.phone || "",
-          address: prev.address || u.address || "",
-          email: prev.email || u.email || "",
+          name: profileUpdated ? u.fullName || "" : prev.name || u.fullName || "",
+          phone: profileUpdated ? u.phone || "" : prev.phone || u.phone || "",
+          address: profileUpdated ? u.address || "" : prev.address || u.address || "",
+          email: profileUpdated ? u.email || "" : prev.email || u.email || "",
         }));
       }
     };
@@ -217,6 +226,29 @@ const CartDrawer = () => {
       window.removeEventListener("storage", handleStorageChange);
       window.removeEventListener("kiyoni-customer-updated", handleCustomerUpdated);
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    getStoreSettings()
+      .then((settings) => {
+        const charge = Number(settings.deliveryCharge);
+        if (!Number.isFinite(charge) || charge < 0) {
+          throw new Error("The store returned an invalid delivery charge.");
+        }
+        if (active) setDeliveryCharge(charge);
+      })
+      .catch((err) => {
+        if (active) {
+          setDeliveryChargeError(
+            err?.message || "Unable to load the delivery charge. Please try again."
+          );
+        }
+      });
+
+    return () => {
+      active = false;
     };
   }, []);
 
@@ -319,6 +351,35 @@ const CartDrawer = () => {
 
         <div className="min-h-0 flex-1 overflow-y-auto px-[20px] py-[20px]">
           {cartItems.length === 0 ? (
+            codResult ? (
+          <div className="rounded-[12px] border border-[#B88616]/30 bg-white p-[20px]">
+            <p className="m-0 font-['Inter',sans-serif] text-[14px] font-semibold text-[#161210]">
+              Order Confirmed: {codResult.orderNumber}
+            </p>
+            <div className="mt-[12px] space-y-[7px] border-t border-[#B88616]/20 pt-[10px] font-['Inter',sans-serif] text-[12px] text-[#6C6257]">
+              <div className="flex justify-between gap-3">
+                <span>Items subtotal</span>
+                <span>{formatLkr(codResult.totalMarketRevenue)}</span>
+              </div>
+              <div className="flex justify-between gap-3">
+                <span>Delivery charge</span>
+                <span>{formatLkr(codResult.deliveryCharge)}</span>
+              </div>
+              <div className="flex justify-between gap-3 border-t border-[#B88616]/20 pt-[8px] font-bold text-[#161210]">
+                <span>Total due on delivery</span>
+                <span>
+                  {formatLkr(
+                    Number(codResult.totalMarketRevenue || 0) +
+                      Number(codResult.deliveryCharge || 0)
+                  )}
+                </span>
+              </div>
+            </div>
+            <p className="mb-0 mt-[12px] text-[12px] text-[#6C6257]">
+              Our team will call {codResult.customerPhone} shortly to confirm delivery.
+            </p>
+          </div>
+            ) : (
             <div className="flex min-h-full flex-col items-center justify-center py-[34px] text-center">
               <p className="m-0 font-['Cormorant_Garamond',serif] text-[31px] font-light leading-[1.08] tracking-[-0.04em] text-[#161210]">
                 Your cart is empty
@@ -335,6 +396,7 @@ const CartDrawer = () => {
                 Continue shopping
               </button>
             </div>
+            )
           ) : (
             <div className="flex flex-col gap-[16px]">
               {cartItems.map((item) => (
@@ -405,14 +467,31 @@ const CartDrawer = () => {
         </div>
 
         {cartItems.length > 0 && (
-          <div className="border-t border-[#B88616]/25 px-[20px] py-[20px]">
-            <div className="mb-[16px] flex items-center justify-between">
-              <span className="font-['Inter',sans-serif] text-[14px] uppercase tracking-[0.12em] text-[#6C6257]">
-                Subtotal
-              </span>
-              <strong className="font-['Inter',sans-serif] text-[21px] text-[#161210]">
-                {formatLkr(cartTotal)}
-              </strong>
+          <div className="max-h-[70dvh] shrink-0 overflow-y-auto border-t border-[#B88616]/25 px-[20px] py-[20px]">
+            <div className="mb-[16px] space-y-[8px] rounded-[10px] border border-[#B88616]/25 bg-white px-[13px] py-[12px]">
+              <div className="flex items-center justify-between gap-3 font-['Inter',sans-serif] text-[12px] text-[#6C6257]">
+                <span>Items subtotal</span>
+                <span>{formatLkr(cartTotal)}</span>
+              </div>
+              <div className="flex items-center justify-between gap-3 font-['Inter',sans-serif] text-[12px] text-[#6C6257]">
+                <span>Delivery charge</span>
+                <span>
+                  {deliveryCharge === null ? "Unavailable" : formatLkr(deliveryCharge)}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-3 border-t border-[#B88616]/20 pt-[8px] font-['Inter',sans-serif] text-[14px] font-bold text-[#161210]">
+                <span>Total due on delivery</span>
+                <span>
+                  {deliveryCharge === null
+                    ? "—"
+                    : formatLkr(cartTotal + deliveryCharge)}
+                </span>
+              </div>
+              {deliveryChargeError && (
+                <p role="alert" className="m-0 text-[11px] text-red-700">
+                  {deliveryChargeError}
+                </p>
+              )}
             </div>
 
             {checkoutNotice && (
@@ -460,9 +539,44 @@ const CartDrawer = () => {
                     {codError && (
                       <p className="m-0 text-[12px] text-red-700">{codError}</p>
                     )}
+                    <div className="rounded-[8px] bg-white/70 p-[9px] font-['Inter',sans-serif] text-[11px] leading-[1.5] text-[#6C6257]">
+                      {getCustomerToken() ? (
+                        <>
+                          Your details will be saved to your account after this order.
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCartOpen(false);
+                              window.dispatchEvent(
+                                new CustomEvent("kiyoni-open-account", {
+                                  detail: { tab: "profile" },
+                                })
+                              );
+                            }}
+                            className="ml-1 cursor-pointer border-0 bg-transparent p-0 font-semibold text-[#161210] underline"
+                          >
+                            Edit saved details
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          Sign in or create an account to save these details for next time.
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCartOpen(false);
+                              window.dispatchEvent(new CustomEvent("kiyoni-open-account"));
+                            }}
+                            className="ml-1 cursor-pointer border-0 bg-transparent p-0 font-semibold text-[#161210] underline"
+                          >
+                            Open account
+                          </button>
+                        </>
+                      )}
+                    </div>
                     <button
                       type="button"
-                      disabled={codSubmitting}
+                      disabled={codSubmitting || deliveryCharge === null}
                       onClick={async () => {
                         setCodError("");
                         if (!codForm.name.trim() || !codForm.phone.trim() || !codForm.address.trim()) {

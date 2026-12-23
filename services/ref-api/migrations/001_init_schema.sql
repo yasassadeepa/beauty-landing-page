@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS tenants (
     secret_webhook_key VARCHAR(128) NOT NULL,
     webhook_url VARCHAR(512) NOT NULL DEFAULT '',
     platform_profit_share_pct NUMERIC(5,2) NOT NULL DEFAULT 10.00,
+    delivery_charge NUMERIC(14,2) NOT NULL DEFAULT 0.00,
     status VARCHAR(32) NOT NULL DEFAULT 'ACTIVE',
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -127,6 +128,7 @@ CREATE TABLE IF NOT EXISTS orders (
     commission_plan_id UUID REFERENCES commission_plans(id) ON DELETE SET NULL,
     platform_profit_share_pct_snapshot NUMERIC(5,2) NOT NULL DEFAULT 10.00,
     total_market_revenue NUMERIC(14,2) NOT NULL DEFAULT 0.00,
+    delivery_charge NUMERIC(14,2) NOT NULL DEFAULT 0.00,
     total_unit_cost NUMERIC(14,2) NOT NULL DEFAULT 0.00,
     total_distributor_commissions NUMERIC(14,2) NOT NULL DEFAULT 0.00,
     retained_unallocated_amount NUMERIC(14,2) NOT NULL DEFAULT 0.00,

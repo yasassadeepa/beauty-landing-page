@@ -18,7 +18,7 @@ type PlaceOrderItemInput struct {
 
 type PlaceOrderInput struct {
 	TenantID        uuid.UUID             `json:"-"`
-	CustomerUserID  *uuid.UUID            `json:"customerUserId,omitempty"`
+	CustomerUserID  *uuid.UUID            `json:"-"`
 	IdempotencyKey  string                `json:"idempotencyKey"`
 	CustomerName    string                `json:"customerName"`
 	CustomerPhone   string                `json:"customerPhone"`
@@ -133,6 +133,7 @@ func PlaceOrder(db *gorm.DB, in PlaceOrderInput) (*domain.Order, error) {
 			CommissionPlanID:               &planID,
 			PlatformProfitSharePctSnapshot: tenant.PlatformProfitSharePct,
 			TotalMarketRevenue:             split.TotalMarketRevenue,
+			DeliveryCharge:                 tenant.DeliveryCharge.Round(2),
 			TotalUnitCost:                  split.TotalUnitCost,
 			TotalDistributorCommissions:    split.TotalDistributorCommissions,
 			RetainedUnallocatedAmount:      split.RetainedUnallocatedAmount,
@@ -203,6 +204,19 @@ func PlaceOrder(db *gorm.DB, in PlaceOrderInput) (*domain.Order, error) {
 		if len(ledgerEntries) > 0 {
 			if err := tx.Create(&ledgerEntries).Error; err != nil {
 				return err
+			}
+		}
+
+		if in.CustomerUserID != nil {
+			var customer domain.User
+			if err := tx.Where("id = ? AND tenant_id = ? AND role = ?", *in.CustomerUserID, in.TenantID, domain.RoleCustomer).First(&customer).Error; err != nil {
+				return fmt.Errorf("customer account not found: %w", err)
+			}
+			customer.FullName = in.CustomerName
+			customer.Phone = in.CustomerPhone
+			customer.Address = in.ShippingAddress
+			if err := tx.Save(&customer).Error; err != nil {
+				return fmt.Errorf("failed to save customer delivery details: %w", err)
 			}
 		}
 
@@ -294,4 +308,3 @@ func stringsToUpperShort(s string) string {
 	}
 	return out
 }
-

@@ -200,7 +200,9 @@ const CustomerAccountDrawer = () => {
       setUser(res.user);
       setNotice("Profile details updated.");
       window.dispatchEvent(
-        new CustomEvent("kiyoni-customer-updated", { detail: { user: res.user } })
+        new CustomEvent("kiyoni-customer-updated", {
+          detail: { user: res.user, profileUpdated: true },
+        })
       );
     } catch (err) {
       setError(err?.message || "Failed to update profile.");
@@ -561,13 +563,29 @@ const CustomerAccountDrawer = () => {
                           </div>
                         )}
 
-                        <div className="mt-[10px] flex items-center justify-between border-t border-[#B88616]/20 pt-[8px] font-['Inter',sans-serif] text-[12px]">
-                          <span className="text-[#6C6257] truncate max-w-[200px]">
-                            {order.shippingAddress}
-                          </span>
-                          <strong className="text-[13px] text-[#161210]">
-                            {formatLkr(order.totalMarketRevenue)}
-                          </strong>
+                        <div className="mt-[10px] border-t border-[#B88616]/20 pt-[8px] font-['Inter',sans-serif] text-[12px]">
+                          <p className="mb-[8px] mt-0 break-words text-[#6C6257]">
+                            Delivery address: {order.shippingAddress}
+                          </p>
+                          <div className="space-y-[5px] text-[#6C6257]">
+                            <div className="flex justify-between gap-3">
+                              <span>Items subtotal</span>
+                              <span>{formatLkr(order.totalMarketRevenue)}</span>
+                            </div>
+                            <div className="flex justify-between gap-3">
+                              <span>Delivery charge</span>
+                              <span>{formatLkr(order.deliveryCharge)}</span>
+                            </div>
+                            <div className="flex justify-between gap-3 border-t border-[#B88616]/15 pt-[6px] font-bold text-[#161210]">
+                              <span>Total due</span>
+                              <span>
+                                {formatLkr(
+                                  Number(order.totalMarketRevenue || 0) +
+                                    Number(order.deliveryCharge || 0)
+                                )}
+                              </span>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     ))

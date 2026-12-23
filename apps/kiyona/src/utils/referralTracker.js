@@ -32,6 +32,8 @@ export const registerDistributor = (payload) =>
 
 export const placeOrder = (payload) => refClient.placeOrder(payload);
 
+export const getStoreSettings = () => refClient.getStoreSettings();
+
 export const registerCustomer = (payload) =>
   refClient.registerCustomer(payload);
 

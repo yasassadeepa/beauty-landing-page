@@ -75,6 +75,7 @@ func main() {
 		// Public Storefront SDK Endpoints
 		r.Route("/public", func(r chi.Router) {
 			r.Use(middleware.SiteAPIKeyAuth(db))
+			r.Get("/settings", pubH.Settings)
 			r.Post("/referrals/visits", pubH.TrackVisit)
 			r.Post("/distributors/register", pubH.RegisterDistributor)
 			r.Post("/customers/register", custH.Register)
@@ -129,6 +130,7 @@ func main() {
 			r.Patch("/payouts/{id}", siteH.ProcessPayout)
 			r.Get("/referral-tree", siteH.ReferralTree)
 			r.Get("/leaderboard", siteH.Leaderboard)
+			r.Patch("/settings", siteH.UpdateSettings)
 		})
 
 		// Super Admin Portal Endpoints

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { formatLKR } from "@kiyona/shared-types";
 import { siteApi } from "../../lib/api";
@@ -30,6 +30,7 @@ import {
   GitBranch,
   Package,
   Search,
+  Settings,
   Sliders,
   TrendingUp,
   Trophy,
@@ -38,7 +39,7 @@ import {
   Wallet,
 } from "lucide-react";
 
-type Tab = "overview" | "orders" | "products" | "plans" | "distributors" | "tree" | "leaderboard" | "payouts";
+type Tab = "overview" | "orders" | "products" | "plans" | "distributors" | "tree" | "leaderboard" | "payouts" | "settings";
 
 const PIE_COLORS = ["#243f2a", "#10b981", "#f59e0b", "#7c3aed", "#64748b"];
 
@@ -46,6 +47,7 @@ export const BrandAdminDashboard: React.FC = () => {
   const qc = useQueryClient();
   const [tab, setTab] = useState<Tab>("overview");
   const [simCost, setSimCost] = useState("650");
+  const [deliveryChargeInput, setDeliveryChargeInput] = useState("0");
   const [bankRefInput, setBankRefInput] = useState<Record<string, string>>({});
 
   // Filters
@@ -106,6 +108,10 @@ export const BrandAdminDashboard: React.FC = () => {
     mutationFn: siteApi.createCommissionPlan,
     onSuccess: () => qc.invalidateQueries({ queryKey: ["site-plans"] }),
   });
+  const deliveryChargeMut = useMutation({
+    mutationFn: (deliveryCharge: string) => siteApi.updateSettings({ deliveryCharge }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["site-dashboard"] }),
+  });
 
   const orders: any[] = ordersData?.orders || [];
   const products: any[] = productsData?.products || [];
@@ -114,6 +120,12 @@ export const BrandAdminDashboard: React.FC = () => {
   const stats = dash?.stats || {};
   const tenant = dash?.tenant || {};
   const sharePct = Number(tenant.platformProfitSharePct || 10);
+
+  useEffect(() => {
+    if (tenant.deliveryCharge !== undefined) {
+      setDeliveryChargeInput(String(tenant.deliveryCharge));
+    }
+  }, [tenant.deliveryCharge]);
 
   // Filtered datasets
   const filteredOrders = useMemo(() => {
@@ -191,6 +203,7 @@ export const BrandAdminDashboard: React.FC = () => {
     { id: "tree", label: "Referral Tree", icon: GitBranch },
     { id: "leaderboard", label: "Leaderboard", icon: Trophy },
     { id: "payouts", label: "Payout Queue", icon: Wallet, badge: payouts.filter((p) => p.status === "REQUESTED").length },
+    { id: "settings", label: "Store Settings", icon: Settings },
   ];
 
   if (isLoading) {
@@ -381,7 +394,9 @@ export const BrandAdminDashboard: React.FC = () => {
                   <TableHead>Order #</TableHead>
                   <TableHead>Customer</TableHead>
                   <TableHead>Ref Code</TableHead>
-                  <TableHead>Market Rev</TableHead>
+                  <TableHead>Items Subtotal</TableHead>
+                  <TableHead>Delivery Charge</TableHead>
+                  <TableHead>Total Due</TableHead>
                   <TableHead>Dist Comm</TableHead>
                   <TableHead>Brand Net</TableHead>
                   <TableHead>Super Admin</TableHead>
@@ -399,6 +414,10 @@ export const BrandAdminDashboard: React.FC = () => {
                     </TableCell>
                     <TableCell className="font-mono">{o.referredByCode || "—"}</TableCell>
                     <TableCell className="font-semibold">{formatLKR(o.totalMarketRevenue)}</TableCell>
+                    <TableCell>{formatLKR(o.deliveryCharge)}</TableCell>
+                    <TableCell className="font-semibold">
+                      {formatLKR(Number(o.totalMarketRevenue || 0) + Number(o.deliveryCharge || 0))}
+                    </TableCell>
                     <TableCell>{formatLKR(o.totalDistributorCommissions)}</TableCell>
                     <TableCell className="font-bold text-emerald-700">{formatLKR(o.brandNetProfit)}</TableCell>
                     <TableCell className="text-purple-700 font-semibold">{formatLKR(o.superAdminShare)}</TableCell>
@@ -433,7 +452,7 @@ export const BrandAdminDashboard: React.FC = () => {
                 ))}
                 {filteredOrders.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={9} className="text-center py-8 text-slate-400">
+                    <TableCell colSpan={11} className="text-center py-8 text-slate-400">
                       No matching orders found.
                     </TableCell>
                   </TableRow>
@@ -693,6 +712,57 @@ export const BrandAdminDashboard: React.FC = () => {
           onPeriodChange={setLbPeriod}
           isLoading={lbLoading}
         />
+      )}
+
+      {tab === "settings" && (
+        <Card className="max-w-2xl">
+          <CardHeader>
+            <CardTitle>Delivery Charge</CardTitle>
+            <CardDescription>
+              Set the flat delivery fee added once to each new order. The fee is shown separately to customers and is not included in product revenue or commission calculations.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                deliveryChargeMut.mutate(deliveryChargeInput);
+              }}
+              className="space-y-4"
+            >
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                  Delivery charge (LKR)
+                </label>
+                <Input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  required
+                  value={deliveryChargeInput}
+                  onChange={(event) => {
+                    setDeliveryChargeInput(event.target.value);
+                    deliveryChargeMut.reset();
+                  }}
+                  className="max-w-xs"
+                />
+              </div>
+              {deliveryChargeMut.isError && (
+                <p role="alert" className="text-sm font-medium text-red-700">
+                  {deliveryChargeMut.error.message}
+                </p>
+              )}
+              {deliveryChargeMut.isSuccess && (
+                <p role="status" className="text-sm font-medium text-emerald-700">
+                  Delivery charge updated.
+                </p>
+              )}
+              <Button type="submit" disabled={deliveryChargeMut.isPending}>
+                {deliveryChargeMut.isPending ? "Saving..." : "Save Delivery Charge"}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
       )}
 
       {tab === "payouts" && (

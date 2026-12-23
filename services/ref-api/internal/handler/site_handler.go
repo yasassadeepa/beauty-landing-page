@@ -2,6 +2,7 @@ package handler
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
@@ -71,10 +72,62 @@ func (h *SiteHandler) Dashboard(w http.ResponseWriter, r *http.Request) {
 	h.DB.Model(&domain.Distributor{}).Where("tenant_id = ? AND status = 'ACTIVE'", tenantID).Count(&distCount)
 
 	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"tenant":            tenant,
-		"stats":             stats,
+		"tenant":             tenant,
+		"stats":              stats,
 		"activeDistributors": distCount,
 	})
+}
+
+func (h *SiteHandler) UpdateSettings(w http.ResponseWriter, r *http.Request) {
+	tenantID, ok := h.resolveTenantID(r)
+	if !ok {
+		writeError(w, http.StatusBadRequest, "tenant context required")
+		return
+	}
+
+	var body struct {
+		DeliveryCharge *decimal.Decimal `json:"deliveryCharge"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid settings payload")
+		return
+	}
+	if body.DeliveryCharge == nil {
+		writeError(w, http.StatusBadRequest, "deliveryCharge is required")
+		return
+	}
+	if body.DeliveryCharge.IsNegative() {
+		writeError(w, http.StatusBadRequest, "deliveryCharge cannot be negative")
+		return
+	}
+
+	claims := middleware.GetClaims(r.Context())
+	var tenant domain.Tenant
+	err := h.DB.Transaction(func(tx *gorm.DB) error {
+		if err := tx.First(&tenant, "id = ?", tenantID).Error; err != nil {
+			return err
+		}
+		oldCharge := tenant.DeliveryCharge
+		tenant.DeliveryCharge = body.DeliveryCharge.Round(2)
+		if err := tx.Save(&tenant).Error; err != nil {
+			return err
+		}
+		return tx.Create(&domain.AuditLog{
+			ID:          uuid.New(),
+			TenantID:    &tenant.ID,
+			ActorUserID: &claims.UserID,
+			ActorRole:   claims.Role,
+			Action:      "DELIVERY_CHARGE_UPDATED",
+			EntityType:  "TENANT",
+			EntityID:    tenant.ID.String(),
+			Details:     fmt.Sprintf(`{"oldDeliveryCharge":"%s","deliveryCharge":"%s"}`, oldCharge.StringFixed(2), tenant.DeliveryCharge.StringFixed(2)),
+		}).Error
+	})
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to update delivery charge")
+		return
+	}
+	writeJSON(w, http.StatusOK, tenant)
 }
 
 func (h *SiteHandler) ListProducts(w http.ResponseWriter, r *http.Request) {
@@ -273,4 +326,3 @@ func (h *SiteHandler) Leaderboard(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, map[string]interface{}{"entries": entries})
 }
-

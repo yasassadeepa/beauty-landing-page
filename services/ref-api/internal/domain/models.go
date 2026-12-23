@@ -94,6 +94,7 @@ type Tenant struct {
 	SecretWebhookKey       string          `gorm:"size:128;not null" json:"secretWebhookKey,omitempty"`
 	WebhookURL             string          `gorm:"size:512" json:"webhookUrl"`
 	PlatformProfitSharePct decimal.Decimal `gorm:"type:numeric(5,2);not null;default:10.00" json:"platformProfitSharePct"`
+	DeliveryCharge         decimal.Decimal `gorm:"type:numeric(14,2);not null;default:0.00" json:"deliveryCharge"`
 	Status                 string          `gorm:"size:32;not null;default:ACTIVE" json:"status"`
 	CreatedAt              time.Time       `json:"createdAt"`
 	UpdatedAt              time.Time       `json:"updatedAt"`
@@ -199,6 +200,7 @@ type Order struct {
 	CommissionPlanID               *uuid.UUID      `gorm:"type:uuid" json:"commissionPlanId,omitempty"`
 	PlatformProfitSharePctSnapshot decimal.Decimal `gorm:"type:numeric(5,2);not null" json:"platformProfitSharePctSnapshot"`
 	TotalMarketRevenue             decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"totalMarketRevenue"`
+	DeliveryCharge                 decimal.Decimal `gorm:"type:numeric(14,2);not null;default:0.00" json:"deliveryCharge"`
 	TotalUnitCost                  decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"totalUnitCost"`
 	TotalDistributorCommissions    decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"totalDistributorCommissions"`
 	RetainedUnallocatedAmount      decimal.Decimal `gorm:"type:numeric(14,2);not null" json:"retainedUnallocatedAmount"`
