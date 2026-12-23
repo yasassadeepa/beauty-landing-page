@@ -1,4 +1,4 @@
-export type UserRole = "SUPER_ADMIN" | "SITE_OWNER" | "DISTRIBUTOR";
+export type UserRole = "SUPER_ADMIN" | "SITE_OWNER" | "DISTRIBUTOR" | "CUSTOMER";
 
 export type OrderStatus =
   | "ORDER_PLACED"

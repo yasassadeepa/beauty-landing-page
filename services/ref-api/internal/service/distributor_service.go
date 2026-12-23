@@ -169,6 +169,9 @@ func RegisterDistributor(db *gorm.DB, in RegisterDistributorInput) (*RegisterDis
 		if email != "" {
 			var existingUser domain.User
 			if err := tx.Where("email = ?", email).First(&existingUser).Error; err == nil {
+				if existingUser.Role != domain.RoleDistributor {
+					return fmt.Errorf("an account with email %q already exists and is not a distributor", email)
+				}
 				userID = &existingUser.ID
 			} else if errors.Is(err, gorm.ErrRecordNotFound) {
 				pass := strings.TrimSpace(in.Password)

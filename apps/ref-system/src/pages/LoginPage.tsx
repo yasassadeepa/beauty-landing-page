@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { Lock, ShieldCheck, Store, Users } from "lucide-react";
 
 export const LoginPage: React.FC = () => {
-  const { login } = useAuth();
+  const { login, logout } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -19,7 +19,11 @@ export const LoginPage: React.FC = () => {
       const u = await login(email, password);
       if (u.role === "SUPER_ADMIN") navigate("/admin");
       else if (u.role === "SITE_OWNER") navigate("/site");
-      else navigate("/distributor");
+      else if (u.role === "DISTRIBUTOR") navigate("/distributor");
+      else {
+        logout();
+        setError("This account does not have access to the distributor portal. Contact your administrator.");
+      }
     } catch (err: any) {
       setError(err?.message || "Invalid credentials");
     } finally {

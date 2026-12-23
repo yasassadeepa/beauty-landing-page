@@ -14,6 +14,13 @@ const queryClient = new QueryClient({
   },
 });
 
+const getRolePath = (role: UserRole): string | null => {
+  if (role === "SUPER_ADMIN") return "/admin";
+  if (role === "SITE_OWNER") return "/site";
+  if (role === "DISTRIBUTOR") return "/distributor";
+  return null;
+};
+
 const ProtectedRoute: React.FC<{
   allowedRoles: UserRole[];
   children: React.ReactNode;
@@ -28,9 +35,7 @@ const ProtectedRoute: React.FC<{
   }
   if (!user) return <Navigate to="/login" replace />;
   if (!allowedRoles.includes(user.role)) {
-    if (user.role === "SUPER_ADMIN") return <Navigate to="/admin" replace />;
-    if (user.role === "SITE_OWNER") return <Navigate to="/site" replace />;
-    return <Navigate to="/distributor" replace />;
+    return <Navigate to={getRolePath(user.role) || "/login"} replace />;
   }
   return <>{children}</>;
 };
@@ -39,9 +44,7 @@ const RootRedirect: React.FC = () => {
   const { user, loading } = useAuth();
   if (loading) return null;
   if (!user) return <Navigate to="/login" replace />;
-  if (user.role === "SUPER_ADMIN") return <Navigate to="/admin" replace />;
-  if (user.role === "SITE_OWNER") return <Navigate to="/site" replace />;
-  return <Navigate to="/distributor" replace />;
+  return <Navigate to={getRolePath(user.role) || "/login"} replace />;
 };
 
 export const App: React.FC = () => {
