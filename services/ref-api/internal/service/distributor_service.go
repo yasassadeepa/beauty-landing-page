@@ -15,6 +15,7 @@ import (
 	"github.com/kiyona/ref-api/internal/domain"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 type RegisterDistributorInput struct {
@@ -233,6 +234,139 @@ func RegisterDistributor(db *gorm.DB, in RegisterDistributorInput) (*RegisterDis
 		return nil, err
 	}
 	return &out, nil
+}
+
+type BecomeDistributorInput struct {
+	FullName      string
+	Address       string
+	NIC           string
+	ContactNumber string
+}
+
+func BecomeDistributor(db *gorm.DB, userID uuid.UUID, in BecomeDistributorInput) (domain.User, domain.Distributor, error) {
+	var user domain.User
+	var distributor domain.Distributor
+
+	err := db.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&user, "id = ?", userID).Error; err != nil {
+			return err
+		}
+		if user.Role != domain.RoleCustomer {
+			return errors.New("only customer accounts can register as a distributor")
+		}
+		if user.Status != "ACTIVE" {
+			return errors.New("this account is not active")
+		}
+		if user.TenantID == nil {
+			return errors.New("customer account is not associated with a storefront")
+		}
+
+		fullName := strings.TrimSpace(in.FullName)
+		address := strings.TrimSpace(in.Address)
+		nic := strings.ToUpper(strings.TrimSpace(in.NIC))
+		contact := strings.TrimSpace(in.ContactNumber)
+		if fullName == "" || address == "" || nic == "" || contact == "" {
+			return errors.New("full name, address, NIC, and contact number are required")
+		}
+
+		var existing domain.Distributor
+		err := tx.Where("user_id = ?", user.ID).First(&existing).Error
+		if err == nil {
+			return errors.New("this account already has a distributor profile")
+		}
+		if !errors.Is(err, gorm.ErrRecordNotFound) {
+			return err
+		}
+
+		for _, identity := range []struct {
+			query string
+			value string
+			label string
+		}{
+			{"UPPER(TRIM(nic)) = ?", nic, "NIC"},
+			{"TRIM(contact_number) = ?", contact, "contact number"},
+		} {
+			err := tx.Where("tenant_id = ? AND "+identity.query, user.TenantID, identity.value).First(&existing).Error
+			if err == nil {
+				return fmt.Errorf("a distributor with this %s already exists", identity.label)
+			}
+			if !errors.Is(err, gorm.ErrRecordNotFound) {
+				return err
+			}
+		}
+
+		var parent *domain.Distributor
+		if user.DirectDistributorID != nil {
+			parent = &domain.Distributor{}
+			if err := tx.Where("id = ? AND tenant_id = ?", *user.DirectDistributorID, *user.TenantID).First(parent).Error; err != nil {
+				if errors.Is(err, gorm.ErrRecordNotFound) {
+					return errors.New("your saved referral sponsor could not be found; contact support")
+				}
+				return err
+			}
+		} else if strings.TrimSpace(user.ReferredByCode) != "" {
+			parent = &domain.Distributor{}
+			if err := tx.Where("tenant_id = ? AND distributor_code = ?", *user.TenantID, strings.TrimSpace(user.ReferredByCode)).First(parent).Error; err != nil {
+				if errors.Is(err, gorm.ErrRecordNotFound) {
+					return errors.New("your saved referral sponsor could not be found; contact support")
+				}
+				return err
+			}
+		}
+
+		code := ""
+		for attempt := 0; attempt < 10; attempt++ {
+			candidate := GenerateDistributorCode(fullName)
+			var count int64
+			if err := tx.Model(&domain.Distributor{}).Where("tenant_id = ? AND distributor_code = ?", *user.TenantID, candidate).Count(&count).Error; err != nil {
+				return err
+			}
+			if count == 0 {
+				code = candidate
+				break
+			}
+		}
+		if code == "" {
+			return errors.New("could not generate a unique distributor code")
+		}
+
+		var parentID *uuid.UUID
+		referredByCode := ""
+		if parent != nil {
+			parentID = &parent.ID
+			referredByCode = parent.DistributorCode
+		}
+		userIDCopy := user.ID
+		distributor = domain.Distributor{
+			ID:                  uuid.New(),
+			TenantID:            *user.TenantID,
+			UserID:              &userIDCopy,
+			DistributorCode:     code,
+			ParentDistributorID: parentID,
+			ReferredByCode:      referredByCode,
+			FullName:            fullName,
+			Address:             address,
+			NIC:                 nic,
+			ContactNumber:       contact,
+			Email:               user.Email,
+			KYCStatus:           "PENDING",
+			Status:              "ACTIVE",
+			JoinedAt:            time.Now(),
+		}
+		if err := tx.Create(&distributor).Error; err != nil {
+			return err
+		}
+
+		user.FullName = fullName
+		user.Address = address
+		user.Phone = contact
+		user.Role = domain.RoleDistributor
+		if err := tx.Save(&user).Error; err != nil {
+			return err
+		}
+		return nil
+	})
+	return user, distributor, err
 }
 
 // GetUplineChain uses a PostgreSQL Recursive CTE to fetch the upline chain from L1 (direct) up to maxLayers.

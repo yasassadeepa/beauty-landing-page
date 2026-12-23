@@ -4,6 +4,8 @@ import {
   getCustomerOrders,
   getCustomerProfile,
   getCustomerToken,
+  buildReferralLink,
+  becomeDistributor,
   getDistributorPortalLoginUrl,
   getStoredReferralId,
   loginCustomer,
@@ -38,8 +40,10 @@ const CustomerAccountDrawer = () => {
   const [authMode, setAuthMode] = useState("login"); // "login" | "register"
   const [activeTab, setActiveTab] = useState("orders"); // "orders" | "profile"
   const [user, setUser] = useState(null);
+  const [distributor, setDistributor] = useState(null);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [becomingDistributor, setBecomingDistributor] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -56,10 +60,18 @@ const CustomerAccountDrawer = () => {
     phone: "",
     address: "",
   });
+  const [distributorForm, setDistributorForm] = useState({
+    fullName: "",
+    address: "",
+    nic: "",
+    contactNumber: "",
+    termsAccepted: false,
+  });
 
   const loadCustomerData = async () => {
     if (!getCustomerToken()) {
       setUser(null);
+      setDistributor(null);
       setOrders([]);
       return;
     }
@@ -71,11 +83,18 @@ const CustomerAccountDrawer = () => {
       ]);
       const u = profRes.user;
       setUser(u);
+      setDistributor(profRes.distributor || null);
       setProfileForm({
         fullName: u.fullName || "",
         phone: u.phone || "",
         address: u.address || "",
       });
+      setDistributorForm((previous) => ({
+        ...previous,
+        fullName: u.fullName || "",
+        address: u.address || "",
+        contactNumber: u.phone || "",
+      }));
       setOrders(ordRes.orders || []);
       window.dispatchEvent(
         new CustomEvent("kiyoni-customer-updated", { detail: { user: u } })
@@ -83,6 +102,7 @@ const CustomerAccountDrawer = () => {
     } catch {
       logoutCustomer();
       setUser(null);
+      setDistributor(null);
       setOrders([]);
     } finally {
       setLoading(false);
@@ -101,11 +121,18 @@ const CustomerAccountDrawer = () => {
         if (!active) return;
         const u = profRes.user;
         setUser(u);
+        setDistributor(profRes.distributor || null);
         setProfileForm({
           fullName: u.fullName || "",
           phone: u.phone || "",
           address: u.address || "",
         });
+        setDistributorForm((previous) => ({
+          ...previous,
+          fullName: u.fullName || "",
+          address: u.address || "",
+          contactNumber: u.phone || "",
+        }));
         setOrders(ordRes.orders || []);
         window.dispatchEvent(
           new CustomEvent("kiyoni-customer-updated", { detail: { user: u } })
@@ -114,6 +141,7 @@ const CustomerAccountDrawer = () => {
         if (!active) return;
         logoutCustomer();
         setUser(null);
+        setDistributor(null);
         setOrders([]);
       }
     };
@@ -181,9 +209,37 @@ const CustomerAccountDrawer = () => {
     }
   };
 
+  const handleBecomeDistributor = async (e) => {
+    e.preventDefault();
+    setError("");
+    setNotice("");
+    setBecomingDistributor(true);
+    try {
+      const res = await becomeDistributor({
+        ...distributorForm,
+        fullName: distributorForm.fullName.trim(),
+        address: distributorForm.address.trim(),
+        nic: distributorForm.nic.trim(),
+        contactNumber: distributorForm.contactNumber.trim(),
+      });
+      setUser(res.user);
+      setDistributor(res.distributor);
+      setActiveTab("distributor");
+      setNotice("Your distributor account is ready. KYC verification is pending.");
+      window.dispatchEvent(
+        new CustomEvent("kiyoni-customer-updated", { detail: { user: res.user } })
+      );
+    } catch (err) {
+      setError(err?.message || "Unable to register as a distributor.");
+    } finally {
+      setBecomingDistributor(false);
+    }
+  };
+
   const handleLogout = () => {
     logoutCustomer();
     setUser(null);
+    setDistributor(null);
     setOrders([]);
     setNotice("");
     window.dispatchEvent(
@@ -212,7 +268,7 @@ const CustomerAccountDrawer = () => {
         <div className="flex items-start justify-between gap-[16px] border-b border-[#B88616]/25 px-[22px] py-[20px]">
           <div>
             <p className="mb-[5px] mt-0 font-['Inter',sans-serif] text-[11px] font-medium uppercase tracking-[0.22em] text-[#B88616]">
-              {user ? "Customer Account" : "AARYAN Ayurveda Shopper"}
+              {user?.role === "DISTRIBUTOR" ? "Distributor Account" : user ? "Customer Account" : "AARYAN Ayurveda Shopper"}
             </p>
             <h2 className="m-0 font-['Cormorant_Garamond',serif] text-[32px] font-light leading-none tracking-[-0.04em] text-[#161210]">
               {user ? user.fullName : authMode === "login" ? "Sign In" : "Create Account"}
@@ -401,7 +457,7 @@ const CustomerAccountDrawer = () => {
           ) : (
             <div>
               {/* Signed-in Tabs */}
-              <div className="mb-[18px] grid grid-cols-2 gap-[8px] rounded-[10px] border border-[#B88616]/30 bg-white p-[4px]">
+              <div className="mb-[18px] grid grid-cols-3 gap-[8px] rounded-[10px] border border-[#B88616]/30 bg-white p-[4px]">
                 <button
                   type="button"
                   onClick={() => setActiveTab("orders")}
@@ -423,6 +479,29 @@ const CustomerAccountDrawer = () => {
                   }`}
                 >
                   Account Details
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("distributor");
+                    if (user.role === "CUSTOMER") {
+                      setDistributorForm((previous) => ({
+                        ...previous,
+                        fullName: profileForm.fullName,
+                        address: profileForm.address,
+                        contactNumber: profileForm.phone,
+                      }));
+                    }
+                    setError("");
+                    setNotice("");
+                  }}
+                  className={`h-[36px] cursor-pointer rounded-[8px] border-0 px-[4px] font-['Inter',sans-serif] text-[10px] font-semibold uppercase tracking-[0.04em] transition ${
+                    activeTab === "distributor"
+                      ? "bg-[#161210] text-white"
+                      : "bg-transparent text-[#6C6257]"
+                  }`}
+                >
+                  {user.role === "DISTRIBUTOR" ? "Distributor" : "Join Distributor"}
                 </button>
               </div>
 
@@ -494,7 +573,7 @@ const CustomerAccountDrawer = () => {
                     ))
                   )}
                 </div>
-              ) : (
+              ) : activeTab === "profile" ? (
                 <form onSubmit={handleSaveProfile} className="space-y-[14px]">
                   <div>
                     <label className={labelClass}>Email Address</label>
@@ -561,6 +640,116 @@ const CustomerAccountDrawer = () => {
                     className="h-[42px] w-full cursor-pointer rounded-[10px] border border-[#B88616]/40 bg-transparent font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.14em] text-[#161210] transition hover:bg-[#F5EFE4]"
                   >
                     Sign Out
+                  </button>
+                </form>
+              ) : user.role === "DISTRIBUTOR" ? (
+                <div className="space-y-[14px]">
+                  <div className="rounded-[14px] border border-[#B88616]/35 bg-white p-[18px]">
+                    <p className="m-0 font-['Inter',sans-serif] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6C6257]">
+                      Your Distributor ID
+                    </p>
+                    <p className="mb-0 mt-[5px] font-['Inter',sans-serif] text-[22px] font-bold text-[#161210]">
+                      {distributor?.distributorCode || "Profile unavailable"}
+                    </p>
+                    <p className="mb-0 mt-[8px] font-['Inter',sans-serif] text-[12px] text-[#6C6257]">
+                      KYC status: {distributor?.kycStatus || "PENDING"}
+                    </p>
+                    {distributor?.distributorCode && (
+                      <>
+                        <label className={`${labelClass} mt-[16px]`}>Your Referral Link</label>
+                        <input
+                          type="text"
+                          readOnly
+                          value={buildReferralLink(distributor.distributorCode)}
+                          className={`${inputClass} text-[11px]`}
+                        />
+                      </>
+                    )}
+                  </div>
+                  {notice && (
+                    <p role="status" className="m-0 rounded-[10px] bg-amber-50 px-[12px] py-[10px] text-[12px] font-medium text-amber-900">
+                      {notice}
+                    </p>
+                  )}
+                  <a
+                    href={getDistributorPortalLoginUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex h-[46px] w-full items-center justify-center rounded-[10px] bg-[#161210] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-white no-underline transition hover:bg-[#4A0E12]"
+                  >
+                    Open Distributor Dashboard
+                  </a>
+                </div>
+              ) : (
+                <form onSubmit={handleBecomeDistributor} className="space-y-[14px]">
+                  <p className="m-0 font-['Inter',sans-serif] text-[13px] leading-[1.5] text-[#6C6257]">
+                    Use your existing account to join the distributor network. Your current referral sponsor will be preserved, if you have one.
+                  </p>
+                  <div>
+                    <label className={labelClass}>Full Name</label>
+                    <input
+                      type="text"
+                      required
+                      value={distributorForm.fullName}
+                      onChange={(e) => setDistributorForm((p) => ({ ...p, fullName: e.target.value }))}
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Contact Number</label>
+                    <input
+                      type="tel"
+                      required
+                      value={distributorForm.contactNumber}
+                      onChange={(e) => setDistributorForm((p) => ({ ...p, contactNumber: e.target.value }))}
+                      placeholder="07X XXX XXXX"
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Address</label>
+                    <input
+                      type="text"
+                      required
+                      value={distributorForm.address}
+                      onChange={(e) => setDistributorForm((p) => ({ ...p, address: e.target.value }))}
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>NIC</label>
+                    <input
+                      type="text"
+                      required
+                      value={distributorForm.nic}
+                      onChange={(e) => setDistributorForm((p) => ({ ...p, nic: e.target.value }))}
+                      placeholder="National Identity Card No."
+                      className={inputClass}
+                    />
+                  </div>
+                  <label className="flex cursor-pointer items-start gap-[10px] rounded-[10px] border border-[#B88616]/30 bg-white p-[12px]">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={distributorForm.termsAccepted}
+                      onChange={(e) => setDistributorForm((p) => ({ ...p, termsAccepted: e.target.checked }))}
+                      className="mt-[2px] h-[16px] w-[16px] shrink-0 accent-[#161210]"
+                    />
+                    <span className="font-['Inter',sans-serif] text-[12px] leading-[1.5] text-[#6C6257]">
+                      I agree to the distributor Terms and Conditions and confirm these details are accurate.
+                    </span>
+                  </label>
+                  {error && (
+                    <p role="alert" className="m-0 rounded-[10px] border border-red-200 bg-red-50 px-[12px] py-[9px] text-[12px] font-medium text-red-700">
+                      {error}
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={becomingDistributor}
+                    className="h-[46px] w-full cursor-pointer rounded-[10px] border-0 bg-[#161210] font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#4A0E12] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {becomingDistributor ? "Registering..." : "Become a Distributor"}
                   </button>
                 </form>
               )}

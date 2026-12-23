@@ -89,6 +89,7 @@ func main() {
 			r.Get("/profile", custH.GetProfile)
 			r.Patch("/profile", custH.UpdateProfile)
 			r.Get("/orders", custH.ListOrders)
+			r.With(middleware.RequireRole(domain.RoleCustomer)).Post("/become-distributor", custH.BecomeDistributor)
 		})
 
 		// Auth Endpoints

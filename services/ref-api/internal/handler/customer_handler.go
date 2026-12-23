@@ -11,6 +11,7 @@ import (
 	"github.com/kiyona/ref-api/internal/config"
 	"github.com/kiyona/ref-api/internal/domain"
 	"github.com/kiyona/ref-api/internal/middleware"
+	"github.com/kiyona/ref-api/internal/service"
 	"gorm.io/gorm"
 )
 
@@ -190,7 +191,62 @@ func (h *CustomerHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "user not found")
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]interface{}{"user": user})
+	response := map[string]interface{}{"user": user}
+	if user.Role == domain.RoleDistributor {
+		var distributor domain.Distributor
+		if err := h.DB.Where("user_id = ?", user.ID).First(&distributor).Error; err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to load distributor profile")
+			return
+		}
+		response["distributor"] = distributor
+	}
+	writeJSON(w, http.StatusOK, response)
+}
+
+func (h *CustomerHandler) BecomeDistributor(w http.ResponseWriter, r *http.Request) {
+	claims := middleware.GetClaims(r.Context())
+	var body struct {
+		FullName      string `json:"fullName"`
+		Address       string `json:"address"`
+		NIC           string `json:"nic"`
+		ContactNumber string `json:"contactNumber"`
+		TermsAccepted bool   `json:"termsAccepted"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid distributor registration payload")
+		return
+	}
+	if !body.TermsAccepted {
+		writeError(w, http.StatusBadRequest, "termsAccepted must be true")
+		return
+	}
+
+	user, distributor, err := service.BecomeDistributor(h.DB, claims.UserID, service.BecomeDistributorInput{
+		FullName:      body.FullName,
+		Address:       body.Address,
+		NIC:           body.NIC,
+		ContactNumber: body.ContactNumber,
+	})
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+
+	accessTok, refreshTok, err := auth.GenerateTokenPair(
+		user.ID, user.TenantID, user.Email, user.Role,
+		h.Cfg.JWTSecret, h.Cfg.JWTRefreshSecret,
+		h.Cfg.AccessTokenTTLMin, h.Cfg.RefreshTokenTTLMin,
+	)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to issue distributor access token")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]interface{}{
+		"accessToken":  accessTok,
+		"refreshToken": refreshTok,
+		"user":         user,
+		"distributor":  distributor,
+	})
 }
 
 func (h *CustomerHandler) UpdateProfile(w http.ResponseWriter, r *http.Request) {

@@ -35,6 +35,9 @@ export const placeOrder = (payload) => refClient.placeOrder(payload);
 export const registerCustomer = (payload) =>
   refClient.registerCustomer(payload);
 
+export const becomeDistributor = (payload) =>
+  refClient.becomeDistributor(payload);
+
 export const loginCustomer = (email, password) =>
   refClient.loginCustomer(email, password);
 

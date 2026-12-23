@@ -35,6 +35,21 @@ export interface RegisterCustomerPayload {
   referredByCode?: string;
 }
 
+export interface BecomeDistributorPayload {
+  fullName: string;
+  address: string;
+  nic: string;
+  contactNumber: string;
+  termsAccepted: boolean;
+}
+
+export interface CustomerDistributorProfile {
+  id: string;
+  distributorCode: string;
+  referredByCode: string;
+  kycStatus: string;
+}
+
 export interface PlaceOrderPayload {
   idempotencyKey?: string;
   customerName: string;
@@ -225,7 +240,7 @@ export class RefClient {
   }
 
   getCustomerProfile() {
-    return this.request<{ user: CustomerUser }>("/api/v1/customer/profile", {
+    return this.request<{ user: CustomerUser; distributor?: CustomerDistributorProfile }>("/api/v1/customer/profile", {
       method: "GET",
     });
   }
@@ -235,6 +250,20 @@ export class RefClient {
       method: "PATCH",
       body: JSON.stringify(payload),
     });
+  }
+
+  async becomeDistributor(payload: BecomeDistributorPayload) {
+    const res = await this.request<{
+      accessToken: string;
+      refreshToken: string;
+      user: CustomerUser;
+      distributor: CustomerDistributorProfile;
+    }>("/api/v1/customer/become-distributor", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    if (res.accessToken) this.setCustomerToken(res.accessToken);
+    return res;
   }
 
   getCustomerOrders() {
