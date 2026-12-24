@@ -33,7 +33,7 @@ export const Layout: React.FC<LayoutProps> = ({
   children,
 }) => {
   const { user, logout } = useAuth();
-  const { isInstalled, openInstallModal } = usePwaInstall();
+  const { isInstalled, installOrShowInstructions } = usePwaInstall();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const roleMeta =
@@ -106,7 +106,7 @@ export const Layout: React.FC<LayoutProps> = ({
               <Button
                 variant="outline"
                 size="sm"
-                onClick={openInstallModal}
+                onClick={installOrShowInstructions}
                 className="w-full justify-center text-[#243f2a] border-[#243f2a]/25 hover:bg-[#243f2a]/5"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -188,7 +188,7 @@ export const Layout: React.FC<LayoutProps> = ({
               <Button
                 variant="outline"
                 size="sm"
-                onClick={openInstallModal}
+                onClick={installOrShowInstructions}
                 className="lg:hidden text-[#243f2a] border-[#243f2a]/25"
                 title="Install RefSystem App"
               >

@@ -18,6 +18,7 @@ interface PwaInstallContextValue {
   openInstallModal: () => void;
   closeInstallModal: (permanent?: boolean) => void;
   triggerNativeInstall: () => Promise<"accepted" | "dismissed" | "unavailable">;
+  installOrShowInstructions: () => Promise<void>;
 }
 
 const PwaInstallContext = createContext<PwaInstallContextValue | null>(null);
@@ -171,6 +172,16 @@ export const PwaInstallProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     }
   }, [deferredPrompt]);
 
+  const installOrShowInstructions = useCallback(async () => {
+    if (checkIsStandalone()) return;
+    if (deferredPrompt) {
+      const outcome = await triggerNativeInstall();
+      if (outcome === "accepted") return;
+      if (outcome === "dismissed") return;
+    }
+    setIsModalOpen(true);
+  }, [deferredPrompt, triggerNativeInstall]);
+
   const value = useMemo<PwaInstallContextValue>(
     () => ({
       isInstalled,
@@ -181,6 +192,7 @@ export const PwaInstallProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       openInstallModal,
       closeInstallModal,
       triggerNativeInstall,
+      installOrShowInstructions,
     }),
     [
       isInstalled,
@@ -191,6 +203,7 @@ export const PwaInstallProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       openInstallModal,
       closeInstallModal,
       triggerNativeInstall,
+      installOrShowInstructions,
     ]
   );
 

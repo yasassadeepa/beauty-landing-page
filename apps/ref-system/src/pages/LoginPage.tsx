@@ -6,7 +6,7 @@ import { Download, Lock, ShieldCheck, Store, Users } from "lucide-react";
 
 export const LoginPage: React.FC = () => {
   const { login, logout } = useAuth();
-  const { isInstalled, openInstallModal } = usePwaInstall();
+  const { isInstalled, installOrShowInstructions } = usePwaInstall();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -45,7 +45,7 @@ export const LoginPage: React.FC = () => {
               {!isInstalled && (
                 <button
                   type="button"
-                  onClick={openInstallModal}
+                  onClick={installOrShowInstructions}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#243f2a] hover:bg-slate-50 shadow-2xs transition cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
