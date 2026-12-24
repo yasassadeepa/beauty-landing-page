@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { Lock, ShieldCheck, Store, Users } from "lucide-react";
+import { usePwaInstall } from "../context/PwaInstallContext";
+import { Download, Lock, ShieldCheck, Store, Users } from "lucide-react";
 
 export const LoginPage: React.FC = () => {
   const { login, logout } = useAuth();
+  const { isInstalled, openInstallModal } = usePwaInstall();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,9 +38,21 @@ export const LoginPage: React.FC = () => {
       <div className="w-full max-w-4xl grid md:grid-cols-2 bg-white rounded-2xl shadow-2xl overflow-hidden">
         <div className="p-8 md:p-10 flex flex-col justify-between bg-[#f7faf4] border-r border-slate-200">
           <div>
-            <span className="inline-block px-3 py-1 rounded-full bg-[#243f2a]/10 text-[#243f2a] text-xs font-semibold tracking-wider uppercase">
-              RefSystem Platform
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#243f2a]/10 text-[#243f2a] text-xs font-semibold tracking-wider uppercase">
+                RefSystem Platform
+              </span>
+              {!isInstalled && (
+                <button
+                  type="button"
+                  onClick={openInstallModal}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#243f2a] hover:bg-slate-50 shadow-2xs transition cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Install App
+                </button>
+              )}
+            </div>
             <h1 className="mt-4 text-3xl font-bold text-[#1a2f1f] tracking-tight">
               Multi-Tenant Referral &amp; Profit-Split Portal
             </h1>

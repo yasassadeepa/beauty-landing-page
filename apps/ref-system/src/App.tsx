@@ -2,6 +2,8 @@ import React from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { PwaInstallProvider } from "./context/PwaInstallContext";
+import { PwaInstallModal } from "./components/PwaInstallModal";
 import { LoginPage } from "./pages/LoginPage";
 import { DistributorDashboard } from "./pages/distributor/DistributorDashboard";
 import { BrandAdminDashboard } from "./pages/site/BrandAdminDashboard";
@@ -50,38 +52,41 @@ const RootRedirect: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route
-              path="/distributor"
-              element={
-                <ProtectedRoute allowedRoles={["DISTRIBUTOR"]}>
-                  <DistributorDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/site"
-              element={
-                <ProtectedRoute allowedRoles={["SITE_OWNER", "SUPER_ADMIN"]}>
-                  <BrandAdminDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin"
-              element={
-                <ProtectedRoute allowedRoles={["SUPER_ADMIN"]}>
-                  <SuperAdminDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="*" element={<RootRedirect />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
+      <PwaInstallProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route
+                path="/distributor"
+                element={
+                  <ProtectedRoute allowedRoles={["DISTRIBUTOR"]}>
+                    <DistributorDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/site"
+                element={
+                  <ProtectedRoute allowedRoles={["SITE_OWNER", "SUPER_ADMIN"]}>
+                    <BrandAdminDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute allowedRoles={["SUPER_ADMIN"]}>
+                    <SuperAdminDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route path="*" element={<RootRedirect />} />
+            </Routes>
+          </BrowserRouter>
+          <PwaInstallModal />
+        </AuthProvider>
+      </PwaInstallProvider>
     </QueryClientProvider>
   );
 };

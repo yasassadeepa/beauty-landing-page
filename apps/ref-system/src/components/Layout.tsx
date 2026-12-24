@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import { LogOut, Menu, ShieldCheck, Store, Users, X } from "lucide-react";
+import { usePwaInstall } from "../context/PwaInstallContext";
+import { Download, LogOut, Menu, ShieldCheck, Store, Users, X } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { cn } from "../lib/utils";
@@ -32,6 +33,7 @@ export const Layout: React.FC<LayoutProps> = ({
   children,
 }) => {
   const { user, logout } = useAuth();
+  const { isInstalled, openInstallModal } = usePwaInstall();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const roleMeta =
@@ -100,6 +102,17 @@ export const Layout: React.FC<LayoutProps> = ({
                 <div className="text-[11px] text-slate-500 truncate">{user?.email}</div>
               </div>
             </div>
+            {!isInstalled && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={openInstallModal}
+                className="w-full justify-center text-[#243f2a] border-[#243f2a]/25 hover:bg-[#243f2a]/5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Install App
+              </Button>
+            )}
             <Button variant="outline" size="sm" onClick={logout} className="w-full justify-center">
               <LogOut className="w-3.5 h-3.5" />
               Sign Out
@@ -171,6 +184,18 @@ export const Layout: React.FC<LayoutProps> = ({
 
           <div className="flex items-center gap-2.5 shrink-0">
             {headerActions}
+            {!isInstalled && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={openInstallModal}
+                className="lg:hidden text-[#243f2a] border-[#243f2a]/25"
+                title="Install RefSystem App"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Install</span>
+              </Button>
+            )}
             <Button variant="outline" size="sm" onClick={logout} className="lg:hidden">
               <LogOut className="w-3.5 h-3.5" />
             </Button>
