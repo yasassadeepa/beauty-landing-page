@@ -272,6 +272,15 @@ func BecomeDistributor(db *gorm.DB, userID uuid.UUID, in BecomeDistributorInput)
 		var existing domain.Distributor
 		err := tx.Where("user_id = ?", user.ID).First(&existing).Error
 		if err == nil {
+			if existing.Status == "ACTIVE" {
+				// Self-heal split state where a distributor profile already exists for this customer user.
+				user.Role = domain.RoleDistributor
+				if err := tx.Save(&user).Error; err != nil {
+					return err
+				}
+				distributor = existing
+				return nil
+			}
 			return errors.New("this account already has a distributor profile")
 		}
 		if !errors.Is(err, gorm.ErrRecordNotFound) {
