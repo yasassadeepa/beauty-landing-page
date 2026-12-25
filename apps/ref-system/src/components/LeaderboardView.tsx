@@ -19,6 +19,7 @@ export interface LeaderboardRow {
   businessValue: string | number;
   commissionsEarned: string | number;
   downlineCount: number;
+  teamDownlineCount?: number;
 }
 
 interface LeaderboardViewProps {
@@ -39,7 +40,11 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   headerExtra,
 }) => {
   const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState<"businessValue" | "commissionsEarned" | "downlineCount">("businessValue");
+  const [teamScope, setTeamScope] = useState<"direct" | "team6">("direct");
+  const [sortBy, setSortBy] = useState<"businessValue" | "commissionsEarned" | "team">("businessValue");
+
+  const getTeamCount = (row: LeaderboardRow) =>
+    teamScope === "team6" ? Number(row.teamDownlineCount ?? row.downlineCount ?? 0) : Number(row.downlineCount ?? 0);
 
   const sortedAndFiltered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -48,8 +53,13 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
         !q ||
         `${e.distributorCode} ${e.fullName} ${e.tenantSiteId}`.toLowerCase().includes(q)
     );
-    return [...list].sort((a, b) => Number(b[sortBy] || 0) - Number(a[sortBy] || 0));
-  }, [entries, search, sortBy]);
+    return [...list].sort((a, b) => {
+      if (sortBy === "team") {
+        return getTeamCount(b) - getTeamCount(a);
+      }
+      return Number(b[sortBy] || 0) - Number(a[sortBy] || 0);
+    });
+  }, [entries, search, sortBy, teamScope]);
 
   const top3 = sortedAndFiltered.slice(0, 3);
   const chartData = sortedAndFiltered.slice(0, 10).map((e) => ({
@@ -130,6 +140,30 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {headerExtra}
+              <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setTeamScope("direct")}
+                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                    teamScope === "direct"
+                      ? "bg-white text-slate-900 shadow-2xs"
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  Direct (L1)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTeamScope("team6")}
+                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                    teamScope === "team6"
+                      ? "bg-white text-slate-900 shadow-2xs"
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  6-Layer Team
+                </button>
+              </div>
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
                 <Input
@@ -147,7 +181,9 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
               <Select value={sortBy} onChange={(e) => setSortBy(e.target.value as any)}>
                 <option value="businessValue">Sort: Business Value</option>
                 <option value="commissionsEarned">Sort: Commissions</option>
-                <option value="downlineCount">Sort: Direct Team</option>
+                <option value="team">
+                  {teamScope === "team6" ? "Sort: 6-Layer Team" : "Sort: Direct Team"}
+                </option>
               </Select>
             </div>
           </div>
@@ -162,7 +198,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                   <TableHead>Rank</TableHead>
                   <TableHead>Code</TableHead>
                   <TableHead>Distributor</TableHead>
-                  <TableHead>Direct Recruits</TableHead>
+                  <TableHead>{teamScope === "team6" ? "6-Layer Team (L1–L6)" : "Direct Recruits (L1)"}</TableHead>
                   <TableHead>Orders</TableHead>
                   <TableHead>Business Value</TableHead>
                   <TableHead>Commissions Earned</TableHead>
@@ -182,7 +218,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                         <div className="font-semibold text-slate-900">{row.fullName}</div>
                         <div className="text-[11px] text-slate-500">{row.tenantSiteId} • {row.kycStatus}</div>
                       </TableCell>
-                      <TableCell>{row.downlineCount}</TableCell>
+                      <TableCell>{getTeamCount(row)}</TableCell>
                       <TableCell>{row.orderCount}</TableCell>
                       <TableCell className="font-semibold">{formatLKR(row.businessValue)}</TableCell>
                       <TableCell className="font-bold text-emerald-700">{formatLKR(row.commissionsEarned)}</TableCell>

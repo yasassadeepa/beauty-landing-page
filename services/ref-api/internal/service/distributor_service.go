@@ -65,6 +65,7 @@ type LeaderboardEntry struct {
 	BusinessValue     decimal.Decimal `json:"businessValue"`
 	CommissionsEarned decimal.Decimal `json:"commissionsEarned"`
 	DownlineCount     int64           `json:"downlineCount"`
+	TeamDownlineCount int64           `json:"teamDownlineCount"`
 }
 
 func GenerateDistributorCode(name string) string {
@@ -500,7 +501,20 @@ func GetLeaderboard(db *gorm.DB, tenantID *uuid.UUID, period string) ([]Leaderbo
 			COALESCE((SELECT COUNT(*) FROM orders o WHERE o.direct_distributor_id = d.id AND o.status NOT IN ('ORDER_CANCELLED','RETURNED') %s), 0) AS order_count,
 			COALESCE((SELECT SUM(o.total_market_revenue) FROM orders o WHERE o.direct_distributor_id = d.id AND o.status NOT IN ('ORDER_CANCELLED','RETURNED') %s), 0) AS business_value,
 			COALESCE((SELECT SUM(le.amount) FROM ledger_entries le WHERE le.distributor_id = d.id AND le.status != 'VOIDED' AND le.entry_type = 'COMMISSION_CREDIT' %s), 0) AS commissions_earned,
-			COALESCE((SELECT COUNT(*) FROM distributors c WHERE c.parent_distributor_id = d.id), 0) AS downline_count
+			COALESCE((SELECT COUNT(*) FROM distributors c WHERE c.parent_distributor_id = d.id), 0) AS downline_count,
+			COALESCE((
+				WITH RECURSIVE team AS (
+					SELECT c.id, 1 AS depth, ARRAY[d.id, c.id] AS path
+					FROM distributors c
+					WHERE c.parent_distributor_id = d.id AND c.tenant_id = d.tenant_id
+					UNION ALL
+					SELECT c2.id, t2.depth + 1, t2.path || c2.id
+					FROM distributors c2
+					INNER JOIN team t2 ON c2.parent_distributor_id = t2.id
+					WHERE t2.depth < 6 AND c2.tenant_id = d.tenant_id AND NOT (c2.id = ANY(t2.path))
+				)
+				SELECT COUNT(*) FROM team
+			), 0) AS team_downline_count
 		FROM distributors d
 		INNER JOIN tenants t ON t.id = d.tenant_id
 		%s
