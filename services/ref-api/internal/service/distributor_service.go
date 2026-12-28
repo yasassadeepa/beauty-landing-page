@@ -484,10 +484,10 @@ func GetLeaderboard(db *gorm.DB, tenantID *uuid.UUID, period string) ([]Leaderbo
 		sinceClauseLedger = " AND le.created_at >= NOW() - INTERVAL '30 days'"
 	}
 
-	tenantFilter := ""
+	whereClause := "WHERE UPPER(TRIM(d.distributor_code)) NOT IN ('KIY-JEE8101', 'KIY-NEL2453', 'KIY-DIL4124')"
 	var args []interface{}
 	if tenantID != nil {
-		tenantFilter = "WHERE d.tenant_id = ?"
+		whereClause += " AND d.tenant_id = ?"
 		args = append(args, *tenantID)
 	}
 
@@ -520,7 +520,7 @@ func GetLeaderboard(db *gorm.DB, tenantID *uuid.UUID, period string) ([]Leaderbo
 		%s
 		ORDER BY business_value DESC, commissions_earned DESC, downline_count DESC, d.joined_at ASC
 		LIMIT 100;
-	`, sinceClauseOrder, sinceClauseOrder, sinceClauseLedger, tenantFilter)
+	`, sinceClauseOrder, sinceClauseOrder, sinceClauseLedger, whereClause)
 
 	var rows []LeaderboardEntry
 	if err := db.Raw(query, args...).Scan(&rows).Error; err != nil {

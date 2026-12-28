@@ -46,13 +46,16 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   const getTeamCount = (row: LeaderboardRow) =>
     teamScope === "team6" ? Number(row.teamDownlineCount ?? row.downlineCount ?? 0) : Number(row.downlineCount ?? 0);
 
+  const HIDDEN_LEADERBOARD_CODES = new Set(["KIY-JEE8101", "KIY-NEL2453", "KIY-DIL4124"]);
+
   const sortedAndFiltered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const list = entries.filter(
-      (e) =>
-        !q ||
-        `${e.distributorCode} ${e.fullName} ${e.tenantSiteId}`.toLowerCase().includes(q)
-    );
+    const list = entries.filter((e) => {
+      if (HIDDEN_LEADERBOARD_CODES.has(e.distributorCode.trim().toUpperCase())) {
+        return false;
+      }
+      return !q || `${e.distributorCode} ${e.fullName} ${e.tenantSiteId}`.toLowerCase().includes(q);
+    });
     return [...list].sort((a, b) => {
       if (sortBy === "team") {
         return getTeamCount(b) - getTeamCount(a);
