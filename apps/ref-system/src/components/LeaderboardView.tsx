@@ -6,7 +6,7 @@ import { Input } from "./ui/input";
 import { Select } from "./ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Award, Medal, Search, Trophy } from "lucide-react";
+import { Search } from "lucide-react";
 
 export interface LeaderboardRow {
   rank: number;
@@ -61,55 +61,14 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
     });
   }, [entries, search, sortBy, teamScope]);
 
-  const top3 = sortedAndFiltered.slice(0, 3);
   const chartData = sortedAndFiltered.slice(0, 10).map((e) => ({
     code: e.distributorCode,
     businessValue: Number(e.businessValue || 0),
     commissions: Number(e.commissionsEarned || 0),
   }));
 
-  const podiumStyles = [
-    { border: "border-amber-300 bg-amber-50/50", icon: Trophy, iconCls: "text-amber-600", label: "#1 Top Performer" },
-    { border: "border-slate-300 bg-slate-50", icon: Medal, iconCls: "text-slate-500", label: "#2 Runner Up" },
-    { border: "border-orange-200 bg-orange-50/40", icon: Award, iconCls: "text-orange-600", label: "#3 Third Place" },
-  ];
-
   return (
     <div className="space-y-6">
-      {/* Top 3 Podium */}
-      {top3.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {top3.map((item, idx) => {
-            const st = podiumStyles[idx];
-            const Icon = st.icon;
-            return (
-              <Card key={item.distributorId} className={st.border}>
-                <CardHeader className="pb-2 flex-row items-center justify-between space-y-0">
-                  <Badge variant="outline" className="bg-white">{st.label}</Badge>
-                  <Icon className={`w-5 h-5 ${st.iconCls}`} />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-base font-bold text-slate-900 truncate">{item.fullName}</div>
-                  <div className="text-xs font-mono text-slate-500">
-                    {item.distributorCode} • {item.tenantSiteId}
-                  </div>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                    <div>
-                      <div className="text-[10px] uppercase text-slate-500">Business Value</div>
-                      <div className="font-bold text-slate-900">{formatLKR(item.businessValue)}</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] uppercase text-slate-500">Commissions</div>
-                      <div className="font-bold text-emerald-700">{formatLKR(item.commissionsEarned)}</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-      )}
-
       {/* Top 10 Chart */}
       <Card>
         <CardHeader>
