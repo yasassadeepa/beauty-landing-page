@@ -3,6 +3,8 @@ import Home from "./components/Home/Home";
 import ShopPage from "./components/ShopPage/ShopPage";
 import CartDrawer from "./components/CartDrawer/CartDrawer";
 import CustomerAccountDrawer from "./components/CustomerAccountDrawer/CustomerAccountDrawer";
+import { PwaInstallProvider } from "./context/PwaInstallContext";
+import PwaInstallModal from "./components/PwaInstallModal/PwaInstallModal";
 import { captureReferralFromUrl } from "./utils/referralTracker";
 import useSmoothScroll from "./hooks/useSmoothScroll";
 
@@ -63,13 +65,16 @@ const App = () => {
 
   return (
     <StorefrontErrorBoundary>
-      {activePage === "shop" ? (
-        <ShopPage onNavigateHome={openHome} />
-      ) : (
-        <Home onOpenShop={openShop} />
-      )}
-      <CartDrawer />
-      <CustomerAccountDrawer />
+      <PwaInstallProvider>
+        {activePage === "shop" ? (
+          <ShopPage onNavigateHome={openHome} />
+        ) : (
+          <Home onOpenShop={openShop} />
+        )}
+        <CartDrawer />
+        <CustomerAccountDrawer />
+        <PwaInstallModal />
+      </PwaInstallProvider>
     </StorefrontErrorBoundary>
   );
 };

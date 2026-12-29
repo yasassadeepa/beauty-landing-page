@@ -7,6 +7,7 @@ import {
 } from "../../utils/shopStorage";
 import ProductQuickViewModal from "../ProductQuickViewModal/ProductQuickViewModal";
 import Footer from "../Footer/Footer";
+import { usePwaInstall } from "../../context/PwaInstallContext";
 
 const containerClass =
   "mx-auto w-[min(calc(100%_-_128px),1380px)] max-[1600px]:w-[min(calc(100%_-_112px),1320px)] max-[1440px]:w-[min(calc(100%_-_96px),1240px)] max-[1280px]:w-[min(calc(100%_-_96px),1180px)] max-[1024px]:w-[calc(100%_-_72px)] max-[880px]:w-[calc(100%_-_48px)] max-[767px]:w-[calc(100%_-_30px)] max-[360px]:w-[calc(100%_-_26px)]";
@@ -49,6 +50,7 @@ const EyeIcon = () => (
 );
 
 const ShopPage = ({ onNavigateHome }) => {
+  const { isInstalled, installOrShowInstructions } = usePwaInstall();
   const [activeCategory, setActiveCategory] = useState("all-needs");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("featured");
@@ -154,6 +156,16 @@ const ShopPage = ({ onNavigateHome }) => {
             >
               Account
             </button>
+
+            {!isInstalled && (
+              <button
+                type="button"
+                onClick={installOrShowInstructions}
+                className="cursor-pointer rounded-full border border-[#B88616]/45 bg-[#4A0E12] px-3.5 py-1.5 font-['Inter',sans-serif] text-[12px] font-semibold uppercase tracking-[0.06em] text-[#FAF6EE] transition hover:bg-[#34090C] max-[767px]:px-2.5 max-[767px]:text-[11px]"
+              >
+                Install App
+              </button>
+            )}
 
             <button
               type="button"

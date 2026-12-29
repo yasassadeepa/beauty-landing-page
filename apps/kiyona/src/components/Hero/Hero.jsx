@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ALL_PRODUCTS, HERO_SOCIAL_PROOF } from "../../data/products";
 import flagshipImage from "../../assets/images/hero/aaryan-face-cream.webp";
 import ProductQuickViewModal from "../ProductQuickViewModal/ProductQuickViewModal";
+import { usePwaInstall } from "../../context/PwaInstallContext";
 import "./Hero.css";
 
 const ArrowUpRightIcon = ({ className = "h-4 w-4" }) => (
@@ -38,6 +39,7 @@ const Hero = ({ onOpenShop }) => {
   const productStageRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { isInstalled, installOrShowInstructions } = usePwaInstall();
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [cartCount, setCartCount] = useState(() => {
     try { return Number(localStorage.getItem("beautyCartCount") || 0); } catch { return 0; }
@@ -132,6 +134,21 @@ const Hero = ({ onOpenShop }) => {
             {navigation.map((item) => item.onClick ? <button key={item.label} type="button" onClick={item.onClick} className="border-0 bg-transparent p-0 text-[12px] font-medium text-[#161210] transition-colors hover:text-[#4A0E12]">{item.label}</button> : <a key={item.label} href={item.href} className="text-[12px] font-medium text-[#161210] no-underline transition-colors hover:text-[#4A0E12]">{item.label}</a>)}
           </nav>
           <div className="flex items-center gap-2">
+            {!isInstalled && (
+              <button
+                type="button"
+                onClick={installOrShowInstructions}
+                aria-label="Install AARYAN Ayurveda App"
+                className="flex h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#B88616]/45 bg-[#4A0E12] px-3.5 text-[12px] font-medium text-[#FAF6EE] transition-colors hover:bg-[#34090C]"
+              >
+                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span className="hidden sm:inline">Install App</span>
+              </button>
+            )}
             <button type="button" onClick={openAccount} aria-label="Customer account" className="hidden h-10 w-10 place-items-center rounded-full border border-[#161210]/15 bg-[#161210] text-[#FAF6EE] transition-colors hover:bg-[#4A0E12] lg:grid"><UserIcon /></button>
             <button type="button" onClick={openCart} aria-label={`Open shopping bag, ${cartCount} items`} className="flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#B88616]/35 bg-[#FFFFFF]/95 px-3 text-[12px] font-medium text-[#161210] transition-colors hover:bg-white"><BagIcon /><span>({cartCount})</span></button>
             <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className="grid h-10 w-10 place-items-center rounded-full border border-[#B88616]/35 bg-[#FFFFFF]/90 text-[#161210] lg:hidden"><MenuIcon /></button>
@@ -145,7 +162,22 @@ const Hero = ({ onOpenShop }) => {
             <div>
               <div className="flex items-center justify-between border-b border-[#B88616]/25 pb-4"><span className="font-['Cormorant_Garamond',serif] text-xl tracking-wider">AARYAN AYURVEDA</span><button type="button" onClick={() => setMenuOpen(false)} aria-label="Close menu" className="grid h-9 w-9 place-items-center rounded-full border border-[#B88616]/30 bg-white">×</button></div>
               <nav className="mt-7 flex flex-col gap-5">{navigation.map((item) => item.onClick ? <button key={item.label} type="button" onClick={() => { setMenuOpen(false); item.onClick(); }} className="text-left text-[#161210]">Catalog</button> : <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="text-[#161210] no-underline">{item.label}</a>)}</nav>
-              <div className="mt-8 flex items-center gap-3 border-t border-[#B88616]/25 pt-5"><span className="rounded-full border border-[#B88616]/25 bg-white px-4 py-2 text-xs font-semibold tracking-widest text-[#4A0E12]">LKR</span><button type="button" onClick={openAccount} className="flex items-center gap-2 rounded-full border border-[#B88616]/25 bg-white px-4 py-2 text-sm text-[#161210]"><UserIcon /> My account</button></div>
+              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#B88616]/25 pt-5">
+                <span className="rounded-full border border-[#B88616]/25 bg-white px-4 py-2 text-xs font-semibold tracking-widest text-[#4A0E12]">LKR</span>
+                <button type="button" onClick={openAccount} className="flex items-center gap-2 rounded-full border border-[#B88616]/25 bg-white px-4 py-2 text-sm text-[#161210]"><UserIcon /> My account</button>
+                {!isInstalled && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      installOrShowInstructions();
+                    }}
+                    className="flex items-center gap-2 rounded-full bg-[#4A0E12] px-4 py-2 text-sm font-medium text-[#FAF6EE]"
+                  >
+                    Install App
+                  </button>
+                )}
+              </div>
             </div>
             <button type="button" onClick={openCart} className="h-12 rounded-full bg-[#161210] text-sm font-medium text-[#FAF6EE]">Open bag ({cartCount})</button>
           </motion.div>
